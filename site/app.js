@@ -202,6 +202,17 @@ $('#waCheckout').addEventListener('click', () => {
   window.open(waLink(lines.join('\n')), '_blank', 'noopener');
 });
 
+/* ---------- accesos rápidos del hero ---------- */
+document.querySelectorAll('[data-herocat]').forEach(b => {
+  b.addEventListener('click', () => {
+    state.cat = b.dataset.herocat;
+    state.q = ''; if (qInput) qInput.value = '';
+    renderChips(); renderGrid();
+    const target = document.getElementById('catalogo');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
 /* ---------- inicio ---------- */
 renderChips();
 renderGrid();

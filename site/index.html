@@ -23,26 +23,47 @@
     </svg>
     <span class="brand-name">Tienda Optimus <b>Cars</b></span>
   </a>
-  <div class="search">
-    <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.7 10.7l5 5a1 1 0 0 0 1.4-1.4l-5-5A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
-    <input id="q" type="search" placeholder="Buscar productos…" autocomplete="off">
+  <div class="topbar-actions">
+    <a class="top-link" href="#catalogo">Catálogo</a>
+    <button id="cartBtn" class="cart-btn" aria-label="Abrir carrito">
+      <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 3h2l.4 2H21a1 1 0 0 1 1 1.2l-1.6 7A1 1 0 0 1 19.4 14H8.1l.3 2H19a1 1 0 1 1 0 2H7.6a1 1 0 0 1-1-.8L4.2 5H3a1 1 0 1 1 0-2Z"/></svg>
+      <span id="cartCount" class="badge" hidden>0</span>
+    </button>
   </div>
-  <button id="cartBtn" class="cart-btn" aria-label="Abrir carrito">
-    <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 3h2l.4 2H21a1 1 0 0 1 1 1.2l-1.6 7A1 1 0 0 1 19.4 14H8.1l.3 2H19a1 1 0 1 1 0 2H7.6a1 1 0 0 1-1-.8L4.2 5H3a1 1 0 1 1 0-2Z"/></svg>
-    <span id="cartCount" class="badge" hidden>0</span>
-  </button>
 </header>
 
 <section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="/img/banner/bannerprincipal.webp" alt="" width="960" height="1280" loading="eager" fetchpriority="high">
+  </div>
   <div class="hero-inner">
     <div class="hero-copy">
-      <h1>Pisos Calce Perfecto 5D y todo para tu camioneta</h1>
-      <p>Pisos 5D a la medida (5 y 7 asientos), protectores de cabina, barras, pisaderas, defensas, audio y seguridad. Añade al carrito y envía tu pedido por WhatsApp en segundos.</p>
-      <a class="btn btn-primary" href="#catalogo">Ver catálogo</a>
+      <span class="hero-badge"><i></i> Santiago de Chile</span>
+      <h1>
+        Pisos Calce Perfecto 5D
+        <span class="neon">y Accesorios 4x4</span>
+        <span class="hero-sub">para tu camioneta</span>
+      </h1>
+      <p>Pisos 5D a la medida (5 y 7 asientos), protectores de cabina, barras, pisaderas, defensas, audio y seguridad. <strong>Arma tu pedido y coordinamos por WhatsApp</strong>.</p>
+      <div class="hero-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="q" type="search" placeholder="¿Qué necesita tu camioneta? Ej: pisos Hilux, barra safari…" autocomplete="off" aria-label="Buscar productos">
+      </div>
+      <div class="hero-chips" aria-label="Accesos rápidos">
+        <button type="button" data-herocat="pisos-calce-perfecto-5d">Pisos 5D</button>
+        <button type="button" data-herocat="protectores-de-cabina">Protectores</button>
+        <button type="button" data-herocat="pisaderas">Pisaderas</button>
+        <button type="button" data-herocat="defensas">Defensas</button>
+        <button type="button" data-herocat="sistemas-de-audio">Audio</button>
+        <button type="button" data-herocat="sistemas-de-seguridad">Seguridad</button>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-hero" href="#catalogo">Ver catálogo</a>
+        <button type="button" class="btn-hero-outline" data-herocat="pisos-calce-perfecto-5d">Pisos 5D</button>
+        <a class="btn-hero-outline" href="https://wa.me/56945398710?text=Hola!%20Quiero%20cotizar%20accesorios%20para%20mi%20camioneta%20en%20Tienda%20Optimus%20Cars." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <p class="hero-trust"><span class="stars">★★★★★</span> <b>5.0/5 en Google</b> · 10 años de garantía · Despacho a todo Chile</p>
     </div>
-    <figure class="hero-figure">
-      <img src="/img/banner/bannerprincipal.webp" alt="Pisos Calce Perfecto 5D Optimus Cars — producto estrella de la tienda" width="960" height="1280" loading="eager" fetchpriority="high">
-    </figure>
   </div>
 </section>
 
