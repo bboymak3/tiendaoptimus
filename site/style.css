@@ -5,6 +5,7 @@
   --line:#DCE2D8; --radius:16px; --shadow:0 6px 24px rgba(35,48,32,.08);
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}

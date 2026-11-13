@@ -98,7 +98,9 @@ let modalProduct = null, modalQty = 1;
 function openModal(id) {
   const p = byId(id); if (!p) return;
   modalProduct = p; modalQty = 1;
-  $('#mImg').src = p.images[0] || PLACEHOLDER;
+  const img = $('#mImg');
+  img.onerror = () => { img.onerror = null; img.src = PLACEHOLDER; };
+  img.src = p.images[0] || PLACEHOLDER;
   $('#mImg').alt = titleCase(p.name);
   $('#mName').textContent = titleCase(p.name);
   const pe = $('#mPrice');
