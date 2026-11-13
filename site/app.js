@@ -2,7 +2,7 @@
 'use strict';
 
 const WA_NUMBER = '56945398710';
-const STORE = 'Tienda Optimus';
+const STORE = 'Tienda Optimus Cars';
 const DATA = window.__PRODUCTS__;
 const products = DATA.products || [];
 const categories = DATA.categories || [];

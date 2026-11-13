@@ -29,6 +29,15 @@ button{font:inherit;cursor:pointer;border:0;background:none}
   background:linear-gradient(135deg,#558B2F 0%,#7CB342 55%,#AED581 100%);box-shadow:var(--shadow)}
 .hero h1{margin:0 0 10px;font-size:clamp(1.4rem,4.5vw,2.1rem);line-height:1.25}
 .hero p{margin:0 auto 18px;max-width:560px;opacity:.95;font-size:.98rem}
+.hero-inner{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;max-width:1000px;margin:0 auto}
+.hero-figure{margin:0;justify-self:center}
+.hero-figure img{display:block;width:auto;max-width:100%;max-height:52vh;object-fit:contain;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+@media (min-width:820px){
+  .hero-inner{grid-template-columns:1.15fr .85fr}
+  .hero-copy{text-align:left}
+  .hero-copy p{margin:0 0 18px}
+  .hero-figure{justify-self:end}
+}
 
 /* ===== Botones ===== */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 18px;font-weight:600;transition:.15s}
