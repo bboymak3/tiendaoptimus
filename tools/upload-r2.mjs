@@ -8,7 +8,6 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
 
 const SHOP = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(SHOP, 'site');
@@ -34,28 +33,39 @@ if (existsSync(bannerLocal)) jobs.set('banner/bannerprincipal.webp', bannerLocal
 
 console.log(`a subir: ${jobs.size} archivos`);
 
+const ACC = process.env.CLOUDFLARE_ACCOUNT_ID;
+const TOKEN = process.env.CLOUDFLARE_API_TOKEN;
+const H = { Authorization: 'Bearer ' + TOKEN };
+
+/* Subida directa vía REST API de R2 (PUT /objects/{key} con cuerpo binario) */
 let ok = 0, fail = 0;
 const failures = [];
 for (const [key, local] of jobs) {
   try {
-    execFileSync('npx.cmd', ['wrangler', 'r2', 'object', 'put', `${BUCKET}/${key}`,
-      '--file', local, '--remote', '--content-type', 'image/webp'],
-      { stdio: 'pipe', shell: false, env: process.env });
-    ok++;
-    if (ok % 25 === 0) console.log(`  ${ok}/${jobs.size}...`);
+    const body = readFileSync(local);
+    const r = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${ACC}/r2/buckets/${BUCKET}/objects/${encodeURIComponent(key)}`,
+      { method: 'PUT', headers: { ...H, 'Content-Type': 'image/webp' }, body }
+    );
+    const j = await r.json().catch(() => null);
+    if (r.ok && (!j || j.success !== false)) {
+      ok++;
+      if (ok % 25 === 0) console.log(`  ${ok}/${jobs.size}...`);
+    } else {
+      fail++;
+      failures.push(key);
+      console.error(`ERROR ${key} [${r.status}]: ${JSON.stringify((j && j.errors) || j).slice(0, 150)}`);
+    }
   } catch (e) {
     fail++;
     failures.push(key);
-    console.error(`ERROR ${key}: ${String(e.stderr || e.message).slice(0, 200)}`);
+    console.error(`ERROR ${key}: ${String(e.message || e).slice(0, 200)}`);
   }
 }
 console.log(`subidos: ${ok}, fallidos: ${fail}`);
 if (failures.length) console.log('fallidos:', failures.join(', '));
 
 /* descubrir/activar dominio público r2.dev */
-const ACC = process.env.CLOUDFLARE_ACCOUNT_ID;
-const TOKEN = process.env.CLOUDFLARE_API_TOKEN;
-const H = { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json' };
 let pub = null;
 try {
   const g = await fetch(`https://api.cloudflare.com/client/v4/accounts/${ACC}/r2/buckets/${BUCKET}/domains/managed`, { headers: H });
