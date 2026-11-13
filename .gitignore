@@ -1,0 +1,15 @@
+# Dependencias
+node_modules/
+
+# Entornos y secretos
+.env
+.env.*
+*.key
+
+# Build
+dist/
+.wrangler/
+
+# Sistema
+Thumbs.db
+.DS_Store

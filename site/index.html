@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tienda Optimus — Accesorios y equipamiento 4x4</title>
+<meta name="description" content="Tienda Optimus: barras antivuelco, pisaderas, defensas, tapas, audio, seguridad y equipamiento para tu camioneta. Compra fácil y rápido por WhatsApp.">
+<meta name="theme-color" content="#7CB342">
+<meta property="og:title" content="Tienda Optimus — Accesorios y equipamiento 4x4">
+<meta property="og:description" content="Todo para tu camioneta: barras, pisaderas, defensas, tapas, audio y más. Compra por WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Tienda Optimus">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="21" fill="#7CB342"/>
+      <path d="M14 30 L24 12 L34 30" fill="none" stroke="#FDD835" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="24" cy="33" r="3.5" fill="#fff"/>
+    </svg>
+    <span class="brand-name">Tienda <b>Optimus</b></span>
+  </a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.7 10.7l5 5a1 1 0 0 0 1.4-1.4l-5-5A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+    <input id="q" type="search" placeholder="Buscar productos…" autocomplete="off">
+  </div>
+  <button id="cartBtn" class="cart-btn" aria-label="Abrir carrito">
+    <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 3h2l.4 2H21a1 1 0 0 1 1 1.2l-1.6 7A1 1 0 0 1 19.4 14H8.1l.3 2H19a1 1 0 1 1 0 2H7.6a1 1 0 0 1-1-.8L4.2 5H3a1 1 0 1 1 0-2Z"/></svg>
+    <span id="cartCount" class="badge" hidden>0</span>
+  </button>
+</header>
+
+<section class="hero" id="top">
+  <h1>Equipamiento y accesorios para tu camioneta</h1>
+  <p>Barras, pisaderas, defensas, tapas de combustible, audio, seguridad y más. Añade al carrito y envía tu pedido por WhatsApp en segundos.</p>
+  <a class="btn btn-primary" href="#catalogo">Ver catálogo</a>
+</section>
+
+<nav id="cats" class="chips" aria-label="Categorías"></nav>
+
+<div class="toolbar" id="catalogo">
+  <span id="results" class="results"></span>
+  <label class="sort">
+    <span>Ordenar:</span>
+    <select id="sort">
+      <option value="featured">Destacados</option>
+      <option value="price-asc">Precio: menor a mayor</option>
+      <option value="price-desc">Precio: mayor a menor</option>
+      <option value="name">Nombre (A–Z)</option>
+    </select>
+  </label>
+</div>
+
+<main id="grid" class="grid" aria-live="polite"></main>
+<p id="empty" class="empty" hidden>Sin resultados. Prueba otra búsqueda u otra categoría.</p>
+
+<footer class="footer">
+  <div>
+    <span class="brand-name">Tienda <b>Optimus</b></span>
+    <p>Accesorios y equipamiento para camionetas 4x4.</p>
+  </div>
+  <div>
+    <p><b>Atención y pedidos por WhatsApp</b></p>
+    <a class="wa-link" href="https://wa.me/56945398710" target="_blank" rel="noopener">+56 9 4539 8710</a>
+  </div>
+</footer>
+
+<!-- Modal producto -->
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="icon-btn close" id="modalClose" aria-label="Cerrar">✕</button>
+    <div class="gallery">
+      <img id="mImg" src="" alt="">
+      <div id="mThumbs" class="thumbs"></div>
+    </div>
+    <div class="m-info">
+      <h2 id="mName"></h2>
+      <div id="mPrice" class="m-price"></div>
+      <div id="mDesc" class="m-desc"></div>
+      <div id="mLong" class="m-long"></div>
+      <div class="qty-row">
+        <span>Cantidad</span>
+        <div class="stepper">
+          <button id="qtyMinus" aria-label="Menos">−</button>
+          <span id="qtyVal">1</span>
+          <button id="qtyPlus" aria-label="Más">+</button>
+        </div>
+      </div>
+      <div class="m-actions">
+        <button id="mAdd" class="btn btn-primary">Añadir al carrito</button>
+        <button id="mBuy" class="btn btn-wa">
+          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5 13.6c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1a13 13 0 0 1-2.4-1c-1.7-1-3.4-2.9-4.3-4.8-.4-.9-.6-1.7-.4-2.3.1-.5.5-.9.8-1.2.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.8 1.9c0 .2.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.3.6.8 1.2 1.3 1.7.6.5 1.1.9 1.8 1.2.3.1.5.1.6-.1l.7-.9c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.3.4.4 0 .3 0 .8-.2 1.3Z"/></svg>
+          Pedir por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Carrito -->
+<div id="overlay" class="overlay" hidden></div>
+<aside id="drawer" class="drawer" hidden aria-label="Carrito">
+  <div class="drawer-head">
+    <h2>Tu carrito</h2>
+    <button class="icon-btn" id="cartClose" aria-label="Cerrar">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Total estimado</span><b id="cartTotal">$0</b></div>
+    <p class="hint">El pago y el despacho se coordinan por WhatsApp.</p>
+    <button id="waCheckout" class="btn btn-wa big">
+      <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5 13.6c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1a13 13 0 0 1-2.4-1c-1.7-1-3.4-2.9-4.3-4.8-.4-.9-.6-1.7-.4-2.3.1-.5.5-.9.8-1.2.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.8 1.9c0 .2.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.3.6.8 1.2 1.3 1.7.6.5 1.1.9 1.8 1.2.3.1.5.1.6-.1l.7-.9c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.3.4.4 0 .3 0 .8-.2 1.3Z"/></svg>
+      Enviar pedido por WhatsApp
+    </button>
+  </div>
+</aside>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
