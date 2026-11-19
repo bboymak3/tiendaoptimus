@@ -9,7 +9,7 @@
   'use strict';
   var API = 'https://botproducto.makeseo.app/api/chat?t=37';
   var WA = '56945398710';
-  var KEY = 'asesor_optimus_v1';
+  var KEY = 'asesor_optimus_v2';
 
   var CHIPS = [
     ['🚙', 'Pisos 5D para mi auto', 'Quiero pisos Calce Perfecto 5D para mi auto'],
@@ -172,8 +172,28 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.3A8.5 8.5 0 1 1 21 12Z"/></svg> Contactar por WhatsApp</a>';
   }
 
-  /** Respuesta del bot: texto + tarjetas de [FOTO:...] / [LISTA] */
-  function botBubble(raw, intro) {
+  // Búsqueda local en el catálogo según lo que escribió el cliente (respaldo cuando la IA
+  // responde con [LISTA] o con nombres que no calzan): nunca muestra productos al azar.
+  var VACIAS = ' quiero busco buscar necesito tienen tienes tiene hay que cual cuales para por mi mis tu un una unos unas el la los las lo de del y o con sin al a en me muestra muestrame ver tipo tipos algo auto autos vehiculo vehiculos camioneta camionetas carro precio precios cuanto cuesta valen favor hola ';
+  var raiz = function (w) { return w.length > 4 ? w.replace(/(es|s)$/, '') : w; };
+  function buscar(consulta, n) {
+    if (!catalog || !consulta) return [];
+    var palabras = norm(consulta).split(' ').filter(function (w) { return w.length > 1 && VACIAS.indexOf(' ' + w + ' ') < 0; }).map(raiz);
+    if (!palabras.length) return [];
+    var res = [];
+    catalog.products.forEach(function (p) {
+      var nombre = ' ' + norm(p.name).split(' ').map(raiz).join(' ') + ' ';
+      var cat = ' ' + norm((p.categories || []).join(' ').replace(/-/g, ' ')).split(' ').map(raiz).join(' ') + ' ';
+      var pts = 0;
+      palabras.forEach(function (w) { if (nombre.indexOf(' ' + w) >= 0) pts += 3; else if (cat.indexOf(' ' + w) >= 0) pts += 1; });
+      if (pts >= 3) res.push([pts, p]);
+    });
+    res.sort(function (a, b) { return b[0] - a[0]; });
+    return res.slice(0, n || 3).map(function (x) { return x[1]; });
+  }
+
+  /** Respuesta del bot: texto + tarjetas de [FOTO:...] / [LISTA]. consulta = mensaje del cliente que la originó. */
+  function botBubble(raw, intro, consulta) {
     var fotos = [], lista = false;
     var t = String(raw || '').replace(/\[PEDIDO\][\s\S]*?\[\/PEDIDO\]/g, '');
     if (/\[LISTA\]/.test(t)) lista = true;
@@ -182,12 +202,11 @@
     var corte = t.search(/\[FOTO:|\u0001/);
     var antes = corte >= 0 ? t.slice(0, corte) : t;
     var despues = corte >= 0 ? t.slice(corte) : '';
-    despues = despues.replace(/\[FOTO:\s*([^\]]{1,160})\]/g, function (m, n) { var p = findProduct(n); if (p && fotos.indexOf(p) < 0) fotos.push(p); return ''; });
+    var pedidas = 0;
+    despues = despues.replace(/\[FOTO:\s*([^\]]{1,160})\]/g, function (m, n) { pedidas++; var p = findProduct(n); if (p && fotos.indexOf(p) < 0) fotos.push(p); return ''; });
     var limpio = function (x) { return x.replace(/\u0001/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/^[\s,.;:]+/, '').trim(); };
     antes = limpio(antes); despues = limpio(despues);
-    if (lista && catalog && !fotos.length) {
-      fotos = catalog.products.filter(function (p) { return /calce perfecto|protector de cabina/i.test(p.name); }).slice(0, 3);
-    }
+    if ((lista || pedidas) && !fotos.length) fotos = buscar(consulta, 3);
     var mostrados = fotos.slice(0, 3);
     if (mostrados.length) recientes = mostrados.concat(recientes.filter(function (p) { return mostrados.indexOf(p) < 0; })).slice(0, 5);
     var cards = mostrados.map(card).join('');
@@ -223,7 +242,8 @@
   function render() {
     msgs.innerHTML = '';
     welcome();
-    st.history.forEach(function (m) { if (m.role === 'user') userBubble(m.content); else botBubble(m.content); });
+    var ultima = '';
+    st.history.forEach(function (m) { if (m.role === 'user') { ultima = m.content; userBubble(m.content); } else botBubble(m.content, null, ultima); });
     var c = root.querySelector('.as-count');
     if (catalog) c.textContent = catalog.products.length + ' productos';
   }
@@ -231,26 +251,35 @@
   var busy = false;
   function ask(text) {
     text = String(text || '').trim().slice(0, 1500);
-    if (!text || busy) return;
-    busy = true; send.disabled = true;
+    if (!text || busy) return false;
+    busy = true; send.disabled = true; input.placeholder = 'Esperando respuesta…';
     var chips = msgs.querySelector('.as-chips'); if (chips && st.history.length === 0) chips.classList.add('used');
     userBubble(text);
     st.history.push({ role: 'user', content: text }); save();
     typing(true);
+    // Si la IA no responde en 30 s, se corta y el chat queda libre para seguir escribiendo
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var corte = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000);
     fetch(API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ messages: st.history.slice(-12), session_id: st.session }),
+      signal: ctrl ? ctrl.signal : undefined,
     }).then(function (r) { return r.json(); }).then(function (d) {
       typing(false);
       if (d.error) { botBubble('Ups, no pude responder ahora. Escríbenos por WhatsApp y te atendemos al tiro.\nhttps://wa.me/' + WA); return; }
       st.session = d.session_id || st.session;
       st.history.push({ role: 'assistant', content: d.response || '' }); save();
-      botBubble(d.response);
+      botBubble(d.response, null, text);
     }).catch(function () {
       typing(false);
-      botBubble('Sin conexión. Intenta de nuevo o escríbenos por WhatsApp: https://wa.me/' + WA);
-    }).then(function () { busy = false; send.disabled = false; input.focus(); });
+      botBubble('No alcancé a responder. Intenta de nuevo o escríbenos por WhatsApp: https://wa.me/' + WA);
+    }).then(function () {
+      clearTimeout(corte);
+      busy = false; send.disabled = false;
+      input.placeholder = 'Escribe qué buscas o el modelo de tu auto…';
+    });
+    return true;
   }
 
   function open() {
@@ -266,7 +295,8 @@
   root.querySelector('.as-cart').addEventListener('click', verCarrito);
   pintarContador();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
-  form.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value; input.value = ''; ask(t); });
+  // El texto solo se borra si de verdad se envió (si el bot aún responde, queda escrito)
+  form.addEventListener('submit', function (e) { e.preventDefault(); if (ask(input.value)) input.value = ''; });
   msgs.addEventListener('click', function (e) {
     var per = e.target.closest('[data-wa-persona]');
     if (per) { per.href = recientes.length ? waHref(recientes) : 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola! Quiero hablar con una persona de Tienda Optimus Cars.'); return; }
