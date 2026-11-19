@@ -68,7 +68,7 @@ function renderGrid() {
     <article class="card" data-id="${esc(p.id)}">
       <img src="${esc(p.images[0] || PLACEHOLDER)}" alt="${esc(titleCase(p.name))}" loading="lazy">
       <div class="c-body">
-        <h3>${esc(titleCase(p.name))}</h3>
+        <h3><a href="/producto/${esc(p.id)}/">${esc(titleCase(p.name))}</a></h3>
         <div class="c-price${p.price == null ? ' na' : ''}">${esc(priceLabel(p))}</div>
         <div class="c-actions">
           <button class="add" data-add="${esc(p.id)}">Añadir</button>
@@ -82,6 +82,7 @@ function renderGrid() {
 }
 
 grid.addEventListener('click', e => {
+  if (e.target.closest('a')) return; // el título abre la ficha propia del producto
   const add = e.target.closest('[data-add]');
   const wa = e.target.closest('[data-wa]');
   if (add) { addToCart(add.dataset.add, 1); return; }
@@ -110,6 +111,7 @@ function openModal(id) {
   $('#mLong').textContent = p.longDesc || '';
   $('#mLong').style.display = p.longDesc ? '' : 'none';
   $('#qtyVal').textContent = '1';
+  const link = $('#mLink'); if (link) link.href = '/producto/' + encodeURIComponent(p.id) + '/';
   $('#mThumbs').innerHTML = (p.images.length > 1 ? p.images : p.images)
     .map((src, i) => `<img src="${esc(src)}" data-i="${i}" class="${i === 0 ? 'sel' : ''}" alt="imagen ${i + 1}">`).join('');
   $('#modal').hidden = false; document.body.style.overflow = 'hidden';
@@ -214,6 +216,37 @@ document.querySelectorAll('[data-herocat]').forEach(b => {
 });
 
 /* ---------- inicio ---------- */
+// Enlaces directos: ?cat=<categoría> filtra el catálogo y ?p=<producto> abre su ficha
+// (los usan las fichas /producto/<id>/ y optimuscars.cl).
+(function () {
+  const qs = new URLSearchParams(location.search);
+  const cat = qs.get('cat');
+  if (cat && categories.some(c => c.id === cat)) state.cat = cat;
+})();
 renderChips();
 renderGrid();
 renderCart();
+(function () {
+  const qs = new URLSearchParams(location.search);
+  const id = qs.get('p');
+  if (id && byId(id)) openModal(id);
+  else if (qs.get('cat')) { const t = document.getElementById('catalogo'); if (t) t.scrollIntoView({ block: 'start' }); }
+})();
+
+/* ---------- asistente Optimus (chatbot en iframe) ---------- */
+(function () {
+  var btn = document.getElementById('cbAbrir'), panel = document.getElementById('cbPanel'),
+      frame = document.getElementById('cbIframe'), close = document.getElementById('cbCerrar');
+  if (!btn || !panel || !frame) return;
+  function abrir() {
+    if (!frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+    panel.hidden = false; btn.hidden = true; btn.setAttribute('aria-expanded', 'true'); close.focus();
+  }
+  function cerrar() { panel.hidden = true; btn.hidden = false; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  btn.addEventListener('click', abrir);
+  close.addEventListener('click', cerrar);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) cerrar();
+  });
+})();
+

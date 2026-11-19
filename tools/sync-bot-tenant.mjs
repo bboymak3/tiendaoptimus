@@ -64,7 +64,7 @@ function resolveR2Base() {
   if (fs.existsSync(cfgPath)) {
     try {
       const j = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
-      if (j.r2Base) return ensureSlash(String(j.r2Base));
+      if (j.publicBase || j.r2Base) return ensureSlash(String(j.publicBase || j.r2Base));
     } catch (e) {
       console.warn(`[warn] No se pudo leer ${cfgPath}: ${e.message}`);
     }

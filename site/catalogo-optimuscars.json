@@ -1,0 +1,1800 @@
+{
+ "generado": "2026-11-19",
+ "tienda": "https://tienda.optimuscars.cl/",
+ "categorias": [
+  {
+   "id": "pisos-calce-perfecto-5d",
+   "nombre": "Pisos Calce Perfecto 5D",
+   "url": "https://tienda.optimuscars.cl/?cat=pisos-calce-perfecto-5d"
+  },
+  {
+   "id": "protectores-de-cabina",
+   "nombre": "Protectores de Cabina",
+   "url": "https://tienda.optimuscars.cl/?cat=protectores-de-cabina"
+  },
+  {
+   "id": "sistemas-de-seguridad",
+   "nombre": "Sistemas De Seguridad",
+   "url": "https://tienda.optimuscars.cl/?cat=sistemas-de-seguridad"
+  },
+  {
+   "id": "equipamiento",
+   "nombre": "Equipamiento",
+   "url": "https://tienda.optimuscars.cl/?cat=equipamiento"
+  },
+  {
+   "id": "sistemas-de-audio",
+   "nombre": "Sistemas De Audio",
+   "url": "https://tienda.optimuscars.cl/?cat=sistemas-de-audio"
+  },
+  {
+   "id": "iluminacion",
+   "nombre": "Iluminacion",
+   "url": "https://tienda.optimuscars.cl/?cat=iluminacion"
+  },
+  {
+   "id": "accesorios-automotrices",
+   "nombre": "Accesorios Automotrices",
+   "url": "https://tienda.optimuscars.cl/?cat=accesorios-automotrices"
+  },
+  {
+   "id": "sistemas-video",
+   "nombre": "Sistemas Video",
+   "url": "https://tienda.optimuscars.cl/?cat=sistemas-video"
+  },
+  {
+   "id": "cubre-pick-up",
+   "nombre": "Cubre Pick-up",
+   "url": "https://tienda.optimuscars.cl/?cat=cubre-pick-up"
+  },
+  {
+   "id": "defensas",
+   "nombre": "Defensas",
+   "url": "https://tienda.optimuscars.cl/?cat=defensas"
+  },
+  {
+   "id": "minero",
+   "nombre": "Minero",
+   "url": "https://tienda.optimuscars.cl/?cat=minero"
+  },
+  {
+   "id": "otros",
+   "nombre": "Otros",
+   "url": "https://tienda.optimuscars.cl/?cat=otros"
+  },
+  {
+   "id": "pisaderas",
+   "nombre": "Pisaderas",
+   "url": "https://tienda.optimuscars.cl/?cat=pisaderas"
+  },
+  {
+   "id": "tapas-plegables",
+   "nombre": "Tapas Plegables",
+   "url": "https://tienda.optimuscars.cl/?cat=tapas-plegables"
+  },
+  {
+   "id": "tapa-retractil",
+   "nombre": "Tapa Retractil",
+   "url": "https://tienda.optimuscars.cl/?cat=tapa-retractil"
+  }
+ ],
+ "productos": [
+  {
+   "id": "alarma-eltel",
+   "nombre": "Alarma Eltel",
+   "precio": 70000,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/alarma-eltel/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/alarma-eltel-1.webp"
+   ]
+  },
+  {
+   "id": "alarma-matsomoto",
+   "nombre": "Alarma Matsomoto",
+   "precio": 70000,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/alarma-matsomoto/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/alarma-matsomoto-1.webp"
+   ]
+  },
+  {
+   "id": "alarma-system",
+   "nombre": "Alarma System",
+   "precio": 70000,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/alarma-system/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/alarma-system-1.webp"
+   ]
+  },
+  {
+   "id": "alzadores-de-barra-poer",
+   "nombre": "Alzadores De Barra Poer",
+   "precio": 100000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/alzadores-de-barra-poer/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/alzadores-de-barra-poer-1.webp"
+   ]
+  },
+  {
+   "id": "alzavidrio-electrico",
+   "nombre": "Alzavidrio Electrico",
+   "precio": 100000,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/alzavidrio-electrico/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/alzavidrio-electrico-1.webp"
+   ]
+  },
+  {
+   "id": "amplificador-digitel",
+   "nombre": "Amplificador Digitel",
+   "precio": 100000,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/amplificador-digitel/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/amplificador-digitel-1.webp"
+   ]
+  },
+  {
+   "id": "barra-antivuelco-modelo-k-cromado",
+   "nombre": "Barra Antivuelco Modelo K Cromado",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-antivuelco-modelo-k-cromado/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-antivuelco-modelo-k-cromado-1.webp"
+   ]
+  },
+  {
+   "id": "barra-antivuelco-modelo-k-negro",
+   "nombre": "Barra Antivuelco Modelo K Negro",
+   "precio": 170000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-antivuelco-modelo-k-negro/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-antivuelco-modelo-k-negro-1.webp"
+   ]
+  },
+  {
+   "id": "barra-antivuelco-modelo-lateral",
+   "nombre": "Barra Antivuelco Modelo Lateral",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-antivuelco-modelo-lateral/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-antivuelco-modelo-lateral-1.webp"
+   ]
+  },
+  {
+   "id": "barra-antivuelco-modelo-platina",
+   "nombre": "Barra Antivuelco Modelo Platina",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-antivuelco-modelo-platina/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-antivuelco-modelo-platina-1.webp"
+   ]
+  },
+  {
+   "id": "barra-antivuelco-safari",
+   "nombre": "Barra Antivuelco Safari",
+   "precio": 270000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-antivuelco-safari/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-antivuelco-safari-1.webp"
+   ]
+  },
+  {
+   "id": "barra-antivuelco-un-tubo-4x4",
+   "nombre": "Barra Antivuelco Un Tubo 4x4",
+   "precio": 170000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-antivuelco-un-tubo-4x4/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-antivuelco-un-tubo-4x4-1.webp"
+   ]
+  },
+  {
+   "id": "barra-de-techo",
+   "nombre": "Barra De Techo Universal",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-de-techo/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-de-techo-universal-1.webp"
+   ]
+  },
+  {
+   "id": "barra-de-techo-2",
+   "nombre": "Barra De Techo L-200",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-de-techo-2/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-de-techo-l-200-1.webp"
+   ]
+  },
+  {
+   "id": "barra-led",
+   "nombre": "Barra LED (modelo 1)",
+   "precio": null,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-led/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-led-1.webp"
+   ]
+  },
+  {
+   "id": "barra-led-2",
+   "nombre": "Barra LED (modelo 2)",
+   "precio": null,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-led-2/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-led-2-1.webp"
+   ]
+  },
+  {
+   "id": "barra-luces-led",
+   "nombre": "Barra Luces LED",
+   "precio": null,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-luces-led/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-luces-led-1.webp"
+   ]
+  },
+  {
+   "id": "barra-safari-larga-con-luz",
+   "nombre": "Barra Safari Larga Con Luz",
+   "precio": 300000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-safari-larga-con-luz/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-safari-larga-con-luz-1.webp"
+   ]
+  },
+  {
+   "id": "barra-safari-raptor",
+   "nombre": "Barra Safari Raptor",
+   "precio": 250000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-safari-raptor/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-safari-raptor-1.webp"
+   ]
+  },
+  {
+   "id": "barra-safari-sin-luz",
+   "nombre": "Barra Safari Sin Luz (modelo 1)",
+   "precio": 250000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-safari-sin-luz/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-safari-sin-luz-1.webp"
+   ]
+  },
+  {
+   "id": "barra-safari-sin-luz-2",
+   "nombre": "Barra Safari Sin Luz (modelo 2)",
+   "precio": 250000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/barra-safari-sin-luz-2/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/barra-safari-sin-luz-2-1.webp"
+   ]
+  },
+  {
+   "id": "baterias-para-autos",
+   "nombre": "Baterias Para Autos",
+   "precio": 70000,
+   "categoria": "accesorios-automotrices",
+   "url": "https://tienda.optimuscars.cl/producto/baterias-para-autos/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/baterias-para-autos-1.webp"
+   ]
+  },
+  {
+   "id": "bocina-hella-12v-118db-doble-corneta",
+   "nombre": "Bocina Hella 12v 118db Doble Corneta",
+   "precio": 50000,
+   "categoria": "accesorios-automotrices",
+   "url": "https://tienda.optimuscars.cl/producto/bocina-hella-12v-118db-doble-corneta/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/bocina-hella-12v-118db-doble-corneta-1.webp"
+   ]
+  },
+  {
+   "id": "bota-agua",
+   "nombre": "Bota Agua",
+   "precio": 50000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/bota-agua/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/bota-agua-1.webp"
+   ]
+  },
+  {
+   "id": "boton-de-encendido",
+   "nombre": "Boton De Encendido",
+   "precio": null,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/boton-de-encendido/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/boton-de-encendido-1.webp"
+   ]
+  },
+  {
+   "id": "brazo-agricola-de-tiro-de-arrastre",
+   "nombre": "Brazo Agricola De Tiro De Arrastre",
+   "precio": 35000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/brazo-agricola-de-tiro-de-arrastre/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/brazo-agricola-de-tiro-de-arrastre-1.webp"
+   ]
+  },
+  {
+   "id": "cabeceras-de-pantalla",
+   "nombre": "Cabeceras De Pantalla",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/cabeceras-de-pantalla/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/cabeceras-de-pantalla-1.webp"
+   ]
+  },
+  {
+   "id": "cadena-de-nieve",
+   "nombre": "Cadena De Nieve",
+   "precio": 70000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/cadena-de-nieve/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/cadena-de-nieve-1.webp"
+   ]
+  },
+  {
+   "id": "cadena-de-segurida",
+   "nombre": "Cadena De Seguridad",
+   "precio": 80000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/cadena-de-segurida/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/cadena-de-seguridad-1.webp"
+   ]
+  },
+  {
+   "id": "caja-de-herramienta",
+   "nombre": "Caja De Herramienta",
+   "precio": 270000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/caja-de-herramienta/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/caja-de-herramienta-1.webp"
+   ]
+  },
+  {
+   "id": "caja-porta-equipaje",
+   "nombre": "Caja Porta Equipaje",
+   "precio": 300000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/caja-porta-equipaje/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/caja-porta-equipaje-1.webp"
+   ]
+  },
+  {
+   "id": "calce-perfecto",
+   "nombre": "Calce Perfecto",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/calce-perfecto/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/calce-perfecto-1.webp"
+   ]
+  },
+  {
+   "id": "camara-de-espejo-retraceso",
+   "nombre": "Camara De Espejo Retraceso",
+   "precio": 80000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/camara-de-espejo-retraceso/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/camara-de-espejo-retraceso-1.webp"
+   ]
+  },
+  {
+   "id": "camara-target",
+   "nombre": "Camara Target",
+   "precio": 90000,
+   "categoria": "sistemas-video",
+   "url": "https://tienda.optimuscars.cl/producto/camara-target/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/camara-target-1.webp"
+   ]
+  },
+  {
+   "id": "carga-de-aire-acondicionado",
+   "nombre": "Carga De Aire Acondicionado",
+   "precio": 35000,
+   "categoria": "accesorios-automotrices",
+   "url": "https://tienda.optimuscars.cl/producto/carga-de-aire-acondicionado/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/carga-de-aire-acondicionado-1.webp"
+   ]
+  },
+  {
+   "id": "chapa-de-seguridad",
+   "nombre": "Cilindro De Seguridad",
+   "precio": 40000,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/chapa-de-seguridad/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/cilindro-de-seguridad-1.webp"
+   ]
+  },
+  {
+   "id": "chapa-de-seguridad-2",
+   "nombre": "Chapa De Seguridad",
+   "precio": null,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/chapa-de-seguridad-2/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/chapa-de-seguridad-1.webp"
+   ]
+  },
+  {
+   "id": "chapa-de-seguridad-abus",
+   "nombre": "Chapa De Seguridad Abus",
+   "precio": 120000,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/chapa-de-seguridad-abus/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/chapa-de-seguridad-abus-1.webp"
+   ]
+  },
+  {
+   "id": "chapa-de-seguridad-odis",
+   "nombre": "Chapa De Seguridad Odis",
+   "precio": 80000,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/chapa-de-seguridad-odis/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/chapa-de-seguridad-odis-1.webp"
+   ]
+  },
+  {
+   "id": "cierre-centralizado",
+   "nombre": "Cierre Centralizado",
+   "precio": null,
+   "categoria": "accesorios-automotrices",
+   "url": "https://tienda.optimuscars.cl/producto/cierre-centralizado/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/cierre-centralizado-1.webp"
+   ]
+  },
+  {
+   "id": "cierre-centralizado-de-portalon",
+   "nombre": "Cierre Centralizado De Portalon",
+   "precio": 50000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/cierre-centralizado-de-portalon/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/cierre-centralizado-de-portalon-1.webp"
+   ]
+  },
+  {
+   "id": "compresores-de-aire-acondicionado",
+   "nombre": "Compresores De Aire Acondicionado",
+   "precio": null,
+   "categoria": "accesorios-automotrices",
+   "url": "https://tienda.optimuscars.cl/producto/compresores-de-aire-acondicionado/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/compresores-de-aire-acondicionado-1.webp"
+   ]
+  },
+  {
+   "id": "copia-de-llave-con-chip",
+   "nombre": "Copia De Llave Con Chip",
+   "precio": null,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/copia-de-llave-con-chip/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/copia-de-llave-con-chip-1.webp"
+   ]
+  },
+  {
+   "id": "cubre-bordes",
+   "nombre": "Cubre Bordes",
+   "precio": 100000,
+   "categoria": "cubre-pick-up",
+   "url": "https://tienda.optimuscars.cl/producto/cubre-bordes/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/cubre-bordes-1.webp"
+   ]
+  },
+  {
+   "id": "cubre-pick-cup",
+   "nombre": "Cubre Pick Cup",
+   "precio": 160000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/cubre-pick-cup/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/cubre-pick-cup-1.webp"
+   ]
+  },
+  {
+   "id": "cubre-piso",
+   "nombre": "Cubre Piso",
+   "precio": 25000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/cubre-piso/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/cubre-piso-1.webp"
+   ]
+  },
+  {
+   "id": "defensa-acero-alta",
+   "nombre": "Defensa Acero Alta",
+   "precio": 170000,
+   "categoria": "defensas",
+   "url": "https://tienda.optimuscars.cl/producto/defensa-acero-alta/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/defensa-acero-alta-1.webp"
+   ]
+  },
+  {
+   "id": "defensa-baja-cromada",
+   "nombre": "Defensa Baja Cromada",
+   "precio": 180000,
+   "categoria": "defensas",
+   "url": "https://tienda.optimuscars.cl/producto/defensa-baja-cromada/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/defensa-baja-cromada-1.webp"
+   ]
+  },
+  {
+   "id": "defensa-baja-negra",
+   "nombre": "Defensa Baja Negra",
+   "precio": 180000,
+   "categoria": "defensas",
+   "url": "https://tienda.optimuscars.cl/producto/defensa-baja-negra/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/defensa-baja-negra-1.webp"
+   ]
+  },
+  {
+   "id": "defensa-con-luces-led",
+   "nombre": "Defensa Con Luces LED",
+   "precio": 200000,
+   "categoria": "defensas",
+   "url": "https://tienda.optimuscars.cl/producto/defensa-con-luces-led/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/defensa-con-luces-led-1.webp"
+   ]
+  },
+  {
+   "id": "defensa-de-acero-baja",
+   "nombre": "Defensa De Acero Baja",
+   "precio": 150000,
+   "categoria": "defensas",
+   "url": "https://tienda.optimuscars.cl/producto/defensa-de-acero-baja/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/defensa-de-acero-baja-1.webp"
+   ]
+  },
+  {
+   "id": "defensa-poliuretano",
+   "nombre": "Defensa Poliuretano",
+   "precio": 150000,
+   "categoria": "defensas",
+   "url": "https://tienda.optimuscars.cl/producto/defensa-poliuretano/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/defensa-poliuretano-1.webp"
+   ]
+  },
+  {
+   "id": "defensa-poliuretano-con-foco",
+   "nombre": "Defensa Poliuretano Con Foco",
+   "precio": 170000,
+   "categoria": "defensas",
+   "url": "https://tienda.optimuscars.cl/producto/defensa-poliuretano-con-foco/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/defensa-poliuretano-con-foco-1.webp"
+   ]
+  },
+  {
+   "id": "deflector",
+   "nombre": "Deflector",
+   "precio": 70000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/deflector/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/deflector-1.webp"
+   ]
+  },
+  {
+   "id": "equipamiento-minero",
+   "nombre": "Equipamiento Minero",
+   "precio": null,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/equipamiento-minero/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/equipamiento-minero-1.webp",
+    "https://fotos.optimuscars.cl/equipamiento-minero-2.webp"
+   ]
+  },
+  {
+   "id": "fangueras",
+   "nombre": "Fangueras (modelo 1)",
+   "precio": 170000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/fangueras/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/fangueras-1.webp"
+   ]
+  },
+  {
+   "id": "fangueras-2",
+   "nombre": "Fangueras (modelo 2)",
+   "precio": 170000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/fangueras-2/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/fangueras-2-1.webp"
+   ]
+  },
+  {
+   "id": "fangueras-3",
+   "nombre": "Fangueras (modelo 3)",
+   "precio": 170000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/fangueras-3/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/fangueras-3-1.webp"
+   ]
+  },
+  {
+   "id": "foco-trasero",
+   "nombre": "Foco Trasero",
+   "precio": null,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/foco-trasero/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/foco-trasero-1.webp"
+   ]
+  },
+  {
+   "id": "gancho-de-amarre",
+   "nombre": "Ganchos De Amarres",
+   "precio": 25000,
+   "categoria": "otros",
+   "url": "https://tienda.optimuscars.cl/producto/gancho-de-amarre/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/ganchos-de-amarres-1.webp"
+   ]
+  },
+  {
+   "id": "ganchos-de-lona-maritima",
+   "nombre": "Ganchos De Lona Maritima",
+   "precio": 10000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/ganchos-de-lona-maritima/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/ganchos-de-lona-maritima-1.webp"
+   ]
+  },
+  {
+   "id": "gps-tracker",
+   "nombre": "GPS Tracker",
+   "precio": 100000,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/gps-tracker/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/gps-tracker-1.webp"
+   ]
+  },
+  {
+   "id": "gps-tracker-mlab-4g-lte-ip67",
+   "nombre": "GPS Tracker Mlab 4g LTE IP67",
+   "precio": 80000,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/gps-tracker-mlab-4g-lte-ip67/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/gps-tracker-mlab-4g-lte-ip67-1.webp"
+   ]
+  },
+  {
+   "id": "grabado-de-patente",
+   "nombre": "Grabado De Patente (modelo 1)",
+   "precio": 30000,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/grabado-de-patente/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/grabado-de-patente-1.webp"
+   ]
+  },
+  {
+   "id": "grabado-de-patente-2",
+   "nombre": "Grabado De Patente (modelo 2)",
+   "precio": 30000,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/grabado-de-patente-2/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/grabado-de-patente-2-1.webp"
+   ]
+  },
+  {
+   "id": "inmovilizador-antirrobo-autos",
+   "nombre": "Inmovilizador Antirrobo",
+   "precio": 50000,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/inmovilizador-antirrobo-autos/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/inmovilizador-antirrobo-1.webp"
+   ]
+  },
+  {
+   "id": "lamina-de-seguridad",
+   "nombre": "Lamina De Seguridad",
+   "precio": null,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/lamina-de-seguridad/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/lamina-de-seguridad-1.webp"
+   ]
+  },
+  {
+   "id": "llantas-aluminio-de-alta-calida",
+   "nombre": "Llantas Aluminio De Alta Calida (modelo 1)",
+   "precio": 450000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/llantas-aluminio-de-alta-calida/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/llantas-aluminio-de-alta-calida-1.webp"
+   ]
+  },
+  {
+   "id": "llantas-aluminio-de-alta-calida-2",
+   "nombre": "Llantas Aluminio De Alta Calida (modelo 2)",
+   "precio": 450000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/llantas-aluminio-de-alta-calida-2/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/llantas-aluminio-de-alta-calida-2-1.webp"
+   ]
+  },
+  {
+   "id": "llantas-aluminio-de-alta-calida-3",
+   "nombre": "Llantas Aluminio De Alta Calida (modelo 3)",
+   "precio": 450000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/llantas-aluminio-de-alta-calida-3/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/llantas-aluminio-de-alta-calida-3-1.webp"
+   ]
+  },
+  {
+   "id": "llantas-aluminio-de-alta-calida-4",
+   "nombre": "Llantas Aluminio De Alta Calida (modelo 4)",
+   "precio": 450000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/llantas-aluminio-de-alta-calida-4/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/llantas-aluminio-de-alta-calida-4-1.webp"
+   ]
+  },
+  {
+   "id": "lona-maritima-flash-cover",
+   "nombre": "Lona Maritima Flash Cover",
+   "precio": 170000,
+   "categoria": "cubre-pick-up",
+   "url": "https://tienda.optimuscars.cl/producto/lona-maritima-flash-cover/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/lona-maritima-flash-cover-1.webp"
+   ]
+  },
+  {
+   "id": "luces-led",
+   "nombre": "Luces LED",
+   "precio": 35000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/luces-led/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/luces-led-1.webp"
+   ]
+  },
+  {
+   "id": "luces-led-raptor",
+   "nombre": "Luces LED Raptor",
+   "precio": 50000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/luces-led-raptor/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/luces-led-raptor-1.webp"
+   ]
+  },
+  {
+   "id": "mano-acople",
+   "nombre": "Mano Acople",
+   "precio": 20000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/mano-acople/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/mano-acople-1.webp"
+   ]
+  },
+  {
+   "id": "mascara-raptor",
+   "nombre": "Mascara Raptor",
+   "precio": null,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/mascara-raptor/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/mascara-raptor-1.webp"
+   ]
+  },
+  {
+   "id": "neblineros",
+   "nombre": "Neblineros",
+   "precio": null,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/neblineros/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/neblineros-1.webp"
+   ]
+  },
+  {
+   "id": "neumaticos",
+   "nombre": "Neumaticos",
+   "precio": 500000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/neumaticos/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/neumaticos-1.webp"
+   ]
+  },
+  {
+   "id": "parabrisas-vidrios-puertas-lunetas-y-aletas",
+   "nombre": "Parabrisas, Vidrios Puertas, Lunetas Y Aletas",
+   "precio": null,
+   "categoria": "accesorios-automotrices",
+   "url": "https://tienda.optimuscars.cl/producto/parabrisas-vidrios-puertas-lunetas-y-aletas/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/parabrisas-vidrios-puertas-lunetas-y-aletas-1.webp"
+   ]
+  },
+  {
+   "id": "parachoque",
+   "nombre": "Parachoques",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/parachoque/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/parachoques-1.webp"
+   ]
+  },
+  {
+   "id": "parachoque-l-200-original",
+   "nombre": "Parachoque L-200 Original",
+   "precio": 160000,
+   "categoria": "otros",
+   "url": "https://tienda.optimuscars.cl/producto/parachoque-l-200-original/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/parachoque-l-200-original-1.webp"
+   ]
+  },
+  {
+   "id": "parlantes-boss",
+   "nombre": "Parlantes Boss",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/parlantes-boss/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/parlantes-boss-1.webp"
+   ]
+  },
+  {
+   "id": "parlantes-focal",
+   "nombre": "Parlantes Focal",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/parlantes-focal/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/parlantes-focal-1.webp"
+   ]
+  },
+  {
+   "id": "parlantes-jbl",
+   "nombre": "Parlantes JBL",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/parlantes-jbl/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/parlantes-jbl-1.webp"
+   ]
+  },
+  {
+   "id": "parlantes-pionner",
+   "nombre": "Parlantes Pionner",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/parlantes-pionner/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/parlantes-pionner-1.webp"
+   ]
+  },
+  {
+   "id": "parlantes-sansui",
+   "nombre": "Parlantes Sansui",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/parlantes-sansui/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/parlantes-sansui-1.webp"
+   ]
+  },
+  {
+   "id": "parlantes-uno",
+   "nombre": "Parlantes Uno",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/parlantes-uno/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/parlantes-uno-1.webp"
+   ]
+  },
+  {
+   "id": "parrilla-de-techo",
+   "nombre": "Parrilla De Techo",
+   "precio": 120000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/parrilla-de-techo/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/parrilla-de-techo-1.webp"
+   ]
+  },
+  {
+   "id": "parrilla-porta-equipaje",
+   "nombre": "Parrilla Porta Equipaje",
+   "precio": 180000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/parrilla-porta-equipaje/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/parrilla-porta-equipaje-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-bicolor",
+   "nombre": "Pisadera Bicolor Aluminio Punta Gris",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-bicolor/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-bicolor-aluminio-punta-gris-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-bicolor-2",
+   "nombre": "Pisadera Bicolor Aluminio Gris",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-bicolor-2/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-bicolor-aluminio-gris-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-bicolor-3",
+   "nombre": "Pisadera Bicolor Aluminio Roja",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-bicolor-3/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-bicolor-aluminio-roja-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-cromada-cabina-simple",
+   "nombre": "Pisadera Cromada Cabina Simple",
+   "precio": 200000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-cromada-cabina-simple/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-cromada-cabina-simple-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-de-tubo",
+   "nombre": "Pisadera De Tubo",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-de-tubo/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-de-tubo-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-de-tubo-ovalada",
+   "nombre": "Pisadera De Tubo Ovalada",
+   "precio": 200000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-de-tubo-ovalada/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-de-tubo-ovalada-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-electrica",
+   "nombre": "Pisadera Electrica",
+   "precio": 900000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-electrica/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-electrica-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-plana-aluminio",
+   "nombre": "Pisadera Plana Aluminio",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-plana-aluminio/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-plana-aluminio-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-plana-bicolor-l-200",
+   "nombre": "Pisadera Plana Bicolor L-200",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-plana-bicolor-l-200/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-plana-bicolor-l-200-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-raptor-4x4",
+   "nombre": "Pisadera Raptor 4x4",
+   "precio": 200000,
+   "categoria": "otros",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-raptor-4x4/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-raptor-4x4-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-raptor-f-150",
+   "nombre": "Pisadera Raptor F-150",
+   "precio": 200000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-raptor-f-150/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-raptor-f-150-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-revo-original-plastico",
+   "nombre": "Pisadera Revo Original Plastico",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-revo-original-plastico/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-revo-original-plastico-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-safari",
+   "nombre": "Pisadera Safari",
+   "precio": 200000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-safari/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-safari-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-silverado-negra-2020",
+   "nombre": "Pisadera Silverado Negra",
+   "precio": 200000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-silverado-negra-2020/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-silverado-negra-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-trd-plana",
+   "nombre": "Pisadera TRD Plana",
+   "precio": 170000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-trd-plana/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-trd-plana-1.webp"
+   ]
+  },
+  {
+   "id": "pisadera-trd-tubo",
+   "nombre": "Pisadera TRD Tubo",
+   "precio": 170000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/pisadera-trd-tubo/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisadera-trd-tubo-1.webp"
+   ]
+  },
+  {
+   "id": "plumillas",
+   "nombre": "Plumillas",
+   "precio": 10000,
+   "categoria": "accesorios-automotrices",
+   "url": "https://tienda.optimuscars.cl/producto/plumillas/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/plumillas-1.webp"
+   ]
+  },
+  {
+   "id": "porta-bicibleta",
+   "nombre": "Porta Bicibletas",
+   "precio": 80000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/porta-bicibleta/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/porta-bicibletas-1.webp"
+   ]
+  },
+  {
+   "id": "programacion-de-llave",
+   "nombre": "Programacion De Llave",
+   "precio": null,
+   "categoria": "accesorios-automotrices",
+   "url": "https://tienda.optimuscars.cl/producto/programacion-de-llave/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/programacion-de-llave-1.webp"
+   ]
+  },
+  {
+   "id": "punta-de-lona-maritima",
+   "nombre": "Punta De Lona Maritima",
+   "precio": 20000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/punta-de-lona-maritima/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/punta-de-lona-maritima-1.webp"
+   ]
+  },
+  {
+   "id": "rack-de-carga",
+   "nombre": "Rack De Carga",
+   "precio": 350000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/rack-de-carga/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/rack-de-carga-1.webp"
+   ]
+  },
+  {
+   "id": "radio-con-pantalla-boss",
+   "nombre": "Radio Con Pantalla Boss",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/radio-con-pantalla-boss/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/radio-con-pantalla-boss-1.webp"
+   ]
+  },
+  {
+   "id": "radio-con-pantalla-bowman",
+   "nombre": "Radio Con Pantalla Bowman",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/radio-con-pantalla-bowman/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/radio-con-pantalla-bowman-1.webp"
+   ]
+  },
+  {
+   "id": "radio-con-pantalla-digitel",
+   "nombre": "Radio Con Pantalla Digitel",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/radio-con-pantalla-digitel/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/radio-con-pantalla-digitel-1.webp"
+   ]
+  },
+  {
+   "id": "radio-con-pantalla-pionner",
+   "nombre": "Radio Con Pantalla Pionner",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/radio-con-pantalla-pionner/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/radio-con-pantalla-pionner-1.webp"
+   ]
+  },
+  {
+   "id": "radio-con-pantalla-target",
+   "nombre": "Radio Con Pantalla Target",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/radio-con-pantalla-target/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/radio-con-pantalla-target-1.webp"
+   ]
+  },
+  {
+   "id": "radio-con-pantalla-tasbel",
+   "nombre": "Radio Con Pantalla Tasbel",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/radio-con-pantalla-tasbel/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/radio-con-pantalla-tasbel-1.webp"
+   ]
+  },
+  {
+   "id": "radio-de-un-din",
+   "nombre": "Radio De Un Din Pioneer (modelo 1)",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/radio-de-un-din/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/radio-de-un-din-pioneer-1.webp"
+   ]
+  },
+  {
+   "id": "radio-de-un-din-2",
+   "nombre": "Radio De Un Din Pioneer (modelo 2)",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/radio-de-un-din-2/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/radio-de-un-din-2-1.webp"
+   ]
+  },
+  {
+   "id": "radio-de-un-din-3",
+   "nombre": "Radio De Un Din JVC",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/radio-de-un-din-3/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/radio-de-un-din-jvc-1.webp"
+   ]
+  },
+  {
+   "id": "radio-de-un-din-aiwa",
+   "nombre": "Radio De Un Din Aiwa",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/radio-de-un-din-aiwa/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/radio-de-un-din-aiwa-1.webp"
+   ]
+  },
+  {
+   "id": "radio-de-un-din-blaupunkt",
+   "nombre": "Radio De Un Din Blaupunkt",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/radio-de-un-din-blaupunkt/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/radio-de-un-din-blaupunkt-1.webp"
+   ]
+  },
+  {
+   "id": "radio-de-un-din-jbl",
+   "nombre": "Radio De Un Din JBL",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/radio-de-un-din-jbl/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/radio-de-un-din-jbl-1.webp"
+   ]
+  },
+  {
+   "id": "radio-de-un-din-kenwood",
+   "nombre": "Radio De Un Din Kenwood",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/radio-de-un-din-kenwood/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/radio-de-un-din-kenwood-1.webp"
+   ]
+  },
+  {
+   "id": "reparacion-de-alza-vidrios",
+   "nombre": "Reparacion De Alza Vidrios",
+   "precio": 40000,
+   "categoria": "sistemas-de-seguridad",
+   "url": "https://tienda.optimuscars.cl/producto/reparacion-de-alza-vidrios/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/reparacion-de-alza-vidrios-1.webp"
+   ]
+  },
+  {
+   "id": "retrovisor",
+   "nombre": "Retrovisor",
+   "precio": 80000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/retrovisor/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/retrovisor-1.webp"
+   ]
+  },
+  {
+   "id": "sensores-de-retrocesos",
+   "nombre": "Sensores De Retrocesos",
+   "precio": 70000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/sensores-de-retrocesos/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/sensores-de-retrocesos-1.webp"
+   ]
+  },
+  {
+   "id": "subwoofer-hawk",
+   "nombre": "Subwoofer Amplificado Hawk Hk-10al",
+   "precio": null,
+   "categoria": "otros",
+   "url": "https://tienda.optimuscars.cl/producto/subwoofer-hawk/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/subwoofer-amplificado-hawk-hk-10al-1.webp"
+   ]
+  },
+  {
+   "id": "subwoofer-hawk-2",
+   "nombre": "Subwoofer Hawk",
+   "precio": null,
+   "categoria": "sistemas-de-audio",
+   "url": "https://tienda.optimuscars.cl/producto/subwoofer-hawk-2/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/subwoofer-hawk-1.webp"
+   ]
+  },
+  {
+   "id": "tapa-plegable-trifold",
+   "nombre": "Tapa Plegable Trifold",
+   "precio": 450000,
+   "categoria": "cubre-pick-up",
+   "url": "https://tienda.optimuscars.cl/producto/tapa-plegable-trifold/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/tapa-plegable-trifold-1.webp"
+   ]
+  },
+  {
+   "id": "tapa-retractil",
+   "nombre": "Tapa Retractil",
+   "precio": 890000,
+   "categoria": "cubre-pick-up",
+   "url": "https://tienda.optimuscars.cl/producto/tapa-retractil/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/tapa-retractil-1.webp"
+   ]
+  },
+  {
+   "id": "tercera-luz-de-freno-de-barra",
+   "nombre": "Tercera Luz De Freno De Barra",
+   "precio": 25000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/tercera-luz-de-freno-de-barra/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/tercera-luz-de-freno-de-barra-1.webp"
+   ]
+  },
+  {
+   "id": "tiro-de-arrastre-amarok",
+   "nombre": "Tiro De Arrastre Amarok",
+   "precio": 120000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/tiro-de-arrastre-amarok/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/tiro-de-arrastre-amarok-1.webp"
+   ]
+  },
+  {
+   "id": "tiro-de-arrastre-importados",
+   "nombre": "Tiro De Arrastre Importados",
+   "precio": 200000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/tiro-de-arrastre-importados/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/tiro-de-arrastre-importados-1.webp"
+   ]
+  },
+  {
+   "id": "tiro-de-arrastre-nacional",
+   "nombre": "Tiro De Arrastre Nacional",
+   "precio": 150000,
+   "categoria": "equipamiento",
+   "url": "https://tienda.optimuscars.cl/producto/tiro-de-arrastre-nacional/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/tiro-de-arrastre-nacional-1.webp"
+   ]
+  },
+  {
+   "id": "traba-cinturon-de-seguridad",
+   "nombre": "Traba Cinturon De Seguridad",
+   "precio": 20000,
+   "categoria": "accesorios-automotrices",
+   "url": "https://tienda.optimuscars.cl/producto/traba-cinturon-de-seguridad/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/traba-cinturon-de-seguridad-1.webp"
+   ]
+  },
+  {
+   "id": "traba-rueda",
+   "nombre": "Traba Rueda",
+   "precio": 20000,
+   "categoria": "accesorios-automotrices",
+   "url": "https://tienda.optimuscars.cl/producto/traba-rueda/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/traba-rueda-1.webp"
+   ]
+  },
+  {
+   "id": "ventas-e-instalaciones-de-parabrias",
+   "nombre": "Ventas E Instalaciones De Parabrias",
+   "precio": null,
+   "categoria": "accesorios-automotrices",
+   "url": "https://tienda.optimuscars.cl/producto/ventas-e-instalaciones-de-parabrias/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/ventas-e-instalaciones-de-parabrias-1.webp"
+   ]
+  },
+  {
+   "id": "cp-01",
+   "nombre": "Pisos Calce Perfecto 5D Toyota Yaris 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-01/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-yaris-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-yaris-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-yaris-2026-vista-diagonal.webp"
+   ]
+  },
+  {
+   "id": "cp-02",
+   "nombre": "Pisos Calce Perfecto 5D Toyota Corolla Sedan 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-02/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-corolla-sedan-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-corolla-sedan-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-corolla-sedan-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-03",
+   "nombre": "Pisos Calce Perfecto 5D Toyota Hilux 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-03/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-hilux-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-hilux-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-hilux-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-04",
+   "nombre": "Pisos Calce Perfecto 5D Toyota RAV4 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-04/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-rav4-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-rav4-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-rav4-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-05",
+   "nombre": "Pisos Calce Perfecto 5D Toyota Corolla Cross 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-05/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-corolla-cross-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-corolla-cross-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-corolla-cross-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-06",
+   "nombre": "Pisos Calce Perfecto 5D Toyota Fortuner 2026",
+   "precio": 169000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-06/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-fortuner-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-fortuner-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-fortuner-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-07",
+   "nombre": "Pisos Calce Perfecto 5D Toyota 4runner 2026",
+   "precio": 169000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-07/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-4runner-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-4runner-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-4runner-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-08",
+   "nombre": "Pisos Calce Perfecto 5D Hyundai Tucson 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-08/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-hyundai-tucson-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-hyundai-tucson-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-hyundai-tucson-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-09",
+   "nombre": "Pisos Calce Perfecto 5D Hyundai Santa Fe 2026",
+   "precio": 169000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-09/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-hyundai-santa-fe-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-hyundai-santa-fe-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-hyundai-santa-fe-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-10",
+   "nombre": "Pisos Calce Perfecto 5D Nissan Kicks 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-10/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-nissan-kicks-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-nissan-kicks-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-nissan-kicks-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-11",
+   "nombre": "Pisos Calce Perfecto 5D Nissan Versa 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-11/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-nissan-versa-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-nissan-versa-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-nissan-versa-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-12",
+   "nombre": "Pisos Calce Perfecto 5D Mitsubishi L200 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-12/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-mitsubishi-l200-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-mitsubishi-l200-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-mitsubishi-l200-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-13",
+   "nombre": "Pisos Calce Perfecto 5D Mitsubishi Montero 2026",
+   "precio": 169000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-13/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-mitsubishi-montero-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-mitsubishi-montero-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-mitsubishi-montero-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-14",
+   "nombre": "Pisos Calce Perfecto 5D Jetour X70 2026",
+   "precio": 169000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-14/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-jetour-x70-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-jetour-x70-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-jetour-x70-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-15",
+   "nombre": "Pisos Calce Perfecto 5D Jetour X70 Plus 2026",
+   "precio": 169000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-15/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-jetour-x70-plus-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-jetour-x70-plus-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-jetour-x70-plus-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-16",
+   "nombre": "Pisos Calce Perfecto 5D Ford Ranger 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-16/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-ford-ranger-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-ford-ranger-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-ford-ranger-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-17",
+   "nombre": "Pisos Calce Perfecto 5D Ford F-150 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-17/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-ford-f-150-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-ford-f-150-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-ford-f-150-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-18",
+   "nombre": "Pisos Calce Perfecto 5D Ford Territory 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-18/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-ford-territory-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-ford-territory-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-ford-territory-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-19",
+   "nombre": "Pisos Calce Perfecto 5D Kia Sportage 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-19/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-kia-sportage-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-kia-sportage-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-kia-sportage-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-20",
+   "nombre": "Pisos Calce Perfecto 5D Kia Sorento 2026",
+   "precio": 169000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-20/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-optimuscars.webp"
+   ]
+  },
+  {
+   "id": "cp-21",
+   "nombre": "Pisos Calce Perfecto 5D Kia Soluto 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-21/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-kia-soluto-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-kia-soluto-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-kia-soluto-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-22",
+   "nombre": "Pisos Calce Perfecto 5D Citroen C-Elysée 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-22/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-citroen-c-elysee-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-citroen-c-elysee-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-citroen-c-elysee-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-23",
+   "nombre": "Pisos Calce Perfecto 5D Peugeot 5008 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-23/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-peugeot-5008-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-peugeot-5008-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-peugeot-5008-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-24",
+   "nombre": "Pisos Calce Perfecto 5D Peugeot 3008 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-24/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-peugeot-3008-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-peugeot-3008-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-peugeot-3008-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-25",
+   "nombre": "Pisos Calce Perfecto 5D Chery Tiggo 8 Pro 2026",
+   "precio": 169000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-25/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-chery-tiggo-8-pro-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-chery-tiggo-8-pro-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-chery-tiggo-8-pro-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-26",
+   "nombre": "Pisos Calce Perfecto 5D Toyota Prado 2026",
+   "precio": 169000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-26/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-prado-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-prado-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-toyota-prado-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-27",
+   "nombre": "Pisos Calce Perfecto 5D Chevrolet Silverado 2026",
+   "precio": 143000,
+   "categoria": "pisos-calce-perfecto-5d",
+   "url": "https://tienda.optimuscars.cl/producto/cp-27/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-chevrolet-silverado-2026-juego-completo.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-chevrolet-silverado-2026-detalle-piso-delantero.webp",
+    "https://fotos.optimuscars.cl/pisos-calce-perfecto-5d-ultra-chevrolet-silverado-2026-vista-asientos-traseros.webp"
+   ]
+  },
+  {
+   "id": "cp-28",
+   "nombre": "Protector De Cabina Toyota Hilux 2026",
+   "precio": 143000,
+   "categoria": "protectores-de-cabina",
+   "url": "https://tienda.optimuscars.cl/producto/cp-28/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/protector-de-cabina-toyota-hilux-2026-vista-completa.webp",
+    "https://fotos.optimuscars.cl/protector-de-cabina-toyota-hilux-2026-vista-superior.webp",
+    "https://fotos.optimuscars.cl/protector-de-cabina-toyota-hilux-2026-detalle-borde.webp"
+   ]
+  },
+  {
+   "id": "cp-29",
+   "nombre": "Protector De Cabina Mitsubishi L200 2026",
+   "precio": 143000,
+   "categoria": "protectores-de-cabina",
+   "url": "https://tienda.optimuscars.cl/producto/cp-29/",
+   "fotos": [
+    "https://fotos.optimuscars.cl/protector-de-cabina-mitsubishi-l200-2026-vista-completa.webp",
+    "https://fotos.optimuscars.cl/protector-de-cabina-mitsubishi-l200-2026-vista-superior.webp",
+    "https://fotos.optimuscars.cl/protector-de-cabina-mitsubishi-l200-2026-detalle-borde.webp"
+   ]
+  }
+ ]
+}
