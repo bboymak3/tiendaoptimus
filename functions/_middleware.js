@@ -157,6 +157,15 @@ async function admin(request, env, path) {
       if (!tipos[tipo]) return json({ error: 'Formato no permitido (usa JPG, PNG o WebP).' }, 415);
       const datos = await request.arrayBuffer();
       if (!datos.byteLength) return json({ error: 'No llegó ninguna foto.' }, 400);
+      // Vista previa JPG de una foto ya subida: ?og=<nombre de la foto>
+      const ogDe = new URL(request.url).searchParams.get('og');
+      if (ogDe) {
+        if (tipo !== 'image/jpeg' || !/^[a-z0-9-]+\.(webp|jpg|png)$/.test(ogDe) || datos.byteLength > 1024 * 1024) return json({ error: 'Vista previa no válida.' }, 400);
+        if (!(await env.FOTOS.head(ogDe))) return json({ error: 'La foto original no existe.' }, 404);
+        const ogKey = ogDe.replace(/\.(webp|jpg|png)$/, '.og.jpg');
+        await env.FOTOS.put(ogKey, datos, { httpMetadata: { contentType: 'image/jpeg', cacheControl: 'public, max-age=31536000, immutable' } });
+        return json({ ok: true, url: `https://fotos.optimuscars.cl/${ogKey}` }, 201);
+      }
       if (datos.byteLength > 5 * 1024 * 1024) return json({ error: 'La foto pesa más de 5 MB.' }, 413);
       const base = (new URL(request.url).searchParams.get('nombre') || 'producto').toLowerCase()
         .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'producto';

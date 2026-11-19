@@ -36,6 +36,7 @@
 
   // ---------- catálogo (para las tarjetas) ----------
   var catalog = null;
+  var recientes = []; // productos mostrados en la conversación (para el mensaje de WhatsApp)
   function loadCatalog() {
     if (catalog) return Promise.resolve(catalog);
     if (window.__PRODUCTS__ && window.__PRODUCTS__.products) catalog = window.__PRODUCTS__;
@@ -107,12 +108,30 @@
         '<b class="as-card-name">' + esc(title(p.name)) + '</b>' +
         (sub ? '<span class="as-card-sub">' + esc(sub) + '</span>' : '') +
         '<span class="as-card-acts"><a href="/producto/' + encodeURIComponent(p.id) + '/">Ver fotos y ficha →</a>' +
-        '<button type="button" data-add="' + esc(p.id) + '">+ Añadir</button></span>' +
+        '<button type="button" data-add="' + esc(p.id) + '">+ Añadir</button>' +
+        '<a class="as-card-wa" href="' + waHref([p]) + '" target="_blank" rel="noopener" aria-label="Pedir ' + esc(title(p.name)) + ' por WhatsApp" title="Pedir por WhatsApp (con foto)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.3A8.5 8.5 0 1 1 21 12Z"/></svg></a></span>' +
       '</div></article>';
   }
 
-  function waBtn(texto) {
-    return '<a class="as-wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(texto || 'Hola! Vengo del asesor virtual de Tienda Optimus Cars.') + '" target="_blank" rel="noopener">' +
+  var SITE = 'https://tienda.optimuscars.cl';
+  var ficha = function (p) { return SITE + '/producto/' + encodeURIComponent(p.id) + '/'; };
+  /** Mensaje de WhatsApp con cada producto: nombre, código, precio y link de la ficha
+      (WhatsApp muestra la foto del producto como vista previa del link). */
+  function waTexto(prods) {
+    if (!prods || !prods.length) return 'Hola! Vengo del asesor virtual de Tienda Optimus Cars.';
+    var l = ['¡Hola! Vengo del asesor virtual de Tienda Optimus Cars. Me interesa' + (prods.length > 1 ? 'n estos productos:' : ' este producto:'), ''];
+    prods.slice(0, 5).forEach(function (p, i) {
+      l.push((prods.length > 1 ? (i + 1) + ') ' : '') + '*' + title(p.name) + '*');
+      l.push('Código: ' + String(p.id).toUpperCase() + ' · ' + (p.price != null ? fmt(p.price) : 'precio a consultar'));
+      l.push('📷 ' + ficha(p));
+      l.push('');
+    });
+    l.push('¿Me confirmas disponibilidad, instalación y despacho? ¡Gracias!');
+    return l.join('\n');
+  }
+  function waHref(prods) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waTexto(prods)); }
+  function waBtn(prods) {
+    return '<a class="as-wa" href="' + waHref(prods) + '" target="_blank" rel="noopener">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.3A8.5 8.5 0 1 1 21 12Z"/></svg> Contactar por WhatsApp</a>';
   }
 
@@ -132,7 +151,9 @@
     if (lista && catalog && !fotos.length) {
       fotos = catalog.products.filter(function (p) { return /calce perfecto|protector de cabina/i.test(p.name); }).slice(0, 3);
     }
-    var cards = fotos.slice(0, 3).map(card).join('');
+    var mostrados = fotos.slice(0, 3);
+    if (mostrados.length) recientes = mostrados.concat(recientes.filter(function (p) { return mostrados.indexOf(p) < 0; })).slice(0, 5);
+    var cards = mostrados.map(card).join('');
     var mentionsWA = /whatsapp|persona real|asesor humano/i.test(antes + ' ' + despues);
     var html = '<div class="as-row">' + avatar() + '<div class="as-bot">' +
       (intro ? '<b class="as-hola">' + esc(intro) + '</b>' : '') +
@@ -140,7 +161,7 @@
       (cards ? '<div class="as-cards">' + cards + '</div>' : '') +
       (despues ? '<p>' + rich(despues) + '</p>' : '') +
       (lista ? '<p><a class="as-more" href="/#catalogo">Ver el catálogo completo →</a></p>' : '') +
-      (mentionsWA ? waBtn() : '') +
+      (mentionsWA || mostrados.length ? waBtn(mostrados.length ? mostrados : recientes) : '') +
       '</div></div>';
     msgs.insertAdjacentHTML('beforeend', html);
     scroll();
@@ -154,7 +175,7 @@
     botBubble('Conozco el precio, las fotos y la ficha de los ' + n + ' productos de la tienda: pisos Calce Perfecto 5D a la medida, protectores de cabina y accesorios 4x4. ¿Qué buscas para tu vehículo?', '¡Hola! Soy tu asesor virtual');
     msgs.insertAdjacentHTML('beforeend', '<div class="as-chips">' + CHIPS.map(function (c) {
       return '<button type="button" data-q="' + esc(c[2]) + '"><span aria-hidden="true">' + c[0] + '</span> ' + esc(c[1]) + '</button>';
-    }).join('') + '<a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola! Quiero hablar con una persona de Tienda Optimus Cars.') + '" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> Hablar con una persona</a></div>');
+    }).join('') + '<a data-wa-persona href="https://wa.me/' + WA + '" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> Hablar con una persona</a></div>');
   }
   function typing(on) {
     var el = msgs.querySelector('.as-typing');
@@ -208,6 +229,8 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value; input.value = ''; ask(t); });
   msgs.addEventListener('click', function (e) {
+    var per = e.target.closest('[data-wa-persona]');
+    if (per) { per.href = recientes.length ? waHref(recientes) : 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola! Quiero hablar con una persona de Tienda Optimus Cars.'); return; }
     var q = e.target.closest('[data-q]'); if (q) { ask(q.getAttribute('data-q')); return; }
     var a = e.target.closest('[data-add]');
     if (a) {

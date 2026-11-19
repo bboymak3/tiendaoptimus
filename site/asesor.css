@@ -57,6 +57,8 @@
 .as-card-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:2px}
 .as-card-acts a{font-size:.84rem;font-weight:700;color:var(--as-lime);text-underline-offset:3px}
 .as-card-acts button{font-size:.76rem;font-weight:800;padding:5px 10px;border-radius:8px;border:0;cursor:pointer;background:var(--as-lime);color:#0b1006}
+.as-card-wa{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--as-wa);color:#fff !important}
+.as-card-wa svg{width:16px;height:16px}
 .as-more{font-weight:700}
 .as-wa{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:10px 16px;border-radius:12px;font-weight:800;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;
   color:#fff !important;text-decoration:none;background:var(--as-wa);box-shadow:0 4px 16px rgba(37,211,102,.3)}

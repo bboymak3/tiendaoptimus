@@ -96,6 +96,11 @@ $('#fotos').addEventListener('change', async e => {
     const nombre = encodeURIComponent(F().sku.value || F().nombre.value || 'producto');
     const d = await api('/api/admin/foto?nombre=' + nombre, { method: 'POST', body: blob, headers: { 'Content-Type': blob.type } });
     fotos.push(d.url);
+    // Vista previa JPG 1200×630 para WhatsApp (si falla, la foto igual queda guardada)
+    try {
+      const og = await vistaPrevia(inp.files[0]);
+      await api('/api/admin/foto?og=' + encodeURIComponent(d.url.split('/').pop()), { method: 'POST', body: og, headers: { 'Content-Type': 'image/jpeg' } });
+    } catch (_) {}
   } catch (err) { toast(err.message); }
   pintarFotos();
 });
@@ -112,6 +117,23 @@ function reducir(file) {
       c.toBlob(b => b ? ok(b) : fail(new Error('No se pudo procesar la foto')), 'image/webp', 0.85);
     };
     img.onerror = () => fail(new Error('Archivo de imagen no válido'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+/** JPG 1200×630, fondo blanco y foto centrada: la imagen que WhatsApp muestra al compartir la ficha. */
+function vistaPrevia(file) {
+  return new Promise((ok, fail) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = 1200; c.height = 630;
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1200, 630);
+      const k = Math.min(1200 / img.width, 630 / img.height);
+      const w = img.width * k, h = img.height * k;
+      x.drawImage(img, (1200 - w) / 2, (630 - h) / 2, w, h);
+      URL.revokeObjectURL(img.src);
+      c.toBlob(b => b ? ok(b) : fail(new Error('sin vista previa')), 'image/jpeg', 0.82);
+    };
+    img.onerror = () => fail(new Error('imagen no válida'));
     img.src = URL.createObjectURL(file);
   });
 }

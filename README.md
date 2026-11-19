@@ -37,6 +37,10 @@ reducen a 1200 px WebP y se guardan en R2 (`fotos.optimuscars.cl`).
   Plantillas en `lib/render.mjs`.
 - Si la base no responde, se sirven los archivos estáticos de respaldo que genera
   `tools/build-seo.mjs` desde `site/products.json` (mismas plantillas).
+- **Fotos en WhatsApp:** WhatsApp no deja adjuntar fotos desde un link, así que cada mensaje lleva el
+  link de la ficha y WhatsApp muestra la foto como vista previa. Cada foto tiene una versión
+  `<nombre>.og.jpg` (1200×630) para esa vista previa: el panel la crea al subir la foto y
+  `tools/og-images.mjs` la crea para fotos antiguas.
 - Cada producto muestra su **código** (SKU). El pedido por WhatsApp lleva el código y el link de la
   ficha de cada producto: WhatsApp muestra la foto como vista previa.
 
