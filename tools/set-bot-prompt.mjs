@@ -30,23 +30,9 @@ const t = await d1('SELECT id, business_name FROM tenants WHERE slug = ?', [SLUG
 if (!t.length) { console.error(`Tenant slug="${SLUG}" no existe. Ejecuta primero sync-bot-tenant.mjs --execute`); process.exit(1); }
 const tenantId = t[0].id;
 
-/* Catálogo completo: el worker solo entrega un resumen por categorías al modelo,
-   así que aquí se inyectan todos los nombres exactos y precios. */
-const productos = await d1(
-  'SELECT nombre, precio, precio_oferta, categoria FROM sgc_tie_Productos WHERE tenant_id = ? AND activo = 1 ORDER BY categoria, nombre',
-  [tenantId]
-);
-const precio = p => {
-  const v = (p.precio_oferta && p.precio_oferta > 0) ? p.precio_oferta : (p.precio > 0 ? p.precio : 0);
-  return v > 0 ? '$' + Number(v).toLocaleString('es-CL') + ' CLP' : 'precio a consultar';
-};
-const catalogo = productos.map(p => `- ${p.nombre} | ${precio(p)} | ${p.categoria || 'General'}`).join('\n');
-const prompt = `${base.trim()}
-
-CATÁLOGO COMPLETO (${productos.length} productos — usa SIEMPRE el nombre EXACTO de esta lista en [FOTO:...]):
-${catalogo}
-
-REGLA FINAL: antes de decir que no tienes un producto, búscalo en esta lista. Si está, responde con su nombre exacto y su precio.`;
+/* El catálogo ya no va en el prompt: el worker del bot (sgc-tienda) lo lee de D1 en cada
+   conversación, así los productos del panel /admin se ven al instante. */
+const prompt = base.trim();
 
 await d1(
   `INSERT INTO sgc_tie_Config (tenant_id, clave, valor) VALUES (?, 'custom_prompt', ?)

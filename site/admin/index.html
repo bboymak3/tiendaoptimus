@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel admin — Tienda Optimus Cars</title>
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="ad-top">
+  <img src="/img/logo-optimus-cars.webp" alt="Optimus Cars" width="40" height="48">
+  <b>Panel de la tienda</b>
+  <a class="ad-link" href="/" target="_blank" rel="noopener">Ver tienda ↗</a>
+  <button id="salir" class="ad-btn ghost" hidden>Salir</button>
+</header>
+
+<!-- Ingreso -->
+<section id="login" class="ad-card ad-login" hidden>
+  <h1>Ingresar</h1>
+  <form id="loginForm">
+    <label>Contraseña<input id="pass" type="password" autocomplete="current-password" required></label>
+    <button class="ad-btn" type="submit">Entrar</button>
+    <p id="loginErr" class="ad-err" hidden></p>
+  </form>
+</section>
+
+<!-- Lista -->
+<section id="lista" hidden>
+  <div class="ad-bar">
+    <input id="buscar" type="search" placeholder="Buscar por nombre o código…" aria-label="Buscar">
+    <button id="nuevo" class="ad-btn">+ Nuevo producto</button>
+  </div>
+  <p id="resumen" class="ad-muted"></p>
+  <ul id="items" class="ad-items"></ul>
+</section>
+
+<!-- Formulario -->
+<dialog id="editor" class="ad-dialog">
+  <form id="form" method="dialog">
+    <h2 id="edTitulo">Producto</h2>
+    <label>Nombre *<input name="nombre" required maxlength="160"></label>
+    <div class="ad-row">
+      <label>Código (SKU)<input name="sku" maxlength="80" placeholder="se crea del nombre"></label>
+      <label>Precio (CLP)<input name="precio" inputmode="numeric" placeholder="0 = a consultar"></label>
+    </div>
+    <div class="ad-row">
+      <label>Categoría<select name="categoria"></select></label>
+      <label>Orden<input name="orden" inputmode="numeric"></label>
+    </div>
+    <fieldset class="ad-extra"><legend>También aparece en</legend><div id="extras"></div></fieldset>
+    <label>Descripción<textarea name="descripcion" rows="6" maxlength="6000"></textarea></label>
+    <fieldset><legend>Fotos (hasta 3, la primera es la portada)</legend>
+      <div id="fotos" class="ad-fotos"></div>
+      <p class="ad-muted">Las fotos se reducen a 1200 px y se guardan en fotos.optimuscars.cl.</p>
+    </fieldset>
+    <div class="ad-checks">
+      <label class="ad-check"><input type="checkbox" name="activo"> Visible en la tienda</label>
+      <label class="ad-check"><input type="checkbox" name="destacado"> Destacado (lo muestra el bot al saludar)</label>
+    </div>
+    <p id="formErr" class="ad-err" hidden></p>
+    <div class="ad-actions">
+      <button type="button" id="borrar" class="ad-btn danger">Eliminar</button>
+      <span></span>
+      <button type="button" id="cancelar" class="ad-btn ghost">Cancelar</button>
+      <button type="button" id="guardar" class="ad-btn">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="ad-toast" hidden></div>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>

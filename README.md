@@ -14,16 +14,41 @@ El proyecto antiguo `tiendaoptimus` (subida manual con wrangler) queda solo como
 | `fotos.optimuscars.cl` | Fotos de los productos (bucket R2 `optimus`, dominio propio) |
 | `botproducto.makeseo.app/chat?t=37` | Asistente OptimusBot (repo `sgc-tienda`, tenant 37) |
 
+## Panel admin — https://tienda.optimuscars.cl/admin
+
+Agregar, editar, ocultar y eliminar productos y subir fotos (desde el celular). Las fotos se
+reducen a 1200 px WebP y se guardan en R2 (`fotos.optimuscars.cl`).
+
+- **Un solo catálogo para la tienda y el bot:** el panel guarda en la base D1 `citas`, tabla
+  `sgc_tie_Productos`, tenant 37 — la misma que lee OptimusBot. Lo que se cambia en el panel se ve
+  en la tienda (fichas, sitemap, carrito) y en el bot en menos de un minuto.
+- Código del panel: `site/admin/` (página) y `functions/_middleware.js` (API).
+- Sesión: cookie firmada (12 h, HttpOnly, SameSite=Strict); las escrituras exigen el header del
+  panel y el mismo origen.
+- Configuración en Cloudflare Pages → `tienda-optimuscars` → Settings (producción):
+  D1 `DB` = `citas`, R2 `FOTOS` = `optimus`, variable `TENANT_ID` = 37 y los secretos
+  `ADMIN_PASSWORD` (contraseña del panel) y `SESSION_SECRET`. Para cambiar la contraseña, edita
+  `ADMIN_PASSWORD` ahí y vuelve a desplegar (Deployments → Retry).
+
+## Cómo funciona la tienda
+
+- `functions/_middleware.js` arma en vivo desde D1: `/api/productos` (carrito), `/producto/<id>/`
+  (ficha con SEO y schema), `/sitemap.xml`, `/catalogo-optimuscars.json` y el JSON-LD del inicio.
+  Plantillas en `lib/render.mjs`.
+- Si la base no responde, se sirven los archivos estáticos de respaldo que genera
+  `tools/build-seo.mjs` desde `site/products.json` (mismas plantillas).
+- Cada producto muestra su **código** (SKU). El pedido por WhatsApp lleva el código y el link de la
+  ficha de cada producto: WhatsApp muestra la foto como vista previa.
+
 ## Publicar cambios
 
-Los archivos generados se suben a GitHub (no hay build en Cloudflare), así que después de cambiar
-`site/products.json` hay que correr `build-seo.mjs` y subir el resultado:
+Los productos se administran en `/admin`. Para cambios de diseño o código basta con subir a
+`main`. Las páginas de respaldo se regeneran con:
 
 ```bash
 node tools/build-seo.mjs                       # fichas, sitemap, robots, JSON-LD, catálogo para optimuscars.cl
 git push origin main                           # Cloudflare publica solo
-node tools/sync-bot-tenant.mjs --execute       # productos -> bot (D1)
-node tools/set-bot-prompt.mjs                  # prompt + catálogo -> bot (D1)
+node tools/set-bot-prompt.mjs                  # prompt del bot (el catálogo lo lee el bot de D1)
 ```
 
 `build-seo.mjs` genera:

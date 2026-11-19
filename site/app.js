@@ -3,9 +3,11 @@
 
 const WA_NUMBER = '56945398710';
 const STORE = 'Tienda Optimus Cars';
-const DATA = window.__PRODUCTS__;
-const products = DATA.products || [];
-const categories = DATA.categories || [];
+const SITE = 'https://tienda.optimuscars.cl';
+// Catálogo: respaldo estático (data.js) y luego el catálogo en vivo de /api/productos (panel admin)
+let DATA = window.__PRODUCTS__ || { products: [], categories: [] };
+let products = DATA.products || [];
+let categories = DATA.categories || [];
 
 const $ = s => document.querySelector(s);
 const grid = $('#grid'), chips = $('#cats'), qInput = $('#q'), sortSel = $('#sort');
@@ -23,6 +25,8 @@ const titleCase = s => String(s ?? '')
 const fmt = n => new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(n);
 const priceLabel = p => p && p.price != null ? fmt(p.price) : 'Precio a consultar';
 const byId = id => products.find(p => p.id === id);
+const codigo = p => String(p.id || '').toUpperCase();
+const fichaUrl = p => `${SITE}/producto/${encodeURIComponent(p.id)}/`;
 const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="#EAF4DE"/><path d="M120 190 L150 130 L180 190" fill="none" stroke="#7CB342" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="205" r="9" fill="#9DBF80"/></svg>`);
 
@@ -104,6 +108,7 @@ function openModal(id) {
   img.src = p.images[0] || PLACEHOLDER;
   $('#mImg').alt = titleCase(p.name);
   $('#mName').textContent = titleCase(p.name);
+  const sku = $('#mSku'); if (sku) sku.textContent = 'Código: ' + codigo(p);
   const pe = $('#mPrice');
   pe.textContent = priceLabel(p);
   pe.className = 'm-price' + (p.price == null ? ' na' : '');
@@ -152,6 +157,7 @@ function renderCart() {
         <img src="${esc(p.images[0] || PLACEHOLDER)}" alt="">
         <div class="ci-info">
           <div class="ci-name">${esc(titleCase(p.name))}</div>
+          <div class="ci-sku">Código: ${esc(codigo(p))}</div>
           <div class="ci-price">${esc(priceLabel(p))}</div>
         </div>
         <div class="stepper">
@@ -185,8 +191,10 @@ function buyNow(id, qty) {
   const text =
     `¡Hola! Quiero comprar en ${STORE}:\n\n` +
     `🛒 *${name}*\n` +
+    `Código: ${codigo(p)}\n` +
     `Precio: ${price}\n` +
-    `Cantidad: ${qty}\n\n` +
+    `Cantidad: ${qty}\n` +
+    `Foto y ficha: ${fichaUrl(p)}\n\n` +
     `¿Me confirmas disponibilidad y despacho? ¡Gracias!`;
   window.open(waLink(text), '_blank', 'noopener');
 }
@@ -195,9 +203,13 @@ $('#waCheckout').addEventListener('click', () => {
   if (!items.length) { toast('El carrito está vacío'); return; }
   const lines = [`¡Hola! Quiero hacer un pedido en ${STORE}:`, ''];
   let total = 0;
-  items.forEach(({ p, q }) => {
-    if (p.price != null) { total += p.price * q; lines.push(`• ${q}× ${titleCase(p.name)} — ${fmt(p.price)}`); }
-    else lines.push(`• ${q}× ${titleCase(p.name)} — precio por confirmar`);
+  // Cada producto lleva su código y el link a su ficha: WhatsApp muestra la foto del primero
+  // como vista previa y el resto se abre con un toque.
+  items.forEach(({ p, q }, i) => {
+    if (p.price != null) total += p.price * q;
+    lines.push(`${i + 1}) *${titleCase(p.name)}*`);
+    lines.push(`   Código: ${codigo(p)} · Cantidad: ${q} · ${p.price != null ? fmt(p.price) + ' c/u' : 'precio por confirmar'}`);
+    lines.push(`   📷 ${fichaUrl(p)}`);
   });
   if (total > 0) { lines.push('', `*Total estimado: ${fmt(total)}*`); }
   lines.push('', '¿Me confirmas disponibilidad y despacho? ¡Gracias!');
@@ -216,6 +228,22 @@ document.querySelectorAll('[data-herocat]').forEach(b => {
 });
 
 /* ---------- inicio ---------- */
+// Catálogo en vivo (lo que se edita en /admin). Si no responde, queda el respaldo de data.js.
+async function cargarCatalogoEnVivo() {
+  try {
+    const r = await fetch('/api/productos', { headers: { Accept: 'application/json' } });
+    if (!r.ok || !(r.headers.get('Content-Type') || '').includes('json')) return;
+    const d = await r.json();
+    if (!Array.isArray(d.products) || !d.products.length) return;
+    DATA = d; products = d.products; categories = d.categories || [];
+    // quita del carrito productos que ya no existen
+    for (const id of Object.keys(cart)) if (!byId(id)) delete cart[id];
+    saveCart();
+    renderChips(); renderGrid(); renderCart();
+    const id = new URLSearchParams(location.search).get('p');
+    if (id && byId(id) && $('#modal').hidden) openModal(id);
+  } catch (_) { /* respaldo estático */ }
+}
 // Enlaces directos: ?cat=<categoría> filtra el catálogo y ?p=<producto> abre su ficha
 // (los usan las fichas /producto/<id>/ y optimuscars.cl).
 (function () {
@@ -250,3 +278,4 @@ renderCart();
   });
 })();
 
+cargarCatalogoEnVivo();

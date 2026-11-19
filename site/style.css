@@ -213,3 +213,6 @@ button{font:inherit;cursor:pointer;border:0;background:none}
 .card h3 a:hover{text-decoration:underline}
 .m-link{font-size:.88rem;font-weight:600;color:var(--green-dark);text-decoration:none}
 .m-link:hover{text-decoration:underline}
+.m-sku,.ci-sku,.pp-sku{font-size:.8rem;color:var(--muted)}
+.pp-sku{margin:0}
+.pp-sku b{color:var(--ink);letter-spacing:.3px}

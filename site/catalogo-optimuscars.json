@@ -81,6 +81,7 @@
  "productos": [
   {
    "id": "alarma-eltel",
+   "codigo": "ALARMA-ELTEL",
    "nombre": "Alarma Eltel",
    "precio": 70000,
    "categoria": "sistemas-de-seguridad",
@@ -91,6 +92,7 @@
   },
   {
    "id": "alarma-matsomoto",
+   "codigo": "ALARMA-MATSOMOTO",
    "nombre": "Alarma Matsomoto",
    "precio": 70000,
    "categoria": "sistemas-de-seguridad",
@@ -101,6 +103,7 @@
   },
   {
    "id": "alarma-system",
+   "codigo": "ALARMA-SYSTEM",
    "nombre": "Alarma System",
    "precio": 70000,
    "categoria": "sistemas-de-seguridad",
@@ -111,6 +114,7 @@
   },
   {
    "id": "alzadores-de-barra-poer",
+   "codigo": "ALZADORES-DE-BARRA-POER",
    "nombre": "Alzadores De Barra Poer",
    "precio": 100000,
    "categoria": "equipamiento",
@@ -121,6 +125,7 @@
   },
   {
    "id": "alzavidrio-electrico",
+   "codigo": "ALZAVIDRIO-ELECTRICO",
    "nombre": "Alzavidrio Electrico",
    "precio": 100000,
    "categoria": "sistemas-de-seguridad",
@@ -131,6 +136,7 @@
   },
   {
    "id": "amplificador-digitel",
+   "codigo": "AMPLIFICADOR-DIGITEL",
    "nombre": "Amplificador Digitel",
    "precio": 100000,
    "categoria": "sistemas-de-audio",
@@ -141,6 +147,7 @@
   },
   {
    "id": "barra-antivuelco-modelo-k-cromado",
+   "codigo": "BARRA-ANTIVUELCO-MODELO-K-CROMADO",
    "nombre": "Barra Antivuelco Modelo K Cromado",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -151,6 +158,7 @@
   },
   {
    "id": "barra-antivuelco-modelo-k-negro",
+   "codigo": "BARRA-ANTIVUELCO-MODELO-K-NEGRO",
    "nombre": "Barra Antivuelco Modelo K Negro",
    "precio": 170000,
    "categoria": "equipamiento",
@@ -161,6 +169,7 @@
   },
   {
    "id": "barra-antivuelco-modelo-lateral",
+   "codigo": "BARRA-ANTIVUELCO-MODELO-LATERAL",
    "nombre": "Barra Antivuelco Modelo Lateral",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -171,6 +180,7 @@
   },
   {
    "id": "barra-antivuelco-modelo-platina",
+   "codigo": "BARRA-ANTIVUELCO-MODELO-PLATINA",
    "nombre": "Barra Antivuelco Modelo Platina",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -181,6 +191,7 @@
   },
   {
    "id": "barra-antivuelco-safari",
+   "codigo": "BARRA-ANTIVUELCO-SAFARI",
    "nombre": "Barra Antivuelco Safari",
    "precio": 270000,
    "categoria": "equipamiento",
@@ -191,6 +202,7 @@
   },
   {
    "id": "barra-antivuelco-un-tubo-4x4",
+   "codigo": "BARRA-ANTIVUELCO-UN-TUBO-4X4",
    "nombre": "Barra Antivuelco Un Tubo 4x4",
    "precio": 170000,
    "categoria": "equipamiento",
@@ -201,6 +213,7 @@
   },
   {
    "id": "barra-de-techo",
+   "codigo": "BARRA-DE-TECHO",
    "nombre": "Barra De Techo Universal",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -211,6 +224,7 @@
   },
   {
    "id": "barra-de-techo-2",
+   "codigo": "BARRA-DE-TECHO-2",
    "nombre": "Barra De Techo L-200",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -221,6 +235,7 @@
   },
   {
    "id": "barra-led",
+   "codigo": "BARRA-LED",
    "nombre": "Barra LED (modelo 1)",
    "precio": null,
    "categoria": "equipamiento",
@@ -231,6 +246,7 @@
   },
   {
    "id": "barra-led-2",
+   "codigo": "BARRA-LED-2",
    "nombre": "Barra LED (modelo 2)",
    "precio": null,
    "categoria": "equipamiento",
@@ -241,6 +257,7 @@
   },
   {
    "id": "barra-luces-led",
+   "codigo": "BARRA-LUCES-LED",
    "nombre": "Barra Luces LED",
    "precio": null,
    "categoria": "equipamiento",
@@ -251,6 +268,7 @@
   },
   {
    "id": "barra-safari-larga-con-luz",
+   "codigo": "BARRA-SAFARI-LARGA-CON-LUZ",
    "nombre": "Barra Safari Larga Con Luz",
    "precio": 300000,
    "categoria": "equipamiento",
@@ -261,6 +279,7 @@
   },
   {
    "id": "barra-safari-raptor",
+   "codigo": "BARRA-SAFARI-RAPTOR",
    "nombre": "Barra Safari Raptor",
    "precio": 250000,
    "categoria": "equipamiento",
@@ -271,6 +290,7 @@
   },
   {
    "id": "barra-safari-sin-luz",
+   "codigo": "BARRA-SAFARI-SIN-LUZ",
    "nombre": "Barra Safari Sin Luz (modelo 1)",
    "precio": 250000,
    "categoria": "equipamiento",
@@ -281,6 +301,7 @@
   },
   {
    "id": "barra-safari-sin-luz-2",
+   "codigo": "BARRA-SAFARI-SIN-LUZ-2",
    "nombre": "Barra Safari Sin Luz (modelo 2)",
    "precio": 250000,
    "categoria": "equipamiento",
@@ -291,6 +312,7 @@
   },
   {
    "id": "baterias-para-autos",
+   "codigo": "BATERIAS-PARA-AUTOS",
    "nombre": "Baterias Para Autos",
    "precio": 70000,
    "categoria": "accesorios-automotrices",
@@ -301,6 +323,7 @@
   },
   {
    "id": "bocina-hella-12v-118db-doble-corneta",
+   "codigo": "BOCINA-HELLA-12V-118DB-DOBLE-CORNETA",
    "nombre": "Bocina Hella 12v 118db Doble Corneta",
    "precio": 50000,
    "categoria": "accesorios-automotrices",
@@ -311,6 +334,7 @@
   },
   {
    "id": "bota-agua",
+   "codigo": "BOTA-AGUA",
    "nombre": "Bota Agua",
    "precio": 50000,
    "categoria": "equipamiento",
@@ -321,6 +345,7 @@
   },
   {
    "id": "boton-de-encendido",
+   "codigo": "BOTON-DE-ENCENDIDO",
    "nombre": "Boton De Encendido",
    "precio": null,
    "categoria": "sistemas-de-seguridad",
@@ -331,6 +356,7 @@
   },
   {
    "id": "brazo-agricola-de-tiro-de-arrastre",
+   "codigo": "BRAZO-AGRICOLA-DE-TIRO-DE-ARRASTRE",
    "nombre": "Brazo Agricola De Tiro De Arrastre",
    "precio": 35000,
    "categoria": "equipamiento",
@@ -341,6 +367,7 @@
   },
   {
    "id": "cabeceras-de-pantalla",
+   "codigo": "CABECERAS-DE-PANTALLA",
    "nombre": "Cabeceras De Pantalla",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -351,6 +378,7 @@
   },
   {
    "id": "cadena-de-nieve",
+   "codigo": "CADENA-DE-NIEVE",
    "nombre": "Cadena De Nieve",
    "precio": 70000,
    "categoria": "equipamiento",
@@ -361,6 +389,7 @@
   },
   {
    "id": "cadena-de-segurida",
+   "codigo": "CADENA-DE-SEGURIDA",
    "nombre": "Cadena De Seguridad",
    "precio": 80000,
    "categoria": "equipamiento",
@@ -371,6 +400,7 @@
   },
   {
    "id": "caja-de-herramienta",
+   "codigo": "CAJA-DE-HERRAMIENTA",
    "nombre": "Caja De Herramienta",
    "precio": 270000,
    "categoria": "equipamiento",
@@ -381,6 +411,7 @@
   },
   {
    "id": "caja-porta-equipaje",
+   "codigo": "CAJA-PORTA-EQUIPAJE",
    "nombre": "Caja Porta Equipaje",
    "precio": 300000,
    "categoria": "equipamiento",
@@ -391,6 +422,7 @@
   },
   {
    "id": "calce-perfecto",
+   "codigo": "CALCE-PERFECTO",
    "nombre": "Calce Perfecto",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -401,6 +433,7 @@
   },
   {
    "id": "camara-de-espejo-retraceso",
+   "codigo": "CAMARA-DE-ESPEJO-RETRACESO",
    "nombre": "Camara De Espejo Retraceso",
    "precio": 80000,
    "categoria": "equipamiento",
@@ -411,6 +444,7 @@
   },
   {
    "id": "camara-target",
+   "codigo": "CAMARA-TARGET",
    "nombre": "Camara Target",
    "precio": 90000,
    "categoria": "sistemas-video",
@@ -421,6 +455,7 @@
   },
   {
    "id": "carga-de-aire-acondicionado",
+   "codigo": "CARGA-DE-AIRE-ACONDICIONADO",
    "nombre": "Carga De Aire Acondicionado",
    "precio": 35000,
    "categoria": "accesorios-automotrices",
@@ -431,6 +466,7 @@
   },
   {
    "id": "chapa-de-seguridad",
+   "codigo": "CHAPA-DE-SEGURIDAD",
    "nombre": "Cilindro De Seguridad",
    "precio": 40000,
    "categoria": "sistemas-de-seguridad",
@@ -441,6 +477,7 @@
   },
   {
    "id": "chapa-de-seguridad-2",
+   "codigo": "CHAPA-DE-SEGURIDAD-2",
    "nombre": "Chapa De Seguridad",
    "precio": null,
    "categoria": "sistemas-de-seguridad",
@@ -451,6 +488,7 @@
   },
   {
    "id": "chapa-de-seguridad-abus",
+   "codigo": "CHAPA-DE-SEGURIDAD-ABUS",
    "nombre": "Chapa De Seguridad Abus",
    "precio": 120000,
    "categoria": "sistemas-de-seguridad",
@@ -461,6 +499,7 @@
   },
   {
    "id": "chapa-de-seguridad-odis",
+   "codigo": "CHAPA-DE-SEGURIDAD-ODIS",
    "nombre": "Chapa De Seguridad Odis",
    "precio": 80000,
    "categoria": "sistemas-de-seguridad",
@@ -471,6 +510,7 @@
   },
   {
    "id": "cierre-centralizado",
+   "codigo": "CIERRE-CENTRALIZADO",
    "nombre": "Cierre Centralizado",
    "precio": null,
    "categoria": "accesorios-automotrices",
@@ -481,6 +521,7 @@
   },
   {
    "id": "cierre-centralizado-de-portalon",
+   "codigo": "CIERRE-CENTRALIZADO-DE-PORTALON",
    "nombre": "Cierre Centralizado De Portalon",
    "precio": 50000,
    "categoria": "equipamiento",
@@ -491,6 +532,7 @@
   },
   {
    "id": "compresores-de-aire-acondicionado",
+   "codigo": "COMPRESORES-DE-AIRE-ACONDICIONADO",
    "nombre": "Compresores De Aire Acondicionado",
    "precio": null,
    "categoria": "accesorios-automotrices",
@@ -501,6 +543,7 @@
   },
   {
    "id": "copia-de-llave-con-chip",
+   "codigo": "COPIA-DE-LLAVE-CON-CHIP",
    "nombre": "Copia De Llave Con Chip",
    "precio": null,
    "categoria": "sistemas-de-seguridad",
@@ -511,6 +554,7 @@
   },
   {
    "id": "cubre-bordes",
+   "codigo": "CUBRE-BORDES",
    "nombre": "Cubre Bordes",
    "precio": 100000,
    "categoria": "cubre-pick-up",
@@ -521,6 +565,7 @@
   },
   {
    "id": "cubre-pick-cup",
+   "codigo": "CUBRE-PICK-CUP",
    "nombre": "Cubre Pick Cup",
    "precio": 160000,
    "categoria": "equipamiento",
@@ -531,6 +576,7 @@
   },
   {
    "id": "cubre-piso",
+   "codigo": "CUBRE-PISO",
    "nombre": "Cubre Piso",
    "precio": 25000,
    "categoria": "equipamiento",
@@ -541,6 +587,7 @@
   },
   {
    "id": "defensa-acero-alta",
+   "codigo": "DEFENSA-ACERO-ALTA",
    "nombre": "Defensa Acero Alta",
    "precio": 170000,
    "categoria": "defensas",
@@ -551,6 +598,7 @@
   },
   {
    "id": "defensa-baja-cromada",
+   "codigo": "DEFENSA-BAJA-CROMADA",
    "nombre": "Defensa Baja Cromada",
    "precio": 180000,
    "categoria": "defensas",
@@ -561,6 +609,7 @@
   },
   {
    "id": "defensa-baja-negra",
+   "codigo": "DEFENSA-BAJA-NEGRA",
    "nombre": "Defensa Baja Negra",
    "precio": 180000,
    "categoria": "defensas",
@@ -571,6 +620,7 @@
   },
   {
    "id": "defensa-con-luces-led",
+   "codigo": "DEFENSA-CON-LUCES-LED",
    "nombre": "Defensa Con Luces LED",
    "precio": 200000,
    "categoria": "defensas",
@@ -581,6 +631,7 @@
   },
   {
    "id": "defensa-de-acero-baja",
+   "codigo": "DEFENSA-DE-ACERO-BAJA",
    "nombre": "Defensa De Acero Baja",
    "precio": 150000,
    "categoria": "defensas",
@@ -591,6 +642,7 @@
   },
   {
    "id": "defensa-poliuretano",
+   "codigo": "DEFENSA-POLIURETANO",
    "nombre": "Defensa Poliuretano",
    "precio": 150000,
    "categoria": "defensas",
@@ -601,6 +653,7 @@
   },
   {
    "id": "defensa-poliuretano-con-foco",
+   "codigo": "DEFENSA-POLIURETANO-CON-FOCO",
    "nombre": "Defensa Poliuretano Con Foco",
    "precio": 170000,
    "categoria": "defensas",
@@ -611,6 +664,7 @@
   },
   {
    "id": "deflector",
+   "codigo": "DEFLECTOR",
    "nombre": "Deflector",
    "precio": 70000,
    "categoria": "equipamiento",
@@ -621,6 +675,7 @@
   },
   {
    "id": "equipamiento-minero",
+   "codigo": "EQUIPAMIENTO-MINERO",
    "nombre": "Equipamiento Minero",
    "precio": null,
    "categoria": "equipamiento",
@@ -632,6 +687,7 @@
   },
   {
    "id": "fangueras",
+   "codigo": "FANGUERAS",
    "nombre": "Fangueras (modelo 1)",
    "precio": 170000,
    "categoria": "equipamiento",
@@ -642,6 +698,7 @@
   },
   {
    "id": "fangueras-2",
+   "codigo": "FANGUERAS-2",
    "nombre": "Fangueras (modelo 2)",
    "precio": 170000,
    "categoria": "equipamiento",
@@ -652,6 +709,7 @@
   },
   {
    "id": "fangueras-3",
+   "codigo": "FANGUERAS-3",
    "nombre": "Fangueras (modelo 3)",
    "precio": 170000,
    "categoria": "equipamiento",
@@ -662,6 +720,7 @@
   },
   {
    "id": "foco-trasero",
+   "codigo": "FOCO-TRASERO",
    "nombre": "Foco Trasero",
    "precio": null,
    "categoria": "equipamiento",
@@ -672,6 +731,7 @@
   },
   {
    "id": "gancho-de-amarre",
+   "codigo": "GANCHO-DE-AMARRE",
    "nombre": "Ganchos De Amarres",
    "precio": 25000,
    "categoria": "otros",
@@ -682,6 +742,7 @@
   },
   {
    "id": "ganchos-de-lona-maritima",
+   "codigo": "GANCHOS-DE-LONA-MARITIMA",
    "nombre": "Ganchos De Lona Maritima",
    "precio": 10000,
    "categoria": "equipamiento",
@@ -692,6 +753,7 @@
   },
   {
    "id": "gps-tracker",
+   "codigo": "GPS-TRACKER",
    "nombre": "GPS Tracker",
    "precio": 100000,
    "categoria": "sistemas-de-seguridad",
@@ -702,6 +764,7 @@
   },
   {
    "id": "gps-tracker-mlab-4g-lte-ip67",
+   "codigo": "GPS-TRACKER-MLAB-4G-LTE-IP67",
    "nombre": "GPS Tracker Mlab 4g LTE IP67",
    "precio": 80000,
    "categoria": "sistemas-de-seguridad",
@@ -712,6 +775,7 @@
   },
   {
    "id": "grabado-de-patente",
+   "codigo": "GRABADO-DE-PATENTE",
    "nombre": "Grabado De Patente (modelo 1)",
    "precio": 30000,
    "categoria": "sistemas-de-seguridad",
@@ -722,6 +786,7 @@
   },
   {
    "id": "grabado-de-patente-2",
+   "codigo": "GRABADO-DE-PATENTE-2",
    "nombre": "Grabado De Patente (modelo 2)",
    "precio": 30000,
    "categoria": "sistemas-de-seguridad",
@@ -732,6 +797,7 @@
   },
   {
    "id": "inmovilizador-antirrobo-autos",
+   "codigo": "INMOVILIZADOR-ANTIRROBO-AUTOS",
    "nombre": "Inmovilizador Antirrobo",
    "precio": 50000,
    "categoria": "sistemas-de-seguridad",
@@ -742,6 +808,7 @@
   },
   {
    "id": "lamina-de-seguridad",
+   "codigo": "LAMINA-DE-SEGURIDAD",
    "nombre": "Lamina De Seguridad",
    "precio": null,
    "categoria": "sistemas-de-seguridad",
@@ -752,6 +819,7 @@
   },
   {
    "id": "llantas-aluminio-de-alta-calida",
+   "codigo": "LLANTAS-ALUMINIO-DE-ALTA-CALIDA",
    "nombre": "Llantas Aluminio De Alta Calida (modelo 1)",
    "precio": 450000,
    "categoria": "equipamiento",
@@ -762,6 +830,7 @@
   },
   {
    "id": "llantas-aluminio-de-alta-calida-2",
+   "codigo": "LLANTAS-ALUMINIO-DE-ALTA-CALIDA-2",
    "nombre": "Llantas Aluminio De Alta Calida (modelo 2)",
    "precio": 450000,
    "categoria": "equipamiento",
@@ -772,6 +841,7 @@
   },
   {
    "id": "llantas-aluminio-de-alta-calida-3",
+   "codigo": "LLANTAS-ALUMINIO-DE-ALTA-CALIDA-3",
    "nombre": "Llantas Aluminio De Alta Calida (modelo 3)",
    "precio": 450000,
    "categoria": "equipamiento",
@@ -782,6 +852,7 @@
   },
   {
    "id": "llantas-aluminio-de-alta-calida-4",
+   "codigo": "LLANTAS-ALUMINIO-DE-ALTA-CALIDA-4",
    "nombre": "Llantas Aluminio De Alta Calida (modelo 4)",
    "precio": 450000,
    "categoria": "equipamiento",
@@ -792,6 +863,7 @@
   },
   {
    "id": "lona-maritima-flash-cover",
+   "codigo": "LONA-MARITIMA-FLASH-COVER",
    "nombre": "Lona Maritima Flash Cover",
    "precio": 170000,
    "categoria": "cubre-pick-up",
@@ -802,6 +874,7 @@
   },
   {
    "id": "luces-led",
+   "codigo": "LUCES-LED",
    "nombre": "Luces LED",
    "precio": 35000,
    "categoria": "equipamiento",
@@ -812,6 +885,7 @@
   },
   {
    "id": "luces-led-raptor",
+   "codigo": "LUCES-LED-RAPTOR",
    "nombre": "Luces LED Raptor",
    "precio": 50000,
    "categoria": "equipamiento",
@@ -822,6 +896,7 @@
   },
   {
    "id": "mano-acople",
+   "codigo": "MANO-ACOPLE",
    "nombre": "Mano Acople",
    "precio": 20000,
    "categoria": "equipamiento",
@@ -832,6 +907,7 @@
   },
   {
    "id": "mascara-raptor",
+   "codigo": "MASCARA-RAPTOR",
    "nombre": "Mascara Raptor",
    "precio": null,
    "categoria": "equipamiento",
@@ -842,6 +918,7 @@
   },
   {
    "id": "neblineros",
+   "codigo": "NEBLINEROS",
    "nombre": "Neblineros",
    "precio": null,
    "categoria": "equipamiento",
@@ -852,6 +929,7 @@
   },
   {
    "id": "neumaticos",
+   "codigo": "NEUMATICOS",
    "nombre": "Neumaticos",
    "precio": 500000,
    "categoria": "equipamiento",
@@ -862,6 +940,7 @@
   },
   {
    "id": "parabrisas-vidrios-puertas-lunetas-y-aletas",
+   "codigo": "PARABRISAS-VIDRIOS-PUERTAS-LUNETAS-Y-ALETAS",
    "nombre": "Parabrisas, Vidrios Puertas, Lunetas Y Aletas",
    "precio": null,
    "categoria": "accesorios-automotrices",
@@ -872,6 +951,7 @@
   },
   {
    "id": "parachoque",
+   "codigo": "PARACHOQUE",
    "nombre": "Parachoques",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -882,6 +962,7 @@
   },
   {
    "id": "parachoque-l-200-original",
+   "codigo": "PARACHOQUE-L-200-ORIGINAL",
    "nombre": "Parachoque L-200 Original",
    "precio": 160000,
    "categoria": "otros",
@@ -892,6 +973,7 @@
   },
   {
    "id": "parlantes-boss",
+   "codigo": "PARLANTES-BOSS",
    "nombre": "Parlantes Boss",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -902,6 +984,7 @@
   },
   {
    "id": "parlantes-focal",
+   "codigo": "PARLANTES-FOCAL",
    "nombre": "Parlantes Focal",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -912,6 +995,7 @@
   },
   {
    "id": "parlantes-jbl",
+   "codigo": "PARLANTES-JBL",
    "nombre": "Parlantes JBL",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -922,6 +1006,7 @@
   },
   {
    "id": "parlantes-pionner",
+   "codigo": "PARLANTES-PIONNER",
    "nombre": "Parlantes Pionner",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -932,6 +1017,7 @@
   },
   {
    "id": "parlantes-sansui",
+   "codigo": "PARLANTES-SANSUI",
    "nombre": "Parlantes Sansui",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -942,6 +1028,7 @@
   },
   {
    "id": "parlantes-uno",
+   "codigo": "PARLANTES-UNO",
    "nombre": "Parlantes Uno",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -952,6 +1039,7 @@
   },
   {
    "id": "parrilla-de-techo",
+   "codigo": "PARRILLA-DE-TECHO",
    "nombre": "Parrilla De Techo",
    "precio": 120000,
    "categoria": "equipamiento",
@@ -962,6 +1050,7 @@
   },
   {
    "id": "parrilla-porta-equipaje",
+   "codigo": "PARRILLA-PORTA-EQUIPAJE",
    "nombre": "Parrilla Porta Equipaje",
    "precio": 180000,
    "categoria": "equipamiento",
@@ -972,6 +1061,7 @@
   },
   {
    "id": "pisadera-bicolor",
+   "codigo": "PISADERA-BICOLOR",
    "nombre": "Pisadera Bicolor Aluminio Punta Gris",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -982,6 +1072,7 @@
   },
   {
    "id": "pisadera-bicolor-2",
+   "codigo": "PISADERA-BICOLOR-2",
    "nombre": "Pisadera Bicolor Aluminio Gris",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -992,6 +1083,7 @@
   },
   {
    "id": "pisadera-bicolor-3",
+   "codigo": "PISADERA-BICOLOR-3",
    "nombre": "Pisadera Bicolor Aluminio Roja",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -1002,6 +1094,7 @@
   },
   {
    "id": "pisadera-cromada-cabina-simple",
+   "codigo": "PISADERA-CROMADA-CABINA-SIMPLE",
    "nombre": "Pisadera Cromada Cabina Simple",
    "precio": 200000,
    "categoria": "equipamiento",
@@ -1012,6 +1105,7 @@
   },
   {
    "id": "pisadera-de-tubo",
+   "codigo": "PISADERA-DE-TUBO",
    "nombre": "Pisadera De Tubo",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -1022,6 +1116,7 @@
   },
   {
    "id": "pisadera-de-tubo-ovalada",
+   "codigo": "PISADERA-DE-TUBO-OVALADA",
    "nombre": "Pisadera De Tubo Ovalada",
    "precio": 200000,
    "categoria": "equipamiento",
@@ -1032,6 +1127,7 @@
   },
   {
    "id": "pisadera-electrica",
+   "codigo": "PISADERA-ELECTRICA",
    "nombre": "Pisadera Electrica",
    "precio": 900000,
    "categoria": "equipamiento",
@@ -1042,6 +1138,7 @@
   },
   {
    "id": "pisadera-plana-aluminio",
+   "codigo": "PISADERA-PLANA-ALUMINIO",
    "nombre": "Pisadera Plana Aluminio",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -1052,6 +1149,7 @@
   },
   {
    "id": "pisadera-plana-bicolor-l-200",
+   "codigo": "PISADERA-PLANA-BICOLOR-L-200",
    "nombre": "Pisadera Plana Bicolor L-200",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -1062,6 +1160,7 @@
   },
   {
    "id": "pisadera-raptor-4x4",
+   "codigo": "PISADERA-RAPTOR-4X4",
    "nombre": "Pisadera Raptor 4x4",
    "precio": 200000,
    "categoria": "otros",
@@ -1072,6 +1171,7 @@
   },
   {
    "id": "pisadera-raptor-f-150",
+   "codigo": "PISADERA-RAPTOR-F-150",
    "nombre": "Pisadera Raptor F-150",
    "precio": 200000,
    "categoria": "equipamiento",
@@ -1082,6 +1182,7 @@
   },
   {
    "id": "pisadera-revo-original-plastico",
+   "codigo": "PISADERA-REVO-ORIGINAL-PLASTICO",
    "nombre": "Pisadera Revo Original Plastico",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -1092,6 +1193,7 @@
   },
   {
    "id": "pisadera-safari",
+   "codigo": "PISADERA-SAFARI",
    "nombre": "Pisadera Safari",
    "precio": 200000,
    "categoria": "equipamiento",
@@ -1102,6 +1204,7 @@
   },
   {
    "id": "pisadera-silverado-negra-2020",
+   "codigo": "PISADERA-SILVERADO-NEGRA-2020",
    "nombre": "Pisadera Silverado Negra",
    "precio": 200000,
    "categoria": "equipamiento",
@@ -1112,6 +1215,7 @@
   },
   {
    "id": "pisadera-trd-plana",
+   "codigo": "PISADERA-TRD-PLANA",
    "nombre": "Pisadera TRD Plana",
    "precio": 170000,
    "categoria": "equipamiento",
@@ -1122,6 +1226,7 @@
   },
   {
    "id": "pisadera-trd-tubo",
+   "codigo": "PISADERA-TRD-TUBO",
    "nombre": "Pisadera TRD Tubo",
    "precio": 170000,
    "categoria": "equipamiento",
@@ -1132,6 +1237,7 @@
   },
   {
    "id": "plumillas",
+   "codigo": "PLUMILLAS",
    "nombre": "Plumillas",
    "precio": 10000,
    "categoria": "accesorios-automotrices",
@@ -1142,6 +1248,7 @@
   },
   {
    "id": "porta-bicibleta",
+   "codigo": "PORTA-BICIBLETA",
    "nombre": "Porta Bicibletas",
    "precio": 80000,
    "categoria": "equipamiento",
@@ -1152,6 +1259,7 @@
   },
   {
    "id": "programacion-de-llave",
+   "codigo": "PROGRAMACION-DE-LLAVE",
    "nombre": "Programacion De Llave",
    "precio": null,
    "categoria": "accesorios-automotrices",
@@ -1162,6 +1270,7 @@
   },
   {
    "id": "punta-de-lona-maritima",
+   "codigo": "PUNTA-DE-LONA-MARITIMA",
    "nombre": "Punta De Lona Maritima",
    "precio": 20000,
    "categoria": "equipamiento",
@@ -1172,6 +1281,7 @@
   },
   {
    "id": "rack-de-carga",
+   "codigo": "RACK-DE-CARGA",
    "nombre": "Rack De Carga",
    "precio": 350000,
    "categoria": "equipamiento",
@@ -1182,6 +1292,7 @@
   },
   {
    "id": "radio-con-pantalla-boss",
+   "codigo": "RADIO-CON-PANTALLA-BOSS",
    "nombre": "Radio Con Pantalla Boss",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1192,6 +1303,7 @@
   },
   {
    "id": "radio-con-pantalla-bowman",
+   "codigo": "RADIO-CON-PANTALLA-BOWMAN",
    "nombre": "Radio Con Pantalla Bowman",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1202,6 +1314,7 @@
   },
   {
    "id": "radio-con-pantalla-digitel",
+   "codigo": "RADIO-CON-PANTALLA-DIGITEL",
    "nombre": "Radio Con Pantalla Digitel",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1212,6 +1325,7 @@
   },
   {
    "id": "radio-con-pantalla-pionner",
+   "codigo": "RADIO-CON-PANTALLA-PIONNER",
    "nombre": "Radio Con Pantalla Pionner",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1222,6 +1336,7 @@
   },
   {
    "id": "radio-con-pantalla-target",
+   "codigo": "RADIO-CON-PANTALLA-TARGET",
    "nombre": "Radio Con Pantalla Target",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1232,6 +1347,7 @@
   },
   {
    "id": "radio-con-pantalla-tasbel",
+   "codigo": "RADIO-CON-PANTALLA-TASBEL",
    "nombre": "Radio Con Pantalla Tasbel",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1242,6 +1358,7 @@
   },
   {
    "id": "radio-de-un-din",
+   "codigo": "RADIO-DE-UN-DIN",
    "nombre": "Radio De Un Din Pioneer (modelo 1)",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1252,6 +1369,7 @@
   },
   {
    "id": "radio-de-un-din-2",
+   "codigo": "RADIO-DE-UN-DIN-2",
    "nombre": "Radio De Un Din Pioneer (modelo 2)",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1262,6 +1380,7 @@
   },
   {
    "id": "radio-de-un-din-3",
+   "codigo": "RADIO-DE-UN-DIN-3",
    "nombre": "Radio De Un Din JVC",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1272,6 +1391,7 @@
   },
   {
    "id": "radio-de-un-din-aiwa",
+   "codigo": "RADIO-DE-UN-DIN-AIWA",
    "nombre": "Radio De Un Din Aiwa",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1282,6 +1402,7 @@
   },
   {
    "id": "radio-de-un-din-blaupunkt",
+   "codigo": "RADIO-DE-UN-DIN-BLAUPUNKT",
    "nombre": "Radio De Un Din Blaupunkt",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1292,6 +1413,7 @@
   },
   {
    "id": "radio-de-un-din-jbl",
+   "codigo": "RADIO-DE-UN-DIN-JBL",
    "nombre": "Radio De Un Din JBL",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1302,6 +1424,7 @@
   },
   {
    "id": "radio-de-un-din-kenwood",
+   "codigo": "RADIO-DE-UN-DIN-KENWOOD",
    "nombre": "Radio De Un Din Kenwood",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1312,6 +1435,7 @@
   },
   {
    "id": "reparacion-de-alza-vidrios",
+   "codigo": "REPARACION-DE-ALZA-VIDRIOS",
    "nombre": "Reparacion De Alza Vidrios",
    "precio": 40000,
    "categoria": "sistemas-de-seguridad",
@@ -1322,6 +1446,7 @@
   },
   {
    "id": "retrovisor",
+   "codigo": "RETROVISOR",
    "nombre": "Retrovisor",
    "precio": 80000,
    "categoria": "equipamiento",
@@ -1332,6 +1457,7 @@
   },
   {
    "id": "sensores-de-retrocesos",
+   "codigo": "SENSORES-DE-RETROCESOS",
    "nombre": "Sensores De Retrocesos",
    "precio": 70000,
    "categoria": "equipamiento",
@@ -1342,6 +1468,7 @@
   },
   {
    "id": "subwoofer-hawk",
+   "codigo": "SUBWOOFER-HAWK",
    "nombre": "Subwoofer Amplificado Hawk Hk-10al",
    "precio": null,
    "categoria": "otros",
@@ -1352,6 +1479,7 @@
   },
   {
    "id": "subwoofer-hawk-2",
+   "codigo": "SUBWOOFER-HAWK-2",
    "nombre": "Subwoofer Hawk",
    "precio": null,
    "categoria": "sistemas-de-audio",
@@ -1362,6 +1490,7 @@
   },
   {
    "id": "tapa-plegable-trifold",
+   "codigo": "TAPA-PLEGABLE-TRIFOLD",
    "nombre": "Tapa Plegable Trifold",
    "precio": 450000,
    "categoria": "cubre-pick-up",
@@ -1372,6 +1501,7 @@
   },
   {
    "id": "tapa-retractil",
+   "codigo": "TAPA-RETRACTIL",
    "nombre": "Tapa Retractil",
    "precio": 890000,
    "categoria": "cubre-pick-up",
@@ -1382,6 +1512,7 @@
   },
   {
    "id": "tercera-luz-de-freno-de-barra",
+   "codigo": "TERCERA-LUZ-DE-FRENO-DE-BARRA",
    "nombre": "Tercera Luz De Freno De Barra",
    "precio": 25000,
    "categoria": "equipamiento",
@@ -1392,6 +1523,7 @@
   },
   {
    "id": "tiro-de-arrastre-amarok",
+   "codigo": "TIRO-DE-ARRASTRE-AMAROK",
    "nombre": "Tiro De Arrastre Amarok",
    "precio": 120000,
    "categoria": "equipamiento",
@@ -1402,6 +1534,7 @@
   },
   {
    "id": "tiro-de-arrastre-importados",
+   "codigo": "TIRO-DE-ARRASTRE-IMPORTADOS",
    "nombre": "Tiro De Arrastre Importados",
    "precio": 200000,
    "categoria": "equipamiento",
@@ -1412,6 +1545,7 @@
   },
   {
    "id": "tiro-de-arrastre-nacional",
+   "codigo": "TIRO-DE-ARRASTRE-NACIONAL",
    "nombre": "Tiro De Arrastre Nacional",
    "precio": 150000,
    "categoria": "equipamiento",
@@ -1422,6 +1556,7 @@
   },
   {
    "id": "traba-cinturon-de-seguridad",
+   "codigo": "TRABA-CINTURON-DE-SEGURIDAD",
    "nombre": "Traba Cinturon De Seguridad",
    "precio": 20000,
    "categoria": "accesorios-automotrices",
@@ -1432,6 +1567,7 @@
   },
   {
    "id": "traba-rueda",
+   "codigo": "TRABA-RUEDA",
    "nombre": "Traba Rueda",
    "precio": 20000,
    "categoria": "accesorios-automotrices",
@@ -1442,6 +1578,7 @@
   },
   {
    "id": "ventas-e-instalaciones-de-parabrias",
+   "codigo": "VENTAS-E-INSTALACIONES-DE-PARABRIAS",
    "nombre": "Ventas E Instalaciones De Parabrias",
    "precio": null,
    "categoria": "accesorios-automotrices",
@@ -1452,6 +1589,7 @@
   },
   {
    "id": "cp-01",
+   "codigo": "CP-01",
    "nombre": "Pisos Calce Perfecto 5D Toyota Yaris 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1464,6 +1602,7 @@
   },
   {
    "id": "cp-02",
+   "codigo": "CP-02",
    "nombre": "Pisos Calce Perfecto 5D Toyota Corolla Sedan 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1476,6 +1615,7 @@
   },
   {
    "id": "cp-03",
+   "codigo": "CP-03",
    "nombre": "Pisos Calce Perfecto 5D Toyota Hilux 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1488,6 +1628,7 @@
   },
   {
    "id": "cp-04",
+   "codigo": "CP-04",
    "nombre": "Pisos Calce Perfecto 5D Toyota RAV4 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1500,6 +1641,7 @@
   },
   {
    "id": "cp-05",
+   "codigo": "CP-05",
    "nombre": "Pisos Calce Perfecto 5D Toyota Corolla Cross 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1512,6 +1654,7 @@
   },
   {
    "id": "cp-06",
+   "codigo": "CP-06",
    "nombre": "Pisos Calce Perfecto 5D Toyota Fortuner 2026",
    "precio": 169000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1524,6 +1667,7 @@
   },
   {
    "id": "cp-07",
+   "codigo": "CP-07",
    "nombre": "Pisos Calce Perfecto 5D Toyota 4runner 2026",
    "precio": 169000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1536,6 +1680,7 @@
   },
   {
    "id": "cp-08",
+   "codigo": "CP-08",
    "nombre": "Pisos Calce Perfecto 5D Hyundai Tucson 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1548,6 +1693,7 @@
   },
   {
    "id": "cp-09",
+   "codigo": "CP-09",
    "nombre": "Pisos Calce Perfecto 5D Hyundai Santa Fe 2026",
    "precio": 169000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1560,6 +1706,7 @@
   },
   {
    "id": "cp-10",
+   "codigo": "CP-10",
    "nombre": "Pisos Calce Perfecto 5D Nissan Kicks 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1572,6 +1719,7 @@
   },
   {
    "id": "cp-11",
+   "codigo": "CP-11",
    "nombre": "Pisos Calce Perfecto 5D Nissan Versa 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1584,6 +1732,7 @@
   },
   {
    "id": "cp-12",
+   "codigo": "CP-12",
    "nombre": "Pisos Calce Perfecto 5D Mitsubishi L200 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1596,6 +1745,7 @@
   },
   {
    "id": "cp-13",
+   "codigo": "CP-13",
    "nombre": "Pisos Calce Perfecto 5D Mitsubishi Montero 2026",
    "precio": 169000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1608,6 +1758,7 @@
   },
   {
    "id": "cp-14",
+   "codigo": "CP-14",
    "nombre": "Pisos Calce Perfecto 5D Jetour X70 2026",
    "precio": 169000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1620,6 +1771,7 @@
   },
   {
    "id": "cp-15",
+   "codigo": "CP-15",
    "nombre": "Pisos Calce Perfecto 5D Jetour X70 Plus 2026",
    "precio": 169000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1632,6 +1784,7 @@
   },
   {
    "id": "cp-16",
+   "codigo": "CP-16",
    "nombre": "Pisos Calce Perfecto 5D Ford Ranger 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1644,6 +1797,7 @@
   },
   {
    "id": "cp-17",
+   "codigo": "CP-17",
    "nombre": "Pisos Calce Perfecto 5D Ford F-150 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1656,6 +1810,7 @@
   },
   {
    "id": "cp-18",
+   "codigo": "CP-18",
    "nombre": "Pisos Calce Perfecto 5D Ford Territory 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1668,6 +1823,7 @@
   },
   {
    "id": "cp-19",
+   "codigo": "CP-19",
    "nombre": "Pisos Calce Perfecto 5D Kia Sportage 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1680,6 +1836,7 @@
   },
   {
    "id": "cp-20",
+   "codigo": "CP-20",
    "nombre": "Pisos Calce Perfecto 5D Kia Sorento 2026",
    "precio": 169000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1690,6 +1847,7 @@
   },
   {
    "id": "cp-21",
+   "codigo": "CP-21",
    "nombre": "Pisos Calce Perfecto 5D Kia Soluto 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1702,6 +1860,7 @@
   },
   {
    "id": "cp-22",
+   "codigo": "CP-22",
    "nombre": "Pisos Calce Perfecto 5D Citroen C-Elysée 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1714,6 +1873,7 @@
   },
   {
    "id": "cp-23",
+   "codigo": "CP-23",
    "nombre": "Pisos Calce Perfecto 5D Peugeot 5008 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1726,6 +1886,7 @@
   },
   {
    "id": "cp-24",
+   "codigo": "CP-24",
    "nombre": "Pisos Calce Perfecto 5D Peugeot 3008 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1738,6 +1899,7 @@
   },
   {
    "id": "cp-25",
+   "codigo": "CP-25",
    "nombre": "Pisos Calce Perfecto 5D Chery Tiggo 8 Pro 2026",
    "precio": 169000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1750,6 +1912,7 @@
   },
   {
    "id": "cp-26",
+   "codigo": "CP-26",
    "nombre": "Pisos Calce Perfecto 5D Toyota Prado 2026",
    "precio": 169000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1762,6 +1925,7 @@
   },
   {
    "id": "cp-27",
+   "codigo": "CP-27",
    "nombre": "Pisos Calce Perfecto 5D Chevrolet Silverado 2026",
    "precio": 143000,
    "categoria": "pisos-calce-perfecto-5d",
@@ -1774,6 +1938,7 @@
   },
   {
    "id": "cp-28",
+   "codigo": "CP-28",
    "nombre": "Protector De Cabina Toyota Hilux 2026",
    "precio": 143000,
    "categoria": "protectores-de-cabina",
@@ -1786,6 +1951,7 @@
   },
   {
    "id": "cp-29",
+   "codigo": "CP-29",
    "nombre": "Protector De Cabina Mitsubishi L200 2026",
    "precio": 143000,
    "categoria": "protectores-de-cabina",
