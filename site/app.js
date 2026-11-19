@@ -267,7 +267,8 @@ renderCart();
 
 /* ---------- asesor virtual (asesor.js) ---------- */
 // Las tarjetas del asesor agregan al carrito real de la tienda
-window.tiendaAddToCart = id => { if (!byId(id)) return false; addToCart(id, 1); return true; };
+// Desde el asesor: sin el aviso flotante (el chat muestra su propio resumen del carrito)
+window.tiendaAddToCart = id => { if (!byId(id)) return false; cart[id] = Math.min(99, (cart[id] || 0) + 1); saveCart(); renderCart(); return true; };
 window.tiendaOpenCart = () => openDrawer();
 // ?carrito=1 abre el carrito (lo usa el asesor desde las fichas de producto)
 if (new URLSearchParams(location.search).get('carrito') === '1') openDrawer();

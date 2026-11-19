@@ -107,6 +107,18 @@
     pintarContador();
     return true;
   }
+  /** Un solo aviso de carrito al final del chat: se reemplaza en cada "Añadir" (no se apilan). */
+  function avisoCarrito(nombre) {
+    var viejo = msgs.querySelector('.as-ok-row'); if (viejo) viejo.remove();
+    var c = leerCarrito(), n = 0, items = 0, total = 0, precios = {};
+    if (catalog) catalog.products.forEach(function (x) { precios[x.id] = x.price; });
+    for (var k in c) { var q = Number(c[k]) || 0; n += q; items++; if (precios[k] != null) total += precios[k] * q; }
+    msgs.insertAdjacentHTML('beforeend', '<div class="as-row as-ok-row">' + avatar() + '<div class="as-bot as-ok">' +
+      '<p>✓ Añadiste <b>' + esc(nombre) + '</b>.</p>' +
+      '<p class="as-ok-res">🛒 Tu carrito: <b>' + n + ' producto' + (n === 1 ? '' : 's') + '</b>' + (total ? ' · ' + fmt(total) : '') + '</p>' +
+      '<button type="button" class="as-vercarrito" data-ver-carrito>Ver carrito y enviar pedido</button></div></div>');
+    scroll();
+  }
   function verCarrito() {
     if (typeof window.tiendaOpenCart === 'function') { close(); window.tiendaOpenCart(); }
     else location.href = '/?carrito=1';
@@ -213,7 +225,7 @@
     welcome();
     st.history.forEach(function (m) { if (m.role === 'user') userBubble(m.content); else botBubble(m.content); });
     var c = root.querySelector('.as-count');
-    if (catalog) c.textContent = 'Catálogo ' + catalog.products.length + ' productos';
+    if (catalog) c.textContent = catalog.products.length + ' productos';
   }
 
   var busy = false;
@@ -266,10 +278,7 @@
       var p = catalog && catalog.products.find(function (x) { return x.id === id; });
       if (!agregarAlCarrito(id)) { a.textContent = 'No se pudo'; return; }
       a.textContent = '✓ Añadido';
-      var n = contarCarrito();
-      msgs.insertAdjacentHTML('beforeend', '<div class="as-row">' + avatar() + '<div class="as-bot as-ok"><p>✓ <b>' + esc(p ? title(p.name) : 'Producto') + '</b> quedó en tu carrito (' + n + ' producto' + (n === 1 ? '' : 's') + ').</p>' +
-        '<button type="button" class="as-vercarrito" data-ver-carrito>🛒 Ver carrito y enviar pedido</button></div></div>');
-      scroll();
+      avisoCarrito(p ? title(p.name) : 'Producto');
     }
   });
   window.abrirAsesor = open;
