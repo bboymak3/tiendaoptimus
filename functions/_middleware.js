@@ -58,7 +58,10 @@ export async function onRequest(context) {
     }
     if (path === '/catalogo-optimuscars.json') {
       const ctx = prepare(await loadCatalog(env));
-      return json(catalogoLite(ctx, hoy()), 200, { 'Cache-Control': 'public, max-age=300', 'Access-Control-Allow-Origin': 'https://optimuscars.cl' });
+      // optimuscars.cl lee este catálogo desde el navegador (CORS solo para sus dominios)
+      const origen = request.headers.get('Origin') || '';
+      const permitido = ['https://optimuscars.cl', 'https://www.optimuscars.cl'].includes(origen) ? origen : 'https://optimuscars.cl';
+      return json(catalogoLite(ctx, hoy()), 200, { 'Cache-Control': 'public, max-age=120', 'Access-Control-Allow-Origin': permitido, Vary: 'Origin' });
     }
     if (path === '/' || path === '/index.html') {
       const res = await next();

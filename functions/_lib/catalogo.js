@@ -23,6 +23,7 @@ export function rowToProduct(r) {
     longDesc: desc,
     categories: [...new Set([principal, ...extra])],
     images: [r.imagen_url, r.imagen_url_2, r.imagen_url_3].filter(u => /^https:\/\//.test(u || '')),
+    featured: Number(r.destacado) === 1,
   };
 }
 

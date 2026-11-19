@@ -15,7 +15,6 @@
   Cache-Control: public, max-age=300
 /catalogo-optimuscars.json
   Cache-Control: public, max-age=300
-  Access-Control-Allow-Origin: https://optimuscars.cl
 
 /img/*
   Cache-Control: public, max-age=2592000
