@@ -1,0 +1,221 @@
+/* ============================================================
+   Asesor virtual · Optimus AI — chat propio de Tienda Optimus Cars.
+   Conversa con la IA de OptimusBot (botproducto.makeseo.app, tenant 37) y
+   muestra los productos que recomienda como tarjetas con foto, precio,
+   "Ver fotos y ficha" y "Añadir" (carrito real de la tienda).
+   Se incluye con: <link rel="stylesheet" href="/asesor.css"> + <script src="/asesor.js" defer>
+   ============================================================ */
+(function () {
+  'use strict';
+  var API = 'https://botproducto.makeseo.app/api/chat?t=37';
+  var WA = '56945398710';
+  var KEY = 'asesor_optimus_v1';
+
+  var CHIPS = [
+    ['🚙', 'Pisos 5D para mi auto', 'Quiero pisos Calce Perfecto 5D para mi auto'],
+    ['🛻', 'Protector de cabina', '¿Qué protectores de cabina tienen?'],
+    ['🔩', 'Barras y pisaderas', 'Busco barras antivuelco o pisaderas para mi camioneta'],
+    ['🛡️', 'Defensas', '¿Qué defensas tienen?'],
+    ['🔊', 'Radios y audio', 'Busco radio con pantalla o parlantes'],
+    ['🔒', 'Alarmas y GPS', 'Busco alarma o GPS para mi vehículo'],
+  ];
+
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); };
+  var fmt = function (n) { return '$' + Number(n).toLocaleString('es-CL'); };
+  var title = function (s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim()
+      .replace(/(^|[\s(\/-])([a-záéíóúñü])/g, function (m, a, b) { return a + b.toUpperCase(); })
+      .replace(/\b(\d+)d\b/gi, '$1D').replace(/\bLed\b/g, 'LED').replace(/\bGps\b/g, 'GPS').replace(/\bRav4\b/g, 'RAV4');
+  };
+
+  // ---------- estado (se conserva al cambiar de página) ----------
+  var st = { history: [], session: null, open: false };
+  try { var g = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (g && Array.isArray(g.history)) st = g; } catch (_) {}
+  var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify({ history: st.history.slice(-30), session: st.session, open: st.open })); } catch (_) {} };
+
+  // ---------- catálogo (para las tarjetas) ----------
+  var catalog = null;
+  function loadCatalog() {
+    if (catalog) return Promise.resolve(catalog);
+    if (window.__PRODUCTS__ && window.__PRODUCTS__.products) catalog = window.__PRODUCTS__;
+    return fetch('/api/productos').then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .catch(function () { return fetch('/products.json').then(function (r) { return r.json(); }); })
+      .then(function (d) { if (d && d.products && d.products.length) catalog = d; return catalog; })
+      .catch(function () { return catalog; });
+  }
+  function catName(id) {
+    var c = catalog && (catalog.categories || []).find(function (x) { return x.id === id; });
+    return c ? c.name : '';
+  }
+  function findProduct(name) {
+    var q = norm(name); if (!q || !catalog) return null;
+    var ps = catalog.products, i;
+    for (i = 0; i < ps.length; i++) if (norm(ps[i].name) === q) return ps[i];
+    var c = ps.filter(function (p) { var n = norm(p.name); return n.indexOf(q) >= 0 || q.indexOf(n) >= 0; });
+    c.sort(function (a, b) { return Math.abs(norm(a.name).length - q.length) - Math.abs(norm(b.name).length - q.length); });
+    return c[0] || null;
+  }
+
+  // ---------- interfaz ----------
+  var LOGO = '/img/logo-optimus-cars.webp';
+  var root = document.createElement('div');
+  root.className = 'as-root';
+  root.innerHTML =
+    '<button type="button" class="as-fab" aria-label="Abrir asesor virtual" aria-expanded="false">' +
+      '<span class="as-onda" aria-hidden="true"></span>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.3A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>' +
+      '<span class="as-fab-tag">Asesor</span>' +
+    '</button>' +
+    '<section class="as-panel" role="dialog" aria-modal="false" aria-labelledby="asTitulo" hidden>' +
+      '<header class="as-head">' +
+        '<span class="as-logo"><img src="' + LOGO + '" alt="" width="30" height="36"><i></i></span>' +
+        '<div class="as-tit"><b id="asTitulo">Asesor virtual • Optimus AI</b><small><i></i> En línea · <span class="as-count">Catálogo de la tienda</span></small></div>' +
+        '<button type="button" class="as-x" aria-label="Cerrar asesor">✕</button>' +
+      '</header>' +
+      '<div class="as-msgs" aria-live="polite"></div>' +
+      '<form class="as-form">' +
+        '<input class="as-in" type="text" placeholder="Escribe qué buscas o el modelo de tu auto…" aria-label="Escribe tu consulta" maxlength="1500" autocomplete="off">' +
+        '<button class="as-send" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg></button>' +
+      '</form>' +
+      '<p class="as-note">Asistencia automatizada respaldada por el equipo de Optimus Cars.</p>' +
+    '</section>';
+  document.body.appendChild(root);
+
+  var fab = root.querySelector('.as-fab'), panel = root.querySelector('.as-panel'),
+      msgs = root.querySelector('.as-msgs'), form = root.querySelector('.as-form'),
+      input = root.querySelector('.as-in'), send = root.querySelector('.as-send');
+
+  function scroll() { msgs.scrollTop = msgs.scrollHeight; }
+  function avatar() { return '<span class="as-ai" aria-hidden="true">AI</span>'; }
+
+  // Texto del bot: escapa todo, luego **negrita** y links a sitios propios / WhatsApp
+  function rich(t) {
+    return esc(t)
+      .replace(/\*\*([^*]{1,120})\*\*/g, '<b>$1</b>')
+      .replace(/(https:\/\/(?:tienda\.optimuscars\.cl|optimuscars\.cl|wa\.me)[^\s<)]*)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  }
+
+  function card(p) {
+    var cat = catName((p.categories || [])[0]);
+    var precio = p.price != null ? fmt(p.price) : 'Consultar';
+    var sub = String(p.shortDesc || '').replace(/\s+/g, ' ').slice(0, 90);
+    return '<article class="as-card">' +
+      '<a class="as-card-img" href="/producto/' + encodeURIComponent(p.id) + '/"><img src="' + esc(p.images[0] || '/icon-192.png') + '" alt="' + esc(title(p.name)) + '" loading="lazy"></a>' +
+      '<div class="as-card-info">' +
+        '<span class="as-card-tag">' + esc((cat ? cat + ' • ' : '') + precio) + '</span>' +
+        '<b class="as-card-name">' + esc(title(p.name)) + '</b>' +
+        (sub ? '<span class="as-card-sub">' + esc(sub) + '</span>' : '') +
+        '<span class="as-card-acts"><a href="/producto/' + encodeURIComponent(p.id) + '/">Ver fotos y ficha →</a>' +
+        '<button type="button" data-add="' + esc(p.id) + '">+ Añadir</button></span>' +
+      '</div></article>';
+  }
+
+  function waBtn(texto) {
+    return '<a class="as-wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(texto || 'Hola! Vengo del asesor virtual de Tienda Optimus Cars.') + '" target="_blank" rel="noopener">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.3A8.5 8.5 0 1 1 21 12Z"/></svg> Contactar por WhatsApp</a>';
+  }
+
+  /** Respuesta del bot: texto + tarjetas de [FOTO:...] / [LISTA] */
+  function botBubble(raw, intro) {
+    var fotos = [], lista = false;
+    var t = String(raw || '').replace(/\[PEDIDO\][\s\S]*?\[\/PEDIDO\]/g, '');
+    if (/\[LISTA\]/.test(t)) lista = true;
+    t = t.replace(/\[LISTA\]/g, '\u0001');
+    // El texto antes de la primera foto va arriba; el resto, debajo de las tarjetas (como una ficha)
+    var corte = t.search(/\[FOTO:|\u0001/);
+    var antes = corte >= 0 ? t.slice(0, corte) : t;
+    var despues = corte >= 0 ? t.slice(corte) : '';
+    despues = despues.replace(/\[FOTO:\s*([^\]]{1,160})\]/g, function (m, n) { var p = findProduct(n); if (p && fotos.indexOf(p) < 0) fotos.push(p); return ''; });
+    var limpio = function (x) { return x.replace(/\u0001/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/^[\s,.;:]+/, '').trim(); };
+    antes = limpio(antes); despues = limpio(despues);
+    if (lista && catalog && !fotos.length) {
+      fotos = catalog.products.filter(function (p) { return /calce perfecto|protector de cabina/i.test(p.name); }).slice(0, 3);
+    }
+    var cards = fotos.slice(0, 3).map(card).join('');
+    var mentionsWA = /whatsapp|persona real|asesor humano/i.test(antes + ' ' + despues);
+    var html = '<div class="as-row">' + avatar() + '<div class="as-bot">' +
+      (intro ? '<b class="as-hola">' + esc(intro) + '</b>' : '') +
+      (antes ? '<p>' + rich(antes) + '</p>' : '') +
+      (cards ? '<div class="as-cards">' + cards + '</div>' : '') +
+      (despues ? '<p>' + rich(despues) + '</p>' : '') +
+      (lista ? '<p><a class="as-more" href="/#catalogo">Ver el catálogo completo →</a></p>' : '') +
+      (mentionsWA ? waBtn() : '') +
+      '</div></div>';
+    msgs.insertAdjacentHTML('beforeend', html);
+    scroll();
+  }
+  function userBubble(t) {
+    msgs.insertAdjacentHTML('beforeend', '<div class="as-row me"><div class="as-me">' + esc(t) + '</div></div>');
+    scroll();
+  }
+  function welcome() {
+    var n = catalog ? catalog.products.length : 166;
+    botBubble('Conozco el precio, las fotos y la ficha de los ' + n + ' productos de la tienda: pisos Calce Perfecto 5D a la medida, protectores de cabina y accesorios 4x4. ¿Qué buscas para tu vehículo?', '¡Hola! Soy tu asesor virtual');
+    msgs.insertAdjacentHTML('beforeend', '<div class="as-chips">' + CHIPS.map(function (c) {
+      return '<button type="button" data-q="' + esc(c[2]) + '"><span aria-hidden="true">' + c[0] + '</span> ' + esc(c[1]) + '</button>';
+    }).join('') + '<a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola! Quiero hablar con una persona de Tienda Optimus Cars.') + '" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> Hablar con una persona</a></div>');
+  }
+  function typing(on) {
+    var el = msgs.querySelector('.as-typing');
+    if (on && !el) { msgs.insertAdjacentHTML('beforeend', '<div class="as-row as-typing">' + avatar() + '<div class="as-bot"><span class="as-dots"><i></i><i></i><i></i></span></div></div>'); scroll(); }
+    if (!on && el) el.remove();
+  }
+
+  function render() {
+    msgs.innerHTML = '';
+    welcome();
+    st.history.forEach(function (m) { if (m.role === 'user') userBubble(m.content); else botBubble(m.content); });
+    var c = root.querySelector('.as-count');
+    if (catalog) c.textContent = 'Catálogo ' + catalog.products.length + ' productos';
+  }
+
+  var busy = false;
+  function ask(text) {
+    text = String(text || '').trim().slice(0, 1500);
+    if (!text || busy) return;
+    busy = true; send.disabled = true;
+    var chips = msgs.querySelector('.as-chips'); if (chips && st.history.length === 0) chips.classList.add('used');
+    userBubble(text);
+    st.history.push({ role: 'user', content: text }); save();
+    typing(true);
+    fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: st.history.slice(-12), session_id: st.session }),
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      typing(false);
+      if (d.error) { botBubble('Ups, no pude responder ahora. Escríbenos por WhatsApp y te atendemos al tiro.\nhttps://wa.me/' + WA); return; }
+      st.session = d.session_id || st.session;
+      st.history.push({ role: 'assistant', content: d.response || '' }); save();
+      botBubble(d.response);
+    }).catch(function () {
+      typing(false);
+      botBubble('Sin conexión. Intenta de nuevo o escríbenos por WhatsApp: https://wa.me/' + WA);
+    }).then(function () { busy = false; send.disabled = false; input.focus(); });
+  }
+
+  function open() {
+    panel.hidden = false; fab.hidden = true; fab.setAttribute('aria-expanded', 'true');
+    st.open = true; save();
+    loadCatalog().then(render);
+    setTimeout(function () { input.focus(); }, 50);
+  }
+  function close() { panel.hidden = true; fab.hidden = false; fab.setAttribute('aria-expanded', 'false'); st.open = false; save(); fab.focus(); }
+
+  fab.addEventListener('click', open);
+  root.querySelector('.as-x').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value; input.value = ''; ask(t); });
+  msgs.addEventListener('click', function (e) {
+    var q = e.target.closest('[data-q]'); if (q) { ask(q.getAttribute('data-q')); return; }
+    var a = e.target.closest('[data-add]');
+    if (a) {
+      var id = a.getAttribute('data-add');
+      if (typeof window.tiendaAddToCart === 'function') { window.tiendaAddToCart(id); a.textContent = '✓ Añadido'; }
+      else location.href = '/?p=' + encodeURIComponent(id);
+    }
+  });
+  window.abrirAsesor = open;
+  if (st.open && window.innerWidth >= 640) open();
+})();

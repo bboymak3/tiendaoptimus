@@ -24,6 +24,7 @@
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/asesor.css">
 <!-- SEO:JSONLD -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["OnlineStore","AutoPartsStore"],"@id":"https://tienda.optimuscars.cl/#tienda","name":"Tienda Optimus Cars","url":"https://tienda.optimuscars.cl/","logo":"https://tienda.optimuscars.cl/icon-512.png","image":"https://tienda.optimuscars.cl/img/banner/bannerprincipal.webp","description":"Tienda en línea de Optimus Cars: pisos Calce Perfecto 5D a la medida, protectores de cabina, accesorios 4x4, audio, iluminación y seguridad para tu vehículo. Santiago de Chile.","telephone":"+56945398710","priceRange":"$$","currenciesAccepted":"CLP","paymentAccepted":"Efectivo, Transferencia, Tarjeta","address":{"@type":"PostalAddress","addressLocality":"Santiago","addressRegion":"Región Metropolitana","addressCountry":"CL"},"areaServed":{"@type":"Country","name":"Chile"},"parentOrganization":{"@type":"AutomotiveBusiness","@id":"https://optimuscars.cl/#business","name":"Optimus Cars SPA","url":"https://optimuscars.cl/"},"sameAs":["https://optimuscars.cl/"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://tienda.optimuscars.cl/#web","url":"https://tienda.optimuscars.cl/","name":"Tienda Optimus Cars","inLanguage":"es-CL","publisher":{"@id":"https://tienda.optimuscars.cl/#tienda"}}</script>
@@ -164,36 +165,10 @@
   </div>
 </aside>
 
-<!-- Asistente Optimus (chatbot sgc-tienda t=37) -->
-<button id="cbAbrir" class="cb-btn" aria-label="Abrir asistente virtual" aria-expanded="false" aria-controls="cbPanel">
-  <span class="cb-onda" aria-hidden="true"></span>
-  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="4" y="8" width="16" height="12" rx="3.5"/>
-    <circle cx="9" cy="13.5" r="1.5" fill="currentColor"/><circle cx="15" cy="13.5" r="1.5" fill="currentColor"/>
-    <path d="M9.5 17h5"/>
-    <path d="M2 12.5v3M22 12.5v3"/>
-    <path d="M8 20v4h8v-4"/>
-    <path d="M12 5v3"/><circle cx="12" cy="4" r="1.3" fill="currentColor"/>
-  </svg>
-</button>
-<div id="cbPanel" class="cb-panel" hidden role="dialog" aria-modal="false" aria-labelledby="cbTitulo">
-  <div class="cb-head">
-    <span class="cb-avatar" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/></svg>
-    </span>
-    <div class="cb-tit">
-      <b id="cbTitulo">Asistente Optimus</b>
-      <small>Resuelve tus dudas de la tienda</small>
-    </div>
-    <a class="cb-ext" href="https://botproducto.makeseo.app/chat?t=37" target="_blank" rel="noopener noreferrer" aria-label="Abrir en pestaña nueva" title="Abrir en pestaña nueva">↗</a>
-    <button id="cbCerrar" class="cb-x" aria-label="Cerrar asistente">✕</button>
-  </div>
-  <iframe id="cbIframe" data-src="https://botproducto.makeseo.app/chat?t=37" title="Asistente virtual Optimus Cars" loading="lazy"></iframe>
-</div>
-
 <div id="toast" class="toast" hidden></div>
 
 <script src="/data.js"></script>
 <script src="/app.js"></script>
+<script src="/asesor.js" defer></script>
 </body>
 </html>

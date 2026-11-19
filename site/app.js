@@ -261,21 +261,9 @@ renderCart();
   else if (qs.get('cat')) { const t = document.getElementById('catalogo'); if (t) t.scrollIntoView({ block: 'start' }); }
 })();
 
-/* ---------- asistente Optimus (chatbot en iframe) ---------- */
-(function () {
-  var btn = document.getElementById('cbAbrir'), panel = document.getElementById('cbPanel'),
-      frame = document.getElementById('cbIframe'), close = document.getElementById('cbCerrar');
-  if (!btn || !panel || !frame) return;
-  function abrir() {
-    if (!frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
-    panel.hidden = false; btn.hidden = true; btn.setAttribute('aria-expanded', 'true'); close.focus();
-  }
-  function cerrar() { panel.hidden = true; btn.hidden = false; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
-  btn.addEventListener('click', abrir);
-  close.addEventListener('click', cerrar);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !panel.hidden) cerrar();
-  });
-})();
+/* ---------- asesor virtual (asesor.js) ---------- */
+// Las tarjetas del asesor agregan al carrito real de la tienda
+window.tiendaAddToCart = id => { if (byId(id)) addToCart(id, 1); };
+
 
 cargarCatalogoEnVivo();
