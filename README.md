@@ -1,7 +1,9 @@
 # Tienda Optimus Cars
 
 Tienda en línea de [Optimus Cars SPA](https://optimuscars.cl): **https://tienda.optimuscars.cl**
-(Cloudflare Pages, proyecto `tiendaoptimus`, subida directa de la carpeta `site/`).
+(Cloudflare Pages). Se publica sola desde GitHub: cada push a `main` despliega la carpeta `site/`
+en el proyecto **`tienda-optimuscars`** (`tienda-optimuscars.pages.dev`, sin paso de build).
+El proyecto antiguo `tiendaoptimus` (subida manual con wrangler) queda solo como respaldo.
 
 ## Dominios
 
@@ -14,9 +16,12 @@ Tienda en línea de [Optimus Cars SPA](https://optimuscars.cl): **https://tienda
 
 ## Publicar cambios
 
+Los archivos generados se suben a GitHub (no hay build en Cloudflare), así que después de cambiar
+`site/products.json` hay que correr `build-seo.mjs` y subir el resultado:
+
 ```bash
 node tools/build-seo.mjs                       # fichas, sitemap, robots, JSON-LD, catálogo para optimuscars.cl
-npx wrangler pages deploy site --project-name tiendaoptimus --branch main
+git push origin main                           # Cloudflare publica solo
 node tools/sync-bot-tenant.mjs --execute       # productos -> bot (D1)
 node tools/set-bot-prompt.mjs                  # prompt + catálogo -> bot (D1)
 ```
