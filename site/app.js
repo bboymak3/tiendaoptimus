@@ -14,7 +14,11 @@ const grid = $('#grid'), chips = $('#cats'), qInput = $('#q'), sortSel = $('#sor
 const state = { q: '', cat: 'todos', sort: 'featured' };
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem('to_cart') || '{}'); } catch (_) { cart = {}; }
-const saveCart = () => localStorage.setItem('to_cart', JSON.stringify(cart));
+const saveCart = () => {
+  try { localStorage.setItem('to_cart', JSON.stringify(cart)); } catch (_) {}
+  // avisa al asesor (asesor.js) para actualizar su contador
+  try { window.dispatchEvent(new CustomEvent('tienda:carrito')); } catch (_) {}
+};
 
 /* ---------- utilidades ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -263,7 +267,15 @@ renderCart();
 
 /* ---------- asesor virtual (asesor.js) ---------- */
 // Las tarjetas del asesor agregan al carrito real de la tienda
-window.tiendaAddToCart = id => { if (byId(id)) addToCart(id, 1); };
+window.tiendaAddToCart = id => { if (!byId(id)) return false; addToCart(id, 1); return true; };
+window.tiendaOpenCart = () => openDrawer();
+// ?carrito=1 abre el carrito (lo usa el asesor desde las fichas de producto)
+if (new URLSearchParams(location.search).get('carrito') === '1') openDrawer();
+// Si el carrito cambió en otra página (asesor en una ficha), recargarlo al volver
+window.addEventListener('pageshow', () => {
+  try { cart = JSON.parse(localStorage.getItem('to_cart') || '{}') || {}; } catch (_) {}
+  renderCart();
+});
 
 
 cargarCatalogoEnVivo();

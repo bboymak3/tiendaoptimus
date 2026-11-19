@@ -72,6 +72,7 @@
       '<header class="as-head">' +
         '<span class="as-logo"><img src="' + LOGO + '" alt="" width="30" height="36"><i></i></span>' +
         '<div class="as-tit"><b id="asTitulo">Asesor virtual • Optimus AI</b><small><i></i> En línea · <span class="as-count">Catálogo de la tienda</span></small></div>' +
+        '<button type="button" class="as-cart" aria-label="Ver carrito"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 3h2l.4 2H21a1 1 0 0 1 1 1.2l-1.6 7A1 1 0 0 1 19.4 14H8.1l.3 2H19a1 1 0 1 1 0 2H7.6a1 1 0 0 1-1-.8L4.2 5H3a1 1 0 1 1 0-2Z"/></svg><span class="as-cart-n" hidden>0</span></button>' +
         '<button type="button" class="as-x" aria-label="Cerrar asesor">✕</button>' +
       '</header>' +
       '<div class="as-msgs" aria-live="polite"></div>' +
@@ -88,6 +89,30 @@
       input = root.querySelector('.as-in'), send = root.querySelector('.as-send');
 
   function scroll() { msgs.scrollTop = msgs.scrollHeight; }
+
+  // ---------- carrito (mismo carrito de la tienda: localStorage "to_cart") ----------
+  function leerCarrito() { try { return JSON.parse(localStorage.getItem('to_cart') || '{}') || {}; } catch (_) { return {}; } }
+  function contarCarrito() { var c = leerCarrito(), n = 0; for (var k in c) n += Number(c[k]) || 0; return n; }
+  function pintarContador() {
+    var n = contarCarrito(), b = root.querySelector('.as-cart-n');
+    b.textContent = n; b.hidden = n === 0;
+  }
+  function agregarAlCarrito(id) {
+    // En el inicio usa el carrito de la página; en las fichas lo guarda directo (se ve al volver a la tienda)
+    if (typeof window.tiendaAddToCart === 'function') { if (!window.tiendaAddToCart(id)) return false; }
+    else {
+      var c = leerCarrito(); c[id] = Math.min(99, (Number(c[id]) || 0) + 1);
+      try { localStorage.setItem('to_cart', JSON.stringify(c)); } catch (_) { return false; }
+    }
+    pintarContador();
+    return true;
+  }
+  function verCarrito() {
+    if (typeof window.tiendaOpenCart === 'function') { close(); window.tiendaOpenCart(); }
+    else location.href = '/?carrito=1';
+  }
+  window.addEventListener('tienda:carrito', pintarContador);
+  window.addEventListener('storage', function (e) { if (e.key === 'to_cart') pintarContador(); });
   function avatar() { return '<span class="as-ai" aria-hidden="true">AI</span>'; }
 
   // Texto del bot: escapa todo, luego **negrita** y links a sitios propios / WhatsApp
@@ -226,17 +251,25 @@
 
   fab.addEventListener('click', open);
   root.querySelector('.as-x').addEventListener('click', close);
+  root.querySelector('.as-cart').addEventListener('click', verCarrito);
+  pintarContador();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); var t = input.value; input.value = ''; ask(t); });
   msgs.addEventListener('click', function (e) {
     var per = e.target.closest('[data-wa-persona]');
     if (per) { per.href = recientes.length ? waHref(recientes) : 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola! Quiero hablar con una persona de Tienda Optimus Cars.'); return; }
     var q = e.target.closest('[data-q]'); if (q) { ask(q.getAttribute('data-q')); return; }
+    if (e.target.closest('[data-ver-carrito]')) { verCarrito(); return; }
     var a = e.target.closest('[data-add]');
     if (a) {
       var id = a.getAttribute('data-add');
-      if (typeof window.tiendaAddToCart === 'function') { window.tiendaAddToCart(id); a.textContent = '✓ Añadido'; }
-      else location.href = '/?p=' + encodeURIComponent(id);
+      var p = catalog && catalog.products.find(function (x) { return x.id === id; });
+      if (!agregarAlCarrito(id)) { a.textContent = 'No se pudo'; return; }
+      a.textContent = '✓ Añadido';
+      var n = contarCarrito();
+      msgs.insertAdjacentHTML('beforeend', '<div class="as-row">' + avatar() + '<div class="as-bot as-ok"><p>✓ <b>' + esc(p ? title(p.name) : 'Producto') + '</b> quedó en tu carrito (' + n + ' producto' + (n === 1 ? '' : 's') + ').</p>' +
+        '<button type="button" class="as-vercarrito" data-ver-carrito>🛒 Ver carrito y enviar pedido</button></div></div>');
+      scroll();
     }
   });
   window.abrirAsesor = open;
