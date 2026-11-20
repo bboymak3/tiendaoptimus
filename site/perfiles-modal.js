@@ -78,11 +78,11 @@
     '.pm-cerrar:hover{border-color:#ccff00;color:#ccff00}',
     '.pm-x:focus-visible,.pm-ir:focus-visible,.pm-cerrar:focus-visible{outline:3px solid #ccff00;outline-offset:2px}',
     /* Botones flotantes (solo con data-flotantes="1", en la tienda) */
-    '.pm-flot{position:fixed;left:14px;z-index:55;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s ease}',
+    '.pm-flot{position:fixed;left:14px;z-index:55;width:48px;height:48px;border-radius:50%;border:2px solid #000;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s ease}',
     '.pm-flot:hover{transform:scale(1.08)}',
     '.pm-flot:focus-visible{outline:3px solid #ccff00;outline-offset:3px}',
     '.pm-flot svg{width:24px;height:24px}',
-    '.pm-flot-go{bottom:20px;background:#fff;border:2px solid rgba(204,255,0,.6)}',
+    '.pm-flot-go{bottom:20px;background:#fff}',
     '.pm-flot-go i{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);padding:0 5px;border-radius:999px;background:#fbbc04;color:#111;font:800 9px/14px system-ui,sans-serif;font-style:normal;white-space:nowrap}',
     '.pm-flot-ig{bottom:80px;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}',
   ].join('\n');
