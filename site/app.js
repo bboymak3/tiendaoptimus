@@ -87,48 +87,51 @@ const cardHTML = p => `
 /* ---------- secciones por categoría (vista inicial) ---------- */
 // Orden y textos de cada sección; una categoría nueva del panel aparece al final con su nombre.
 const SECCIONES = [
+  // Orden de asignación: cada producto aparece una vez, en la primera sección (la más específica) que le corresponde
   ['pisos-calce-perfecto-5d', 'Pisos Calce Perfecto 5D', 'Pisos a la medida de tu modelo, para 5 y 7 asientos: protegen la alfombra del barro, el agua y la arena.'],
   ['protectores-de-cabina', 'Protectores de cabina', 'Protección para el interior de la cabina de tu camioneta.'],
   ['pisaderas', 'Pisaderas', 'Estribos laterales para subir y bajar fácil y proteger los costados.'],
   ['defensas', 'Defensas', 'Defensas delanteras y traseras para trabajo pesado y 4x4.'],
-  ['cubre-pick-up', 'Cubre pick-up y tapas', 'Cubre pick-up, tapas plegables y retráctiles para proteger la carga de la tolva.'],
+  ['cubre-pick-up', 'Cubre pick-up y tapas', 'Cubre pick-up, lonas, tapas plegables y retráctiles para proteger la carga de la tolva.'],
   ['tapas-plegables', 'Tapas plegables', 'Tapas plegables para la tolva.'],
   ['tapa-retractil', 'Tapa retráctil', 'Tapas retráctiles para la tolva.'],
-  ['equipamiento', 'Equipamiento 4x4', 'Barras, portaequipajes, ganchos, enganches y accesorios para equipar tu camioneta.'],
-  ['minero', 'Equipamiento minero', 'Accesorios exigidos para faenas y minería.'],
   ['iluminacion', 'Iluminación', 'Focos, barras LED y luces auxiliares.'],
   ['sistemas-de-audio', 'Audio', 'Radios, parlantes, amplificadores y subwoofers.'],
-  ['sistemas-video', 'Cámaras y video', 'Cámaras de retroceso, pantallas y sensores para estacionar.'],
-  ['sistemas-de-seguridad', 'Seguridad', 'Alarmas, cierres centralizados, GPS y bloqueos para proteger tu vehículo.'],
-  ['accesorios-automotrices', 'Accesorios', 'Accesorios útiles para el día a día de tu auto.'],
+  ['sistemas-video', 'Cámaras y video', 'Cámaras de retroceso y pantallas.'],
+  ['sistemas-de-seguridad', 'Seguridad', 'Alarmas, cierres centralizados, GPS, sensores y bloqueos para proteger tu vehículo.'],
+  ['minero', 'Equipamiento minero', 'Accesorios exigidos para faenas y minería.'],
+  ['accesorios-automotrices', 'Accesorios y servicios', 'Accesorios útiles para el día a día de tu auto.'],
+  ['equipamiento', 'Equipamiento 4x4', 'Barras, portaequipajes, ganchos, enganches, llantas y más para equipar tu camioneta.'],
   ['otros', 'Otros productos', 'Más productos de la tienda.'],
 ];
-const POR_SECCION = 10;
 const nombreCat = id => (SECCIONES.find(s => s[0] === id) || [])[1] || ((categories.find(c => c.id === id) || {}).name) || id;
 function seccionesOrdenadas() {
   const ids = SECCIONES.map(s => s[0]);
   const extra = categories.map(c => c.id).filter(id => !ids.includes(id));
-  return [...ids, ...extra]
-    .map(id => ({ id, nombre: nombreCat(id), texto: (SECCIONES.find(s => s[0] === id) || [])[2] || '',
-      items: products.filter(p => p.categories.includes(id)) }))
-    .filter(s => s.items.length);
+  const orden = [...ids.slice(0, -1), ...extra, ids[ids.length - 1]];
+  const usados = new Set();
+  return orden.map(id => {
+    const items = products.filter(p => !usados.has(p.id) && p.categories.includes(id));
+    items.forEach(p => usados.add(p.id));
+    return { id, nombre: nombreCat(id), texto: (SECCIONES.find(s => s[0] === id) || [])[2] || '', items };
+  }).filter(s => s.items.length);
 }
 // Con foto y precio primero, para que cada sección se vea completa
 const vistosos = list => [...list].sort((a, b) => (!!b.images[0] - !!a.images[0]) || ((b.price != null) - (a.price != null)));
 function renderSecciones() {
   const box = $('#secciones');
-  box.innerHTML = seccionesOrdenadas().map(s => `
+  const secs = seccionesOrdenadas();
+  box.innerHTML = secs.map(s => `
     <section class="seccion" id="sec-${esc(s.id)}" aria-labelledby="sec-t-${esc(s.id)}">
       <div class="sec-head">
         <div>
           <h2 id="sec-t-${esc(s.id)}">${esc(s.nombre)} <span class="sec-n">${s.items.length}</span></h2>
           ${s.texto ? `<p>${esc(s.texto)}</p>` : ''}
         </div>
-        <button type="button" class="sec-ver" data-vercat="${esc(s.id)}">Ver ${s.items.length > 1 ? 'los ' + s.items.length : 'producto'} →</button>
       </div>
-      <div class="sec-fila">${vistosos(s.items).slice(0, POR_SECCION).map(cardHTML).join('')}${s.items.length > POR_SECCION ? `
-        <button type="button" class="sec-mas" data-vercat="${esc(s.id)}"><b>+${s.items.length - POR_SECCION}</b><span>Ver todos en ${esc(s.nombre)}</span></button>` : ''}</div>
+      <div class="grid sec-grid">${vistosos(s.items).map(cardHTML).join('')}</div>
     </section>`).join('');
+  return secs.length;
 }
 function verCategoria(id) {
   state.cat = id; state.q = ''; if (qInput) qInput.value = '';
@@ -143,8 +146,8 @@ function renderGrid() {
   grid.hidden = porSecciones;
   const volver = $('#volverSecciones'); if (volver) volver.hidden = porSecciones;
   if (porSecciones) {
-    renderSecciones();
-    $('#results').textContent = `${products.length} productos en ${seccionesOrdenadas().length} secciones`;
+    const n = renderSecciones();
+    $('#results').textContent = `${products.length} productos · ${n} categorías`;
     $('#empty').hidden = true;
     return;
   }
