@@ -4,7 +4,7 @@
 .as-root *{box-sizing:border-box}
 
 /* Botón flotante */
-.as-fab{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;height:58px;padding:0 18px 0 16px;border:0;border-radius:999px;cursor:pointer;
+.as-fab{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;height:58px;padding:0 18px 0 16px;border:2px solid #000;border-radius:999px;cursor:pointer;
   background:linear-gradient(135deg,var(--as-lime),var(--as-lime2));color:#0b1006;font-weight:800;box-shadow:0 8px 28px rgba(198,255,61,.35),0 4px 14px rgba(0,0,0,.4)}
 .as-fab svg{width:26px;height:26px;position:relative}
 .as-fab-tag{font-size:.9rem;letter-spacing:.3px;position:relative}
