@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { prepare, productPage, homeJsonLd, sitemapXml, catalogoLite, SITE_URL } from '../lib/render.mjs';
+import { prepare, productPage, homeJsonLd, sitemapXml, catalogoLite, SITE_URL, GUIAS, blogIndexPage, blogGuidePage } from '../lib/render.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -44,6 +44,18 @@ for (const p of ctx.products) {
   const dir = path.join(outDir, p.id);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), productPage(ctx, p));
+}
+
+// ---------- blog de guías ----------
+const blogDir = path.join(SITE, 'blog');
+fs.rmSync(blogDir, { recursive: true, force: true });
+fs.mkdirSync(blogDir, { recursive: true });
+fs.writeFileSync(path.join(blogDir, 'index.html'), blogIndexPage(ctx));
+for (const g of GUIAS) {
+  const html = blogGuidePage(ctx, g.slug);
+  if (!html) continue;
+  fs.mkdirSync(path.join(blogDir, g.slug), { recursive: true });
+  fs.writeFileSync(path.join(blogDir, g.slug, 'index.html'), html);
 }
 
 // ---------- JSON-LD del inicio ----------

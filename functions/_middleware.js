@@ -16,7 +16,7 @@
 //
 // Bindings (Cloudflare Pages → tienda-optimuscars → Settings): DB (D1 "citas"),
 // FOTOS (R2 "optimus"), ADMIN_PASSWORD y SESSION_SECRET (secretos), TENANT_ID (37).
-import { prepare, productPage, homeJsonLd, sitemapXml, catalogoLite, CATEGORIAS } from '../lib/render.mjs';
+import { prepare, productPage, homeJsonLd, sitemapXml, catalogoLite, CATEGORIAS, blogIndexPage, blogGuidePage } from '../lib/render.mjs';
 import {
   loadCatalog, invalidate, tenantOf, rowToProduct, limpiarProducto,
   crearSesion, cerrarSesion, sesionValida, igual,
@@ -51,6 +51,16 @@ export async function onRequest(context) {
       const p = ctx.products.find(x => x.id === m[1]);
       if (!p) return noEncontrado();
       return html(productPage(ctx, p));
+    }
+    if (path === '/blog' || path === '/blog/') {
+      if (path === '/blog') return Response.redirect(`${url.origin}/blog/`, 301);
+      return html(blogIndexPage(prepare(await loadCatalog(env))));
+    }
+    const b = path.match(/^\/blog\/([a-z0-9-]+)\/?$/);
+    if (b) {
+      if (!path.endsWith('/')) return Response.redirect(`${url.origin}/blog/${b[1]}/`, 301);
+      const pagina = blogGuidePage(prepare(await loadCatalog(env)), b[1]);
+      return pagina ? html(pagina) : noEncontrado();
     }
     if (path === '/sitemap.xml') {
       const ctx = prepare(await loadCatalog(env));

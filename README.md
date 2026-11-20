@@ -30,6 +30,19 @@ reducen a 1200 px WebP y se guardan en R2 (`fotos.optimuscars.cl`).
   `ADMIN_PASSWORD` (contraseña del panel) y `SESSION_SECRET`. Para cambiar la contraseña, edita
   `ADMIN_PASSWORD` ahí y vuelve a desplegar (Deployments → Retry).
 
+## Blog de guías — https://tienda.optimuscars.cl/blog/
+
+12 guías, una por grupo de productos (pisos 5D, protección de tolva, barras, pisaderas, defensas,
+iluminación, audio, cámaras, seguridad, carga y remolque, llantas, mantención). Cada guía tiene un
+texto introductorio, un glosario ("qué es cada cosa"), la definición, el precio y el link a la ficha de
+cada producto, y links a los servicios de optimuscars.cl. Schema Article + DefinedTermSet + Breadcrumb.
+
+- Contenido y reglas de agrupación: `lib/guias.mjs` (`GUIAS` y `GLOSARIO`). Cada producto va a la
+  primera guía que lo acepta; un producto nuevo del panel aparece solo en su guía.
+- Definición de cada producto: su descripción del panel o, si no tiene, la del glosario.
+- Plantillas: `blogIndexPage` y `blogGuidePage` en `lib/render.mjs` (en vivo por las Functions y
+  como respaldo estático en `site/blog/`).
+
 ## Cómo funciona la tienda
 
 - `functions/_middleware.js` arma en vivo desde D1: `/api/productos` (carrito), `/producto/<id>/`

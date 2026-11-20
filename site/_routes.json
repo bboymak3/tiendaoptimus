@@ -1,5 +1,14 @@
 {
   "version": 1,
-  "include": ["/", "/index.html", "/api/*", "/producto/*", "/sitemap.xml", "/catalogo-optimuscars.json"],
+  "include": [
+    "/",
+    "/index.html",
+    "/api/*",
+    "/producto/*",
+    "/sitemap.xml",
+    "/catalogo-optimuscars.json",
+    "/blog",
+    "/blog/*"
+  ],
   "exclude": []
 }

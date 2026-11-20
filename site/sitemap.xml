@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>https://tienda.optimuscars.cl/</loc><lastmod>2026-11-20</lastmod><priority>1.0</priority></url>
+<url><loc>https://tienda.optimuscars.cl/blog/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
+<url><loc>https://tienda.optimuscars.cl/blog/pisos-calce-perfecto-5d/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
+<url><loc>https://tienda.optimuscars.cl/blog/proteccion-de-tolva/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
+<url><loc>https://tienda.optimuscars.cl/blog/barras-antivuelco-y-safari/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
+<url><loc>https://tienda.optimuscars.cl/blog/pisaderas/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
+<url><loc>https://tienda.optimuscars.cl/blog/defensas-y-carroceria/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
+<url><loc>https://tienda.optimuscars.cl/blog/iluminacion-led/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
+<url><loc>https://tienda.optimuscars.cl/blog/audio-y-multimedia/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
+<url><loc>https://tienda.optimuscars.cl/blog/camaras-y-sensores/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
+<url><loc>https://tienda.optimuscars.cl/blog/seguridad-y-antirrobo/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
+<url><loc>https://tienda.optimuscars.cl/blog/carga-y-remolque/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
+<url><loc>https://tienda.optimuscars.cl/blog/llantas-y-neumaticos/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
+<url><loc>https://tienda.optimuscars.cl/blog/mantencion-y-climatizacion/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
 <url><loc>https://tienda.optimuscars.cl/producto/alarma-eltel/</loc><lastmod>2026-11-20</lastmod><priority>0.8</priority><image:image><image:loc>https://fotos.optimuscars.cl/alarma-eltel-1.webp</image:loc><image:title>Alarma Eltel</image:title></image:image></url>
 <url><loc>https://tienda.optimuscars.cl/producto/alarma-matsomoto/</loc><lastmod>2026-11-20</lastmod><priority>0.8</priority><image:image><image:loc>https://fotos.optimuscars.cl/alarma-matsomoto-1.webp</image:loc><image:title>Alarma Matsomoto</image:title></image:image></url>
 <url><loc>https://tienda.optimuscars.cl/producto/alarma-system/</loc><lastmod>2026-11-20</lastmod><priority>0.8</priority><image:image><image:loc>https://fotos.optimuscars.cl/alarma-system-1.webp</image:loc><image:title>Alarma System</image:title></image:image></url>
