@@ -47,7 +47,7 @@ function renderChips() {
     `<button class="chip${state.cat === id ? ' active' : ''}" data-cat="${esc(id)}">${esc(name)}<span class="n">${count}</span></button>`;
   chips.innerHTML =
     mk('todos', 'Todos', total) +
-    categories.map(c => mk(c.id, c.name, c.count)).join('');
+    categories.map(c => mk(c.id, nombreCat(c.id), c.count)).join('');
   chips.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
     state.cat = b.dataset.cat; renderChips(); renderGrid();
   }));
@@ -68,11 +68,8 @@ function filtered() {
   return list;
 }
 
-function renderGrid() {
-  const list = filtered();
-  $('#results').textContent = `${list.length} producto${list.length === 1 ? '' : 's'}`;
-  $('#empty').hidden = list.length > 0;
-  grid.innerHTML = list.map(p => `
+// Tarjeta de producto (catálogo, secciones por categoría y relacionados)
+const cardHTML = p => `
     <article class="card" data-id="${esc(p.id)}">
       <img src="${esc(p.images[0] || PLACEHOLDER)}" alt="${esc(titleCase(p.name))}" loading="lazy">
       <div class="c-body">
@@ -85,19 +82,96 @@ function renderGrid() {
           </button>
         </div>
       </div>
-    </article>`).join('');
-  $('#results').textContent = `${list.length} producto${list.length === 1 ? '' : 's'}`;
+    </article>`;
+
+/* ---------- secciones por categoría (vista inicial) ---------- */
+// Orden y textos de cada sección; una categoría nueva del panel aparece al final con su nombre.
+const SECCIONES = [
+  ['pisos-calce-perfecto-5d', 'Pisos Calce Perfecto 5D', 'Pisos a la medida de tu modelo, para 5 y 7 asientos: protegen la alfombra del barro, el agua y la arena.'],
+  ['protectores-de-cabina', 'Protectores de cabina', 'Protección para el interior de la cabina de tu camioneta.'],
+  ['pisaderas', 'Pisaderas', 'Estribos laterales para subir y bajar fácil y proteger los costados.'],
+  ['defensas', 'Defensas', 'Defensas delanteras y traseras para trabajo pesado y 4x4.'],
+  ['cubre-pick-up', 'Cubre pick-up y tapas', 'Cubre pick-up, tapas plegables y retráctiles para proteger la carga de la tolva.'],
+  ['tapas-plegables', 'Tapas plegables', 'Tapas plegables para la tolva.'],
+  ['tapa-retractil', 'Tapa retráctil', 'Tapas retráctiles para la tolva.'],
+  ['equipamiento', 'Equipamiento 4x4', 'Barras, portaequipajes, ganchos, enganches y accesorios para equipar tu camioneta.'],
+  ['minero', 'Equipamiento minero', 'Accesorios exigidos para faenas y minería.'],
+  ['iluminacion', 'Iluminación', 'Focos, barras LED y luces auxiliares.'],
+  ['sistemas-de-audio', 'Audio', 'Radios, parlantes, amplificadores y subwoofers.'],
+  ['sistemas-video', 'Cámaras y video', 'Cámaras de retroceso, pantallas y sensores para estacionar.'],
+  ['sistemas-de-seguridad', 'Seguridad', 'Alarmas, cierres centralizados, GPS y bloqueos para proteger tu vehículo.'],
+  ['accesorios-automotrices', 'Accesorios', 'Accesorios útiles para el día a día de tu auto.'],
+  ['otros', 'Otros productos', 'Más productos de la tienda.'],
+];
+const POR_SECCION = 10;
+const nombreCat = id => (SECCIONES.find(s => s[0] === id) || [])[1] || ((categories.find(c => c.id === id) || {}).name) || id;
+function seccionesOrdenadas() {
+  const ids = SECCIONES.map(s => s[0]);
+  const extra = categories.map(c => c.id).filter(id => !ids.includes(id));
+  return [...ids, ...extra]
+    .map(id => ({ id, nombre: nombreCat(id), texto: (SECCIONES.find(s => s[0] === id) || [])[2] || '',
+      items: products.filter(p => p.categories.includes(id)) }))
+    .filter(s => s.items.length);
+}
+// Con foto y precio primero, para que cada sección se vea completa
+const vistosos = list => [...list].sort((a, b) => (!!b.images[0] - !!a.images[0]) || ((b.price != null) - (a.price != null)));
+function renderSecciones() {
+  const box = $('#secciones');
+  box.innerHTML = seccionesOrdenadas().map(s => `
+    <section class="seccion" id="sec-${esc(s.id)}" aria-labelledby="sec-t-${esc(s.id)}">
+      <div class="sec-head">
+        <div>
+          <h2 id="sec-t-${esc(s.id)}">${esc(s.nombre)} <span class="sec-n">${s.items.length}</span></h2>
+          ${s.texto ? `<p>${esc(s.texto)}</p>` : ''}
+        </div>
+        <button type="button" class="sec-ver" data-vercat="${esc(s.id)}">Ver ${s.items.length > 1 ? 'los ' + s.items.length : 'producto'} →</button>
+      </div>
+      <div class="sec-fila">${vistosos(s.items).slice(0, POR_SECCION).map(cardHTML).join('')}${s.items.length > POR_SECCION ? `
+        <button type="button" class="sec-mas" data-vercat="${esc(s.id)}"><b>+${s.items.length - POR_SECCION}</b><span>Ver todos en ${esc(s.nombre)}</span></button>` : ''}</div>
+    </section>`).join('');
+}
+function verCategoria(id) {
+  state.cat = id; state.q = ''; if (qInput) qInput.value = '';
+  renderChips(); renderGrid();
+  const t = document.getElementById('catalogo'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-grid.addEventListener('click', e => {
+function renderGrid() {
+  // Sin filtro ni búsqueda: secciones por categoría. Con filtro, búsqueda u orden: parrilla.
+  const porSecciones = state.cat === 'todos' && !state.q.trim() && state.sort === 'featured';
+  $('#secciones').hidden = !porSecciones;
+  grid.hidden = porSecciones;
+  const volver = $('#volverSecciones'); if (volver) volver.hidden = porSecciones;
+  if (porSecciones) {
+    renderSecciones();
+    $('#results').textContent = `${products.length} productos en ${seccionesOrdenadas().length} secciones`;
+    $('#empty').hidden = true;
+    return;
+  }
+  const list = filtered();
+  $('#empty').hidden = list.length > 0;
+  grid.innerHTML = list.map(cardHTML).join('');
+  $('#results').textContent = `${list.length} producto${list.length === 1 ? '' : 's'}` + (state.cat !== 'todos' ? ` en ${nombreCat(state.cat)}` : '');
+}
+
+function clicCatalogo(e) {
   if (e.target.closest('a')) return; // el título abre la ficha propia del producto
   const add = e.target.closest('[data-add]');
   const wa = e.target.closest('[data-wa]');
   if (add) { addToCart(add.dataset.add, 1); return; }
   if (wa) { buyNow(wa.dataset.wa, 1); return; }
+  const ver = e.target.closest('[data-vercat]');
+  if (ver) { verCategoria(ver.dataset.vercat); return; }
   const card = e.target.closest('.card');
   if (card) openModal(card.dataset.id);
-});
+}
+grid.addEventListener('click', clicCatalogo);
+$('#secciones').addEventListener('click', clicCatalogo);
+{ const v = $('#volverSecciones'); if (v) v.addEventListener('click', () => {
+  state.cat = 'todos'; state.q = ''; state.sort = 'featured'; if (qInput) qInput.value = ''; sortSel.value = 'featured';
+  renderChips(); renderGrid();
+  const t = document.getElementById('catalogo'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}); }
 
 qInput.addEventListener('input', () => { state.q = qInput.value; renderGrid(); });
 sortSel.addEventListener('change', () => { state.sort = sortSel.value; renderGrid(); });
@@ -123,13 +197,40 @@ function openModal(id) {
   const link = $('#mLink'); if (link) link.href = '/producto/' + encodeURIComponent(p.id) + '/';
   $('#mThumbs').innerHTML = (p.images.length > 1 ? p.images : p.images)
     .map((src, i) => `<img src="${esc(src)}" data-i="${i}" class="${i === 0 ? 'sel' : ''}" alt="imagen ${i + 1}">`).join('');
+  renderRelacionados(p);
   $('#modal').hidden = false; document.body.style.overflow = 'hidden';
+  $('#modal').scrollTop = 0; const mc = $('#modal .modal-card'); if (mc) mc.scrollTop = 0;
   $('#mThumbs').querySelectorAll('img').forEach(t => t.addEventListener('click', () => {
     $('#mImg').src = p.images[+t.dataset.i];
     $('#mThumbs').querySelectorAll('img').forEach(x => x.classList.remove('sel'));
     t.classList.add('sel');
   }));
 }
+// Productos relacionados: misma categoría (y luego las otras categorías del producto)
+function renderRelacionados(p) {
+  const box = $('#mRel'); if (!box) return;
+  const vistos = new Set([p.id]); const rel = [];
+  const cats = state.cat !== 'todos' && p.categories.includes(state.cat) ? [state.cat, ...p.categories.filter(c => c !== state.cat)] : p.categories;
+  for (const c of cats) for (const x of vistosos(products.filter(x => x.categories.includes(c)))) {
+    if (rel.length >= 8) break;
+    if (!vistos.has(x.id)) { vistos.add(x.id); rel.push(x); }
+  }
+  box.hidden = !rel.length;
+  if (!rel.length) { box.innerHTML = ''; return; }
+  const cat = cats[0];
+  box.innerHTML = `<div class="sec-head"><h3>Productos relacionados${cat ? ' · ' + esc(nombreCat(cat)) : ''}</h3>` +
+    (cat ? `<button type="button" class="sec-ver" data-relcat="${esc(cat)}">Ver sección →</button>` : '') +
+    `</div><div class="sec-fila">${rel.map(r => `
+      <button type="button" class="rel" data-rel="${esc(r.id)}">
+        <img src="${esc(r.images[0] || PLACEHOLDER)}" alt="" loading="lazy">
+        <span class="rel-n">${esc(titleCase(r.name))}</span>
+        <span class="rel-p${r.price == null ? ' na' : ''}">${esc(priceLabel(r))}</span>
+      </button>`).join('')}</div>`;
+}
+document.getElementById('mRel')?.addEventListener('click', e => {
+  const r = e.target.closest('[data-rel]'); if (r) { openModal(r.dataset.rel); return; }
+  const c = e.target.closest('[data-relcat]'); if (c) { closeModal(); verCategoria(c.dataset.relcat); }
+});
 function closeModal() { $('#modal').hidden = true; document.body.style.overflow = ''; modalProduct = null; }
 $('#modalClose').addEventListener('click', closeModal);
 $('#qtyMinus').addEventListener('click', () => { modalQty = Math.max(1, modalQty - 1); $('#qtyVal').textContent = modalQty; });
@@ -223,11 +324,7 @@ $('#waCheckout').addEventListener('click', () => {
 /* ---------- accesos rápidos del hero ---------- */
 document.querySelectorAll('[data-herocat]').forEach(b => {
   b.addEventListener('click', () => {
-    state.cat = b.dataset.herocat;
-    state.q = ''; if (qInput) qInput.value = '';
-    renderChips(); renderGrid();
-    const target = document.getElementById('catalogo');
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    verCategoria(b.dataset.herocat);
   });
 });
 
@@ -280,3 +377,10 @@ window.addEventListener('pageshow', () => {
 
 
 cargarCatalogoEnVivo();
+
+/* ---------- descarga del catálogo PDF (evento para Google Tag Manager / GA4) ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-evento="descarga_catalogo_pdf"]');
+  if (!a) return;
+  try { (window.dataLayer = window.dataLayer || []).push({ event: 'descarga_catalogo_pdf', ubicacion: a.closest('footer') ? 'pie' : 'catalogo' }); } catch (_) {}
+});

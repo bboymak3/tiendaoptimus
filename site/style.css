@@ -193,3 +193,51 @@ button{font:inherit;cursor:pointer;border:0;background:none}
 .m-sku,.ci-sku,.pp-sku{font-size:.8rem;color:var(--muted)}
 .pp-sku{margin:0}
 .pp-sku b{color:var(--ink);letter-spacing:.3px}
+
+/* ===== Catálogo PDF ===== */
+.pdf-banner{display:flex;align-items:center;gap:14px;margin:0 12px 16px;padding:14px 16px;border-radius:var(--radius);
+  background:linear-gradient(120deg,#11160f 0%,#1f2a18 100%);color:#e7ecdf;border:1px solid rgba(198,255,61,.25);box-shadow:var(--shadow)}
+.pdf-ico{width:40px;height:40px;flex:none;fill:var(--lime)}
+.pdf-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pdf-txt b{color:#fff;font-size:.98rem}
+.pdf-txt span{font-size:.82rem;color:#b9c2b1;line-height:1.4}
+.pdf-btn{flex:none;background:var(--lime);color:#101408;font-weight:800;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;
+  text-decoration:none;padding:12px 16px;border-radius:12px;box-shadow:0 4px 16px rgba(198,255,61,.3);transition:.15s}
+.pdf-btn:hover{background:#d7ff74;transform:translateY(-1px)}
+@media(max-width:600px){.pdf-banner{flex-wrap:wrap}.pdf-btn{width:100%;text-align:center}}
+@media(min-width:1000px){.pdf-banner{margin:0 16px 18px}}
+
+/* ===== Secciones por categoría ===== */
+.tb-izq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.volver{border:1px solid var(--green);color:var(--green-dark);background:var(--card);border-radius:999px;padding:7px 12px;font-size:.8rem;font-weight:700}
+.volver:hover{background:var(--green);color:#fff}
+.secciones{display:flex;flex-direction:column;gap:26px;padding:4px 0 34px}
+.seccion{scroll-margin-top:70px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 14px 10px}
+.sec-head h2,.sec-head h3{margin:0;font-size:1.2rem;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.sec-head h3{font-size:1rem}
+.sec-head p{margin:4px 0 0;font-size:.84rem;color:var(--muted);line-height:1.4;max-width:640px}
+.sec-n{display:inline-block;vertical-align:middle;margin-left:4px;padding:1px 8px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);font-size:.75rem;font-weight:700}
+.sec-ver{flex:none;color:var(--green-dark);font-weight:700;font-size:.85rem;padding:6px 4px;white-space:nowrap}
+.sec-ver:hover{text-decoration:underline}
+.sec-fila{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 14px 12px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.sec-fila>.card{flex:0 0 168px;scroll-snap-align:start}
+@media(min-width:640px){.sec-fila>.card{flex-basis:200px}}
+@media(min-width:1000px){.sec-head,.sec-fila{padding-left:18px;padding-right:18px}.sec-fila>.card{flex-basis:220px}}
+.sec-mas{flex:0 0 140px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  border:2px dashed #B9CBA4;border-radius:var(--radius);color:var(--green-dark);background:var(--green-soft);padding:12px;text-align:center}
+.sec-mas b{font-size:1.6rem}
+.sec-mas span{font-size:.82rem;font-weight:600}
+.sec-mas:hover{border-color:var(--green)}
+
+/* ===== Relacionados en el modal ===== */
+.modal-card>*{min-width:0}
+.m-rel{grid-column:1/-1;min-width:0;border-top:1px solid var(--line);padding:16px 0 18px;background:var(--bg)}
+.m-rel .sec-fila{padding-bottom:4px}
+.rel{flex:0 0 132px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:8px;transition:.15s}
+.rel:hover{border-color:var(--green)}
+.rel img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:8px;background:#fff}
+.rel-n{font-size:.78rem;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rel-p{font-size:.8rem;font-weight:700;color:var(--green-dark)}
+.rel-p.na{color:var(--muted);font-weight:500}
