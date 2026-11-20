@@ -242,3 +242,9 @@ button{font:inherit;cursor:pointer;border:0;background:none}
 .rel-n{font-size:.78rem;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rel-p{font-size:.8rem;font-weight:700;color:var(--green-dark)}
 .rel-p.na{color:var(--muted);font-weight:500}
+
+/* Link al sitio principal en el encabezado (visible también en celular) */
+.top-main{color:var(--lime);border:1px solid rgba(198,255,61,.45);background:rgba(198,255,61,.08)}
+.top-main:hover{background:rgba(198,255,61,.18)}
+@media(max-width:420px){.topbar{gap:8px;padding:9px 10px}.top-link{padding:8px 8px;font-size:.78rem}.top-main{padding:7px 9px}.brand-logo{height:34px}}
+@media(max-width:340px){.topbar-actions .top-link:first-child{display:none}}
