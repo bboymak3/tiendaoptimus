@@ -77,7 +77,7 @@ export async function onRequest(context) {
 }
 
 function noEncontrado() {
-  return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Producto no encontrado | Tienda Optimus Cars</title><link rel="stylesheet" href="/style.css"></head><body><main style="max-width:600px;margin:60px auto;padding:0 16px;text-align:center"><h1>Producto no encontrado</h1><p>Este producto ya no está disponible.</p><p><a class="btn btn-primary" href="/">Ver la tienda</a></p></main></body></html>`,
+  return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBMD5CW6"></script><script src="/gtm-init.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Producto no encontrado | Tienda Optimus Cars</title><link rel="stylesheet" href="/style.css"></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBMD5CW6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><main style="max-width:600px;margin:60px auto;padding:0 16px;text-align:center"><h1>Producto no encontrado</h1><p>Este producto ya no está disponible.</p><p><a class="btn btn-primary" href="/">Ver la tienda</a></p></main></body></html>`,
     { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 

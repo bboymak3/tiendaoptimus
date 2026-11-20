@@ -1,10 +1,12 @@
 # Headers de seguridad de tienda.optimuscars.cl (Cloudflare Pages)
+# - Google Tag Manager (GTM-TBMD5CW6) y GA4: permitidos sus dominios. Si en GTM agregas
+#   etiquetas de otras empresas (ej. Meta Pixel), hay que sumar sus dominios aquí.
 # - CSP: scripts solo del propio sitio; fotos del propio sitio y de R2
 #   (fotos.optimuscars.cl); el asistente solo desde botproducto.makeseo.app;
 #   solo optimuscars.cl puede mostrar la tienda dentro de un iframe.
 # - nosniff, Referrer-Policy, Permissions-Policy y HSTS.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://fotos.optimuscars.cl https://pub-6111945fef114f6ca811721b132863dc.r2.dev; frame-src https://botproducto.makeseo.app; connect-src 'self' https://botproducto.makeseo.app; font-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self' https://optimuscars.cl https://www.optimuscars.cl; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://*.google.cl https://fotos.optimuscars.cl https://pub-6111945fef114f6ca811721b132863dc.r2.dev; frame-src https://botproducto.makeseo.app https://www.googletagmanager.com; connect-src 'self' https://botproducto.makeseo.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; font-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self' https://optimuscars.cl https://www.optimuscars.cl; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
