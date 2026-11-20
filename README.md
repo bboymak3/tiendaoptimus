@@ -80,13 +80,15 @@ Enlaces directos: `/?p=<id>` abre el producto en el catálogo y `/?cat=<categor�
 
 ## Inicio por secciones y catálogo PDF
 
-- **Secciones por categoría:** sin búsqueda ni filtro, el inicio muestra una sección por categoría
-  (título, texto corto, fila deslizable con hasta 10 productos y botón "Ver los N →"). Al buscar,
+- **Secciones por categoría:** sin búsqueda ni filtro, el inicio muestra TODOS los productos agrupados por categoría (cada producto una sola vez, en su sección más específica según el orden de `SECCIONES`)
+  con título y texto corto. Al buscar,
   filtrar u ordenar se muestra la parrilla, con el botón "← Todas las secciones" para volver.
   El orden y los textos están en `SECCIONES` (`site/app.js`); una categoría nueva del panel aparece al
   final con su nombre.
 - **Productos relacionados:** el modal de cada producto muestra hasta 8 productos de su misma
   categoría (primero la que se está viendo) y un acceso a esa sección.
+- **Versión de CSS/JS:** al cambiar `style.css`, `app.js` u otros archivos, sube el `?v=` en `site/index.html`
+  y `lib/render.mjs` (y regenera las páginas de respaldo) para que los celulares no usen la versión guardada.
 - **Catálogo PDF:** `site/productos-optimuscars-santiago-los-mejores-del-mercado.pdf` (16 páginas A4),
   con un banner de descarga sobre el catálogo y un link en el pie. Se descarga directo (`_headers`) y
   envía el evento `descarga_catalogo_pdf` al dataLayer de GTM. El PDF se genera en el repo

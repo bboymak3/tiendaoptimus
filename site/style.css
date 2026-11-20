@@ -102,7 +102,7 @@ button{font:inherit;cursor:pointer;border:0;background:none}
 
 /* ===== Toolbar ===== */
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px 10px;scroll-margin-top:70px}
-.results{font-size:.85rem;color:var(--muted)}
+.results{font-size:.85rem;color:var(--muted);white-space:nowrap}
 .sort{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
 .sort select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink);font-size:.85rem}
 
@@ -204,14 +204,15 @@ button{font:inherit;cursor:pointer;border:0;background:none}
 .pdf-btn{flex:none;background:var(--lime);color:#101408;font-weight:800;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;
   text-decoration:none;padding:12px 16px;border-radius:12px;box-shadow:0 4px 16px rgba(198,255,61,.3);transition:.15s}
 .pdf-btn:hover{background:#d7ff74;transform:translateY(-1px)}
-@media(max-width:600px){.pdf-banner{flex-wrap:wrap}.pdf-btn{width:100%;text-align:center}}
+@media(max-width:600px){.pdf-banner{padding:10px 12px;gap:10px}.pdf-txt span{display:none}.pdf-txt b{font-size:.86rem}.pdf-ico{width:30px;height:30px}.pdf-btn{padding:9px 12px;font-size:.72rem}}
 @media(min-width:1000px){.pdf-banner{margin:0 16px 18px}}
 
 /* ===== Secciones por categoría ===== */
 .tb-izq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .volver{border:1px solid var(--green);color:var(--green-dark);background:var(--card);border-radius:999px;padding:7px 12px;font-size:.8rem;font-weight:700}
 .volver:hover{background:var(--green);color:#fff}
-.secciones{display:flex;flex-direction:column;gap:26px;padding:4px 0 34px}
+.secciones{display:flex;flex-direction:column;gap:22px;padding:4px 0 34px}
+.sec-grid{padding-bottom:6px}
 .seccion{scroll-margin-top:70px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 14px 10px}
 .sec-head h2,.sec-head h3{margin:0;font-size:1.2rem;font-weight:800;letter-spacing:-.01em;line-height:1.2}
