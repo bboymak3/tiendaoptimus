@@ -30,3 +30,9 @@
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
   X-Frame-Options: DENY
+
+# Catálogo PDF descargable
+/productos-optimuscars-santiago-los-mejores-del-mercado.pdf
+  Content-Type: application/pdf
+  Content-Disposition: attachment; filename="productos-optimuscars-santiago-los-mejores-del-mercado.pdf"
+  Cache-Control: public, max-age=86400

@@ -78,6 +78,20 @@ node tools/set-bot-prompt.mjs                  # prompt del bot (el catálogo lo
 
 Enlaces directos: `/?p=<id>` abre el producto en el catálogo y `/?cat=<categoría>` filtra.
 
+## Inicio por secciones y catálogo PDF
+
+- **Secciones por categoría:** sin búsqueda ni filtro, el inicio muestra una sección por categoría
+  (título, texto corto, fila deslizable con hasta 10 productos y botón "Ver los N →"). Al buscar,
+  filtrar u ordenar se muestra la parrilla, con el botón "← Todas las secciones" para volver.
+  El orden y los textos están en `SECCIONES` (`site/app.js`); una categoría nueva del panel aparece al
+  final con su nombre.
+- **Productos relacionados:** el modal de cada producto muestra hasta 8 productos de su misma
+  categoría (primero la que se está viendo) y un acceso a esa sección.
+- **Catálogo PDF:** `site/productos-optimuscars-santiago-los-mejores-del-mercado.pdf` (16 páginas A4),
+  con un banner de descarga sobre el catálogo y un link en el pie. Se descarga directo (`_headers`) y
+  envía el evento `descarga_catalogo_pdf` al dataLayer de GTM. El PDF se genera en el repo
+  `optimus-cars-spa` (`optimus-cars/scripts/catalogo-pdf.mjs`); al regenerarlo, copiarlo aquí.
+
 ## Seguridad
 
 `site/_headers`: CSP (scripts solo propios, fotos de `fotos.optimuscars.cl`, asistente solo desde `botproducto.makeseo.app`, iframe solo en optimuscars.cl), nosniff, Referrer-Policy, Permissions-Policy y HSTS. Los tokens de Cloudflare se pasan por variable de entorno, nunca en archivos.

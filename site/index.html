@@ -90,8 +90,18 @@
 
 <nav id="cats" class="chips" aria-label="Categorías"></nav>
 
+<aside class="pdf-banner" aria-label="Catálogo en PDF">
+  <svg viewBox="0 0 24 24" class="pdf-ico" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5ZM8 13v5h1.3v-1.6h.8a1.7 1.7 0 0 0 0-3.4H8Zm1.3 1.1h.8a.6.6 0 0 1 0 1.2h-.8v-1.2Zm3.2-1.1v5h1.6a2.5 2.5 0 0 0 0-5h-1.6Zm1.3 1.1h.3a1.4 1.4 0 0 1 0 2.8h-.3v-2.8Zm3.2-1.1v5h1.3v-2h1.7v-1.1H18.3v-.8H20V13h-3Z"/></svg>
+  <div class="pdf-txt">
+    <b>Catálogo PDF de todos los productos</b>
+    <span>16 páginas A4 con fotos, códigos y precios referenciales. Ideal para compartir o imprimir.</span>
+  </div>
+  <a class="pdf-btn" href="/productos-optimuscars-santiago-los-mejores-del-mercado.pdf" download data-evento="descarga_catalogo_pdf">Descargar PDF</a>
+</aside>
+
 <div class="toolbar" id="catalogo">
-  <span id="results" class="results"></span>
+  <span class="tb-izq"><button type="button" id="volverSecciones" class="volver" hidden>← Todas las secciones</button>
+  <span id="results" class="results"></span></span>
   <label class="sort">
     <span>Ordenar:</span>
     <select id="sort">
@@ -103,7 +113,8 @@
   </label>
 </div>
 
-<main id="grid" class="grid" aria-live="polite"></main>
+<div id="secciones" class="secciones" aria-live="polite"></div>
+<main id="grid" class="grid" aria-live="polite" hidden></main>
 <p id="empty" class="empty" hidden>Sin resultados. Prueba otra búsqueda u otra categoría.</p>
 
 <footer class="footer">
@@ -116,6 +127,7 @@
   <div>
     <p><b>Atención y pedidos por WhatsApp</b></p>
     <a class="wa-link" href="https://wa.me/56945398710" target="_blank" rel="noopener">+56 9 4539 8710</a>
+    <p><a class="wa-link" href="/productos-optimuscars-santiago-los-mejores-del-mercado.pdf" download data-evento="descarga_catalogo_pdf">Descargar catálogo PDF (16 páginas)</a></p>
   </div>
 </footer>
 
@@ -150,6 +162,7 @@
         </button>
       </div>
     </div>
+    <div id="mRel" class="m-rel" hidden></div>
   </div>
 </div>
 
