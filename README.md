@@ -86,6 +86,9 @@ Enlaces directos: `/?p=<id>` abre el producto en el catálogo y `/?cat=<categor�
   el botón "Ver más productos (N más)" abre los 10 siguientes en la misma página (`POR_PAGINA`). Al buscar,
   filtrar u ordenar se muestra la parrilla, con el botón "← Todas las secciones" para volver. Una categoría nueva
   del panel aparece al final con su nombre (agregarle su texto en `SECCIONES`).
+- **Botón "Flotas" en el encabezado** (todas las páginas): verde con líneas blancas, lleva a la landing B2B
+  https://optimuscars.cl/flotas-y-mineria/. En pantallas angostas se ocultan "Catálogo" (bajo 600 px), el nombre junto
+  al logo (bajo 760 px) y "Guías" (bajo 350 px) para que el encabezado no se salga.
 - **H1 del inicio:** "Tienda en línea de accesorios Optimuscars.cl SHOP".
 - **Productos relacionados:** el modal de cada producto muestra hasta 8 productos de su misma
   categoría (primero la que se está viendo) y un acceso a esa sección.
