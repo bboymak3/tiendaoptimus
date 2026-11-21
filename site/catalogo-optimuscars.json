@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-20",
+ "generado": "2026-11-21",
  "tienda": "https://tienda.optimuscars.cl/",
  "categorias": [
   {
@@ -2127,6 +2127,104 @@
     "https://fotos.optimuscars.cl/protector-de-cabina-mitsubishi-l200-2026-detalle-borde.webp"
    ],
    "destacado": false
+  }
+ ],
+ "guias": [
+  {
+   "slug": "pisos-calce-perfecto-5d",
+   "titulo": "Pisos Calce Perfecto 5D: qué son, modelos y precios",
+   "corto": "Pisos Calce Perfecto 5D",
+   "url": "https://tienda.optimuscars.cl/blog/pisos-calce-perfecto-5d/",
+   "productos": 29,
+   "foto": "https://fotos.optimuscars.cl/calce-perfecto-1.webp"
+  },
+  {
+   "slug": "proteccion-de-tolva",
+   "titulo": "Protección de tolva: protectores de cabina, tapas y lonas",
+   "corto": "Protección de tolva",
+   "url": "https://tienda.optimuscars.cl/blog/proteccion-de-tolva/",
+   "productos": 9,
+   "foto": "https://fotos.optimuscars.cl/cubre-bordes-1.webp"
+  },
+  {
+   "slug": "barras-antivuelco-y-safari",
+   "titulo": "Barras antivuelco y barras safari para camionetas",
+   "corto": "Barras antivuelco y safari",
+   "url": "https://tienda.optimuscars.cl/blog/barras-antivuelco-y-safari/",
+   "productos": 12,
+   "foto": "https://fotos.optimuscars.cl/alzadores-de-barra-poer-1.webp"
+  },
+  {
+   "slug": "pisaderas",
+   "titulo": "Pisaderas (estribos) para camionetas: tipos y precios",
+   "corto": "Pisaderas",
+   "url": "https://tienda.optimuscars.cl/blog/pisaderas/",
+   "productos": 16,
+   "foto": "https://fotos.optimuscars.cl/pisadera-bicolor-aluminio-punta-gris-1.webp"
+  },
+  {
+   "slug": "defensas-y-carroceria",
+   "titulo": "Defensas, parachoques y accesorios de carrocería",
+   "corto": "Defensas y carrocería",
+   "url": "https://tienda.optimuscars.cl/blog/defensas-y-carroceria/",
+   "productos": 16,
+   "foto": "https://fotos.optimuscars.cl/bota-agua-1.webp"
+  },
+  {
+   "slug": "iluminacion-led",
+   "titulo": "Iluminación LED y neblineros para tu vehículo",
+   "corto": "Iluminación LED",
+   "url": "https://tienda.optimuscars.cl/blog/iluminacion-led/",
+   "productos": 7,
+   "foto": "https://fotos.optimuscars.cl/barra-led-1.webp"
+  },
+  {
+   "slug": "audio-y-multimedia",
+   "titulo": "Audio y multimedia: radios, parlantes y subwoofers",
+   "corto": "Audio y multimedia",
+   "url": "https://tienda.optimuscars.cl/blog/audio-y-multimedia/",
+   "productos": 23,
+   "foto": "https://fotos.optimuscars.cl/amplificador-digitel-1.webp"
+  },
+  {
+   "slug": "camaras-y-sensores",
+   "titulo": "Cámaras y sensores de retroceso",
+   "corto": "Cámaras y sensores",
+   "url": "https://tienda.optimuscars.cl/blog/camaras-y-sensores/",
+   "productos": 3,
+   "foto": "https://fotos.optimuscars.cl/camara-de-espejo-retraceso-1.webp"
+  },
+  {
+   "slug": "seguridad-y-antirrobo",
+   "titulo": "Seguridad y antirrobo: alarmas, GPS, chapas y más",
+   "corto": "Seguridad y antirrobo",
+   "url": "https://tienda.optimuscars.cl/blog/seguridad-y-antirrobo/",
+   "productos": 23,
+   "foto": "https://fotos.optimuscars.cl/alarma-eltel-1.webp"
+  },
+  {
+   "slug": "carga-y-remolque",
+   "titulo": "Carga y remolque: tiros de arrastre, racks y parrillas",
+   "corto": "Carga y remolque",
+   "url": "https://tienda.optimuscars.cl/blog/carga-y-remolque/",
+   "productos": 16,
+   "foto": "https://fotos.optimuscars.cl/barra-de-techo-universal-1.webp"
+  },
+  {
+   "slug": "llantas-y-neumaticos",
+   "titulo": "Llantas de aluminio y neumáticos",
+   "corto": "Llantas y neumáticos",
+   "url": "https://tienda.optimuscars.cl/blog/llantas-y-neumaticos/",
+   "productos": 5,
+   "foto": "https://fotos.optimuscars.cl/llantas-aluminio-de-alta-calida-1.webp"
+  },
+  {
+   "slug": "mantencion-y-climatizacion",
+   "titulo": "Mantención, aire acondicionado y vidrios",
+   "corto": "Mantención y climatización",
+   "url": "https://tienda.optimuscars.cl/blog/mantencion-y-climatizacion/",
+   "productos": 7,
+   "foto": "https://fotos.optimuscars.cl/baterias-para-autos-1.webp"
   }
  ]
 }

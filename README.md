@@ -73,7 +73,7 @@ node tools/set-bot-prompt.mjs                  # prompt del bot (el catálogo lo
 - `site/producto/<id>/index.html`: título, meta description, canonical, Open Graph y Schema.org `Product` + `Offer` + `BreadcrumbList`.
 - Bloque JSON-LD del inicio (`OnlineStore`, `WebSite`, `ItemList`) entre los marcadores `<!-- SEO:JSONLD -->`.
 - `site/sitemap.xml` (con fotos) y `site/robots.txt`.
-- `site/catalogo-optimuscars.json`: catálogo liviano (foto, precio y URL de cada ficha) que usa optimuscars.cl.
+- `site/catalogo-optimuscars.json`: catálogo liviano (foto, precio y URL de cada ficha, y la lista de guías del blog) que usa optimuscars.cl.
 - Reescribe las fotos `pub-….r2.dev` a `fotos.optimuscars.cl` (`tools/r2-base.json` → `publicBase`).
 
 Enlaces directos: `/?p=<id>` abre el producto en el catálogo y `/?cat=<categoría>` filtra.
@@ -99,6 +99,28 @@ Enlaces directos: `/?p=<id>` abre el producto en el catálogo y `/?cat=<categor�
   envía el evento `descarga_catalogo_pdf` al dataLayer de GTM. El PDF se genera en el repo
   `optimus-cars-spa` (`optimus-cars/scripts/catalogo-pdf.mjs`); al regenerarlo, copiarlo aquí.
 
+## Asesor virtual · Optimus AI
+
+Chat propio de la tienda (`site/asesor.js` + `site/asesor.css`), en el inicio, las fichas y el blog.
+Conversa con la IA de OptimusBot (`botproducto.makeseo.app/api/chat?t=37`, repo `sgc-tienda`).
+
+- Al abrir solo saluda, con botones rápidos (Pisos 5D, Protector de cabina, Barras y pisaderas,
+  Defensas, Radios y audio, Alarmas y GPS, Hablar con una persona).
+- `[FOTO:nombre]` → tarjeta con foto, categoría y precio, "Ver fotos y ficha", "+ Añadir" y WhatsApp.
+  Si la IA responde `[LISTA]` o nombres que no calzan, busca en el catálogo según lo que escribió el
+  cliente (nunca muestra productos al azar).
+- "+ Añadir" usa el mismo carrito de la tienda (`localStorage` `to_cart`) en cualquier página; un solo
+  aviso con el resumen del carrito y botón de carrito con contador en la cabecera.
+- WhatsApp: nombre, código, precio y link de la ficha de cada producto (la vista previa muestra la foto).
+- Si el bot aún responde, el texto escrito no se borra; límite de 30 s por respuesta.
+- La conversación se guarda en `sessionStorage` (`asesor_optimus_v2`).
+
+## Google Tag Manager
+
+`GTM-TBMD5CW6` en el `<head>` del inicio, las fichas, el blog y la página de producto no encontrado,
+más el `<noscript>` en el `<body>`. El código inline del snippet está en `site/gtm-init.js` (la CSP no
+permite scripts inline) e incluye el evento `gtm.js`. No se carga en `/admin`.
+
 ## Seguridad
 
-`site/_headers`: CSP (scripts solo propios, fotos de `fotos.optimuscars.cl`, asistente solo desde `botproducto.makeseo.app`, iframe solo en optimuscars.cl), nosniff, Referrer-Policy, Permissions-Policy y HSTS. Los tokens de Cloudflare se pasan por variable de entorno, nunca en archivos.
+`site/_headers`: CSP (scripts propios y de Google Tag Manager/Analytics, fotos de `fotos.optimuscars.cl`, asistente solo hacia `botproducto.makeseo.app`, iframe solo en optimuscars.cl), nosniff, Referrer-Policy, Permissions-Policy y HSTS. Si en GTM se agregan etiquetas de otras empresas (ej. Meta Pixel), hay que sumar sus dominios a la CSP. Los tokens de Cloudflare se pasan por variable de entorno, nunca en archivos.
