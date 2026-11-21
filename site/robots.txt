@@ -4,3 +4,5 @@ Disallow: /admin
 Disallow: /api/
 
 Sitemap: https://tienda.optimuscars.cl/sitemap.xml
+# Autoriza al sitemap de optimuscars.cl (misma empresa) a listar URLs de esta tienda (sitemaps.org: envío entre hosts)
+Sitemap: https://optimuscars.cl/sitemap.xml
