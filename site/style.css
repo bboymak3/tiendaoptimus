@@ -248,3 +248,28 @@ button{font:inherit;cursor:pointer;border:0;background:none}
 .top-main:hover{background:rgba(198,255,61,.18)}
 @media(max-width:420px){.topbar{gap:8px;padding:9px 10px}.top-link{padding:8px 8px;font-size:.78rem}.top-main{padding:7px 9px}.brand-logo{height:34px}}
 @media(max-width:340px){.topbar-actions .top-link:first-child{display:none}}
+
+/* ===== Cabecera de cada categoría (H2 y descripción centrados) y botón "Ver más" ===== */
+.sec-cab{max-width:820px;margin:0 auto;padding:6px 16px 16px;text-align:center}
+.sec-cab h2{margin:0;font-size:clamp(1.35rem,3.4vw,1.8rem);font-weight:900;letter-spacing:-.01em;line-height:1.2;color:var(--ink)}
+.sec-cab p{margin:10px auto 0;font-size:.92rem;line-height:1.6;color:var(--muted);max-width:760px}
+.seccion+.seccion{border-top:1px solid var(--line);padding-top:26px}
+.sec-pie{display:flex;justify-content:center;padding:0 16px}
+.sec-pie:empty{display:none}
+.sec-vermas{display:inline-flex;align-items:center;gap:6px;padding:12px 22px;border-radius:999px;border:2px solid var(--green);background:var(--card);color:var(--green-dark);font-weight:800;font-size:.9rem;transition:.15s}
+.sec-vermas span{font-weight:600;opacity:.8}
+.sec-vermas:hover{background:var(--green);color:#fff}
+.sec-vermas:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+/* Botón "Flotas" del encabezado: lleva a la landing B2B de optimuscars.cl (verde con líneas blancas) */
+.top-flotas{flex:none;display:inline-flex;align-items:center;gap:6px;margin-left:2px;padding:7px 13px;border-radius:999px;border:2px solid #fff;
+  color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;white-space:nowrap;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 2px,transparent 2px 8px),var(--green);box-shadow:0 2px 10px rgba(124,179,66,.35);transition:.15s}
+.top-flotas svg{width:17px;height:17px;flex:none}
+.top-flotas:hover{background:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 2px,transparent 2px 8px),var(--green-dark);transform:translateY(-1px)}
+.top-flotas:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media(max-width:420px){.top-flotas{padding:6px 9px;font-size:.72rem;gap:4px}.top-flotas svg{width:14px;height:14px}}
+@media(max-width:600px){.topbar-actions .top-link:first-child{display:none}}
+@media(max-width:350px){.top-flotas svg{display:none}.topbar-actions .top-link:nth-child(2){display:none}}
+/* Con el botón Flotas, el nombre junto al logo se muestra solo desde 760 px */
+@media(max-width:760px){.topbar .brand-name{display:none}}
