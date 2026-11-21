@@ -87,22 +87,23 @@ const cardHTML = p => `
 /* ---------- secciones por categoría (vista inicial) ---------- */
 // Orden y textos de cada sección; una categoría nueva del panel aparece al final con su nombre.
 const SECCIONES = [
-  // Orden de asignación: cada producto aparece una vez, en la primera sección (la más específica) que le corresponde
-  ['pisos-calce-perfecto-5d', 'Pisos Calce Perfecto 5D', 'Pisos a la medida de tu modelo, para 5 y 7 asientos: protegen la alfombra del barro, el agua y la arena.'],
-  ['protectores-de-cabina', 'Protectores de cabina', 'Protección para el interior de la cabina de tu camioneta.'],
-  ['pisaderas', 'Pisaderas', 'Estribos laterales para subir y bajar fácil y proteger los costados.'],
-  ['defensas', 'Defensas', 'Defensas delanteras y traseras para trabajo pesado y 4x4.'],
-  ['cubre-pick-up', 'Cubre pick-up y tapas', 'Cubre pick-up, lonas, tapas plegables y retráctiles para proteger la carga de la tolva.'],
-  ['tapas-plegables', 'Tapas plegables', 'Tapas plegables para la tolva.'],
-  ['tapa-retractil', 'Tapa retráctil', 'Tapas retráctiles para la tolva.'],
-  ['iluminacion', 'Iluminación', 'Focos, barras LED y luces auxiliares.'],
-  ['sistemas-de-audio', 'Audio', 'Radios, parlantes, amplificadores y subwoofers.'],
-  ['sistemas-video', 'Cámaras y video', 'Cámaras de retroceso y pantallas.'],
-  ['sistemas-de-seguridad', 'Seguridad', 'Alarmas, cierres centralizados, GPS, sensores y bloqueos para proteger tu vehículo.'],
-  ['minero', 'Equipamiento minero', 'Accesorios exigidos para faenas y minería.'],
-  ['accesorios-automotrices', 'Accesorios y servicios', 'Accesorios útiles para el día a día de tu auto.'],
-  ['equipamiento', 'Equipamiento 4x4', 'Barras, portaequipajes, ganchos, enganches, llantas y más para equipar tu camioneta.'],
-  ['otros', 'Otros productos', 'Más productos de la tienda.'],
+  // Orden de asignación: cada producto aparece una vez, en la primera sección (la más específica) que le corresponde.
+  // Cada descripción tiene 300 caracteres o más (se muestra centrada bajo el H2 de la categoría).
+  ['pisos-calce-perfecto-5d', 'Pisos Calce Perfecto 5D', 'Los Pisos Calce Perfecto 5D son bandejas termoformadas hechas a la medida de cada modelo, para autos y camionetas de 5 y 7 asientos. Cubren todo el piso con bordes altos que retienen el barro, el agua, la nieve y la arena, protegen la alfombra original y se lavan en minutos. Tenemos modelos para Toyota, Hyundai, Nissan, Mitsubishi, Ford, Kia, Chevrolet, Peugeot, Chery y Jetour, con instalación en nuestro taller de Santiago.'],
+  ['protectores-de-cabina', 'Protectores de cabina', 'Los protectores de cabina se fabrican a la medida de cada camioneta para proteger la tolva de golpes, rayas y humedad cuando transportas herramientas, materiales o equipaje. Son resistentes al agua, fáciles de limpiar y ayudan a mantener el valor de reventa de tu pick-up. Hoy tenemos modelos para Toyota Hilux 2026 y Mitsubishi L200 2026; si tu camioneta es otra, consúltanos por WhatsApp.'],
+  ['pisaderas', 'Pisaderas', 'Las pisaderas o estribos laterales facilitan subir y bajar de la camioneta, sobre todo para niños, adultos mayores y trabajos con carga, y además protegen los costados de piedras y golpes. Tenemos pisaderas de tubo, planas de aluminio, bicolor, cromadas, TRD, Raptor, Safari y eléctricas retráctiles, para modelos como Hilux, L200, D-Max, Navara, F-150, RAM 1500 y Silverado. Las instalamos en nuestro taller.'],
+  ['defensas', 'Defensas', 'Las defensas delanteras refuerzan el frontal de tu camioneta y la preparan para el trabajo pesado, los caminos rurales y el uso 4x4. Tenemos defensas de acero altas y bajas, cromadas, negras, de poliuretano y modelos con focos o luces LED integradas, disponibles para camionetas como Toyota Hilux Revo, Ford Ranger, Nissan NP-300 y Navara, Mazda BT-50 y Mitsubishi L200. Te asesoramos para elegir la más adecuada.'],
+  ['cubre-pick-up', 'Cubre pick-up y tapas', 'Protege la carga de la tolva con cubre pick-up, lonas marítimas y tapas plegables o retráctiles. Además de resguardar lo que transportas de la lluvia, el polvo y los robos, mejoran la aerodinámica de la camioneta. La tapa retráctil soporta hasta 150 kilos, es 99% impermeable e incluye luces LED. También tenemos cubre bordes y accesorios de lona para dejar tu pick-up completa y protegida.'],
+  ['tapas-plegables', 'Tapas plegables', 'Las tapas plegables cubren la tolva de tu camioneta con paneles rígidos que se abren por secciones, para cargar y descargar sin retirar la tapa completa. Protegen lo que transportas de la lluvia, el polvo y los robos, y mejoran la aerodinámica en carretera. Te ayudamos a elegir el modelo correcto para tu pick-up y coordinamos la instalación en nuestro taller de Santiago Centro.'],
+  ['tapa-retractil', 'Tapa retráctil', 'La tapa retráctil se enrolla dentro de un cajón en la cabecera de la tolva, así puedes abrirla por completo o solo una parte según lo que transportes. Protege la carga contra robos, soporta hasta 150 kilos, es 99% impermeable, mejora la aerodinámica e incluye luces LED. Es una de las mejoras más prácticas para camionetas de trabajo y de uso familiar; consúltanos por tu modelo.'],
+  ['iluminacion', 'Iluminación', 'Mejora la visibilidad de tu vehículo con barras LED, luces LED auxiliares, luces tipo Raptor y focos para caminos de noche, faenas y rutas sin iluminación. La iluminación adicional te permite ver mejor y ser visto, algo clave en caminos rurales, ripio y zonas de neblina. Contamos con barras universales y modelos para camionetas, y realizamos la instalación eléctrica en nuestro taller de Santiago.'],
+  ['sistemas-de-audio', 'Audio', 'Renueva el sonido de tu auto con radios de un DIN y radios con pantalla, parlantes, amplificadores y subwoofers de marcas como Pioneer, JBL, Kenwood, Blaupunkt, Boss, Focal, Sansui y Hawk. Las radios con pantalla suman conectividad para tu teléfono y entretenimiento en la ruta. Te asesoramos para elegir un equipo compatible con tu vehículo y hacemos la instalación completa en nuestro taller.'],
+  ['sistemas-video', 'Cámaras y video', 'Las cámaras de retroceso ayudan a estacionar y maniobrar con más seguridad, especialmente en camionetas y vehículos grandes con puntos ciegos. Se conectan a la radio con pantalla o a un monitor propio y muestran lo que hay detrás del vehículo al poner reversa. Las radios con pantalla y las cabeceras con pantalla para los pasajeros las encuentras en la sección Audio. Realizamos la instalación en el taller.'],
+  ['sistemas-de-seguridad', 'Seguridad', 'Protege tu vehículo contra robos con alarmas, inmovilizadores, cierres centralizados, chapas y cilindros de seguridad, traba ruedas, GPS tracker con seguimiento en tiempo real y grabado de patente en los vidrios. También instalamos sensores de retroceso y cámaras, y reparamos alzavidrios. Combina varias soluciones para una protección completa y coordina la instalación en nuestro taller de Santiago Centro.'],
+  ['minero', 'Equipamiento minero', 'El equipamiento minero prepara camionetas para operar en faenas mineras, donde se exigen estándares estrictos de seguridad y cumplimiento normativo. Nuestro kit minero certificado reúne los elementos que piden las empresas para el ingreso y la operación de vehículos en faena. Si necesitas habilitar una o varias camionetas de tu flota, cotiza el kit por WhatsApp y te asesoramos según el yacimiento.'],
+  ['accesorios-automotrices', 'Accesorios y servicios', 'Accesorios y servicios para el día a día de tu auto: baterías, bocinas de alto volumen, plumillas, carga de aire acondicionado, compresores de aire acondicionado y venta e instalación de parabrisas, vidrios de puertas, lunetas y aletas. Son soluciones prácticas para mantener tu vehículo funcionando bien y seguro en la ciudad y en carretera. La mayoría se realiza en nuestro taller de Eduardo Matte 1998, Santiago Centro.'],
+  ['equipamiento', 'Equipamiento 4x4', 'Equipa tu camioneta para el trabajo y la aventura: barras antivuelco y safari, barras y parrillas de techo, racks de carga, portaequipajes, porta bicicletas, tiros de arrastre, fangueras, deflectores, llantas de aluminio, neumáticos, cadenas para nieve, cajas de herramientas y más. Cada accesorio suma utilidad, seguridad y presencia a tu 4x4. Te asesoramos para elegir lo correcto según tu modelo y uso.'],
+  ['otros', 'Otros productos', 'Más productos de la Tienda Optimus Cars que complementan el equipamiento de tu auto o camioneta, como ganchos de amarre, parachoques originales, pisaderas especiales y equipos de audio. Si buscas un accesorio que no aparece en el catálogo, escríbenos por WhatsApp: trabajamos con varios proveedores y podemos conseguirlo e instalarlo en nuestro taller de Santiago Centro.'],
 ];
 const nombreCat = id => (SECCIONES.find(s => s[0] === id) || [])[1] || ((categories.find(c => c.id === id) || {}).name) || id;
 function seccionesOrdenadas() {
@@ -118,20 +119,33 @@ function seccionesOrdenadas() {
 }
 // Con foto y precio primero, para que cada sección se vea completa
 const vistosos = list => [...list].sort((a, b) => (!!b.images[0] - !!a.images[0]) || ((b.price != null) - (a.price != null)));
+// Cada categoría muestra hasta POR_PAGINA productos; "Ver más" abre los siguientes en la misma página.
+const POR_PAGINA = 10;
+const botonVerMas = (id, quedan) => quedan > 0
+  ? `<button type="button" class="sec-vermas" data-vermas="${esc(id)}">Ver más productos <span>(${quedan} más)</span></button>`
+  : '';
 function renderSecciones() {
   const box = $('#secciones');
   const secs = seccionesOrdenadas();
   box.innerHTML = secs.map(s => `
     <section class="seccion" id="sec-${esc(s.id)}" aria-labelledby="sec-t-${esc(s.id)}">
-      <div class="sec-head">
-        <div>
-          <h2 id="sec-t-${esc(s.id)}">${esc(s.nombre)} <span class="sec-n">${s.items.length}</span></h2>
-          ${s.texto ? `<p>${esc(s.texto)}</p>` : ''}
-        </div>
+      <div class="sec-cab">
+        <h2 id="sec-t-${esc(s.id)}">${esc(s.nombre)} <span class="sec-n">${s.items.length}</span></h2>
+        ${s.texto ? `<p>${esc(s.texto)}</p>` : ''}
       </div>
-      <div class="grid sec-grid">${vistosos(s.items).map(cardHTML).join('')}</div>
+      <div class="grid sec-grid">${vistosos(s.items).map((p, i) => i < POR_PAGINA ? cardHTML(p) : cardHTML(p).replace('<article class="card"', '<article hidden data-extra class="card"')).join('')}</div>
+      <div class="sec-pie">${botonVerMas(s.id, s.items.length - POR_PAGINA)}</div>
     </section>`).join('');
   return secs.length;
+}
+// Muestra los siguientes POR_PAGINA productos ocultos de una categoría
+function verMas(id) {
+  const sec = document.getElementById('sec-' + id); if (!sec) return;
+  const ocultos = [...sec.querySelectorAll('.card[data-extra][hidden]')];
+  ocultos.slice(0, POR_PAGINA).forEach(c => { c.hidden = false; });
+  const quedan = ocultos.length - POR_PAGINA;
+  sec.querySelector('.sec-pie').innerHTML = botonVerMas(id, quedan);
+  const primero = ocultos[0]; if (primero) { const b = primero.querySelector('.add'); if (b) b.focus({ preventScroll: true }); }
 }
 function verCategoria(id) {
   state.cat = id; state.q = ''; if (qInput) qInput.value = '';
@@ -163,6 +177,8 @@ function clicCatalogo(e) {
   const wa = e.target.closest('[data-wa]');
   if (add) { addToCart(add.dataset.add, 1); return; }
   if (wa) { buyNow(wa.dataset.wa, 1); return; }
+  const mas = e.target.closest('[data-vermas]');
+  if (mas) { verMas(mas.dataset.vermas); return; }
   const ver = e.target.closest('[data-vercat]');
   if (ver) { verCategoria(ver.dataset.vercat); return; }
   const card = e.target.closest('.card');

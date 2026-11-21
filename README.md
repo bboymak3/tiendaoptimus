@@ -80,11 +80,13 @@ Enlaces directos: `/?p=<id>` abre el producto en el catálogo y `/?cat=<categor�
 
 ## Inicio por secciones y catálogo PDF
 
-- **Secciones por categoría:** sin búsqueda ni filtro, el inicio muestra TODOS los productos agrupados por categoría (cada producto una sola vez, en su sección más específica según el orden de `SECCIONES`)
-  con título y texto corto. Al buscar,
-  filtrar u ordenar se muestra la parrilla, con el botón "← Todas las secciones" para volver.
-  El orden y los textos están en `SECCIONES` (`site/app.js`); una categoría nueva del panel aparece al
-  final con su nombre.
+- **Secciones por categoría:** sin búsqueda ni filtro, el inicio muestra TODOS los productos agrupados por categoría
+  (cada producto una sola vez, en su sección más específica según el orden de `SECCIONES` en `site/app.js`).
+  Cada categoría tiene su **H2 y una descripción de 300 caracteres o más, centrados**, y muestra **10 productos**:
+  el botón "Ver más productos (N más)" abre los 10 siguientes en la misma página (`POR_PAGINA`). Al buscar,
+  filtrar u ordenar se muestra la parrilla, con el botón "← Todas las secciones" para volver. Una categoría nueva
+  del panel aparece al final con su nombre (agregarle su texto en `SECCIONES`).
+- **H1 del inicio:** "Tienda en línea de accesorios Optimuscars.cl SHOP".
 - **Productos relacionados:** el modal de cada producto muestra hasta 8 productos de su misma
   categoría (primero la que se está viendo) y un acceso a esa sección.
 - **Versión de CSS/JS:** al cambiar `style.css`, `app.js` u otros archivos, sube el `?v=` en `site/index.html`
