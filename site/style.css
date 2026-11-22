@@ -273,3 +273,10 @@ button{font:inherit;cursor:pointer;border:0;background:none}
 @media(max-width:350px){.top-flotas svg{display:none}.topbar-actions .top-link:nth-child(2){display:none}}
 /* Con el botón Flotas, el nombre junto al logo se muestra solo desde 760 px */
 @media(max-width:760px){.topbar .brand-name{display:none}}
+
+/* Enlaces a páginas institucionales y legales en el pie (los pide Google Merchant Center) */
+.footer-legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:.84rem}
+.footer-legal a{color:#cfd8c6;text-decoration:none}
+.footer-legal a:hover{color:var(--yellow);text-decoration:underline}
+/* En celular, espacio bajo el pie para que los botones flotantes no tapen los enlaces */
+@media(max-width:760px){.footer{padding-bottom:110px}}

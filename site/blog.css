@@ -36,3 +36,12 @@
 .bl-otras a:hover{border-color:var(--green)}
 .pp-guia{margin:0;font-size:.9rem}
 .pp-guia a{color:var(--green-dark);font-weight:700}
+
+/* Páginas legales e institucionales (/quienes-somos/, /contacto/, políticas) */
+.lg-fecha{color:var(--muted)!important;font-size:.85rem!important}
+.lg-texto{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;line-height:1.7;font-size:.97rem}
+.lg-texto h2{font-size:1.15rem;margin:20px 0 8px}
+.lg-texto p{margin:0 0 12px}
+.lg-texto ul,.lg-texto ol{margin:0 0 12px;padding-left:22px;display:grid;gap:6px}
+.lg-texto a{color:var(--green-dark);font-weight:600}
+.lg-texto code{background:var(--bg);padding:1px 5px;border-radius:5px;font-size:.88em}
