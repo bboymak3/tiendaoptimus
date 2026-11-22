@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { prepare, productPage, homeJsonLd, sitemapXml, catalogoLite, SITE_URL, GUIAS, blogIndexPage, blogGuidePage } from '../lib/render.mjs';
+import { prepare, productPage, homeJsonLd, sitemapXml, catalogoLite, SITE_URL, GUIAS, blogIndexPage, blogGuidePage, merchantFeed } from '../lib/render.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -69,6 +69,7 @@ fs.writeFileSync(idxPath, idx);
 // ---------- sitemap, robots y catálogo para optimuscars.cl ----------
 fs.writeFileSync(path.join(SITE, 'sitemap.xml'), sitemapXml(ctx, today));
 fs.writeFileSync(path.join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n# Autoriza al sitemap de optimuscars.cl (misma empresa) a listar URLs de esta tienda (sitemaps.org: envío entre hosts)\nSitemap: https://optimuscars.cl/sitemap.xml\n`);
+fs.writeFileSync(path.join(SITE, 'merchant-feed.xml'), merchantFeed(ctx)); // respaldo estático del feed de Merchant Center
 fs.writeFileSync(path.join(SITE, 'catalogo-optimuscars.json'), JSON.stringify(catalogoLite(ctx, today), null, 1));
 
 console.log(`[ok] ${ctx.products.length} fichas de respaldo en site/producto/, fotos en ${IMG_BASE}`);

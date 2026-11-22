@@ -43,6 +43,17 @@ cada producto, y links a los servicios de optimuscars.cl. Schema Article + Defin
 - Plantillas: `blogIndexPage` y `blogGuidePage` en `lib/render.mjs` (en vivo por las Functions y
   como respaldo estático en `site/blog/`).
 
+## Google Merchant Center (Google Shopping)
+
+Feed de productos en **https://tienda.optimuscars.cl/merchant-feed.xml** (RSS 2.0 con atributos `g:`), armado en vivo
+desde el panel (D1) por `functions/_middleware.js` con `merchantFeed()` de `lib/render.mjs`; respaldo estático en
+`site/merchant-feed.xml` (lo regenera `tools/build-seo.mjs`).
+
+- Incluye solo productos físicos **con precio y foto**; excluye los "precio a consultar" y los servicios (`enFeed`).
+- Título, precio y enlace son los mismos de la ficha `/producto/<id>/` (Google exige que coincidan).
+- En Merchant Center: Productos → Añadir fuente de productos → "Añadir productos desde un archivo" → enlace a la URL
+  del feed, con descarga diaria. Envío y devoluciones se configuran en la cuenta de Merchant Center.
+
 ## Cómo funciona la tienda
 
 - `functions/_middleware.js` arma en vivo desde D1: `/api/productos` (carrito), `/producto/<id>/`

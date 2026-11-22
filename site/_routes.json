@@ -7,6 +7,7 @@
     "/producto/*",
     "/sitemap.xml",
     "/catalogo-optimuscars.json",
+    "/merchant-feed.xml",
     "/blog",
     "/blog/*"
   ],

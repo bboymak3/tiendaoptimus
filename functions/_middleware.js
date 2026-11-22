@@ -16,7 +16,7 @@
 //
 // Bindings (Cloudflare Pages → tienda-optimuscars → Settings): DB (D1 "citas"),
 // FOTOS (R2 "optimus"), ADMIN_PASSWORD y SESSION_SECRET (secretos), TENANT_ID (37).
-import { prepare, productPage, homeJsonLd, sitemapXml, catalogoLite, CATEGORIAS, blogIndexPage, blogGuidePage } from '../lib/render.mjs';
+import { prepare, productPage, homeJsonLd, sitemapXml, catalogoLite, CATEGORIAS, blogIndexPage, blogGuidePage, merchantFeed } from '../lib/render.mjs';
 import {
   loadCatalog, invalidate, tenantOf, rowToProduct, limpiarProducto,
   crearSesion, cerrarSesion, sesionValida, igual,
@@ -65,6 +65,10 @@ export async function onRequest(context) {
     if (path === '/sitemap.xml') {
       const ctx = prepare(await loadCatalog(env));
       return new Response(sitemapXml(ctx, hoy()), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
+    }
+    if (path === '/merchant-feed.xml') {
+      // Feed para Google Merchant Center: en vivo desde el panel (D1); Google lo descarga a diario
+      return new Response(merchantFeed(prepare(await loadCatalog(env))), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=1800' } });
     }
     if (path === '/catalogo-optimuscars.json') {
       const ctx = prepare(await loadCatalog(env));
