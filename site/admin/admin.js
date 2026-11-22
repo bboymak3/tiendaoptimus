@@ -35,29 +35,121 @@ $('#loginForm').addEventListener('submit', async e => {
 $('#salir').addEventListener('click', async () => { await api('/api/admin/logout', { method: 'POST' }).catch(() => {}); mostrarLogin(); });
 
 /* ---------- lista ---------- */
+let ultimoAjuste = null; // para "Deshacer": [{ dbId, sku, nombre, antes, despues }]
 async function cargar() {
   const d = await api('/api/admin/productos');
   productos = d.productos; categorias = d.categorias;
   $('#login').hidden = true; $('#lista').hidden = false; $('#salir').hidden = false;
+  const opts = categorias.map(c => `<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('');
+  const sel = $('#fCat').value; $('#fCat').innerHTML = '<option value="">Todas las categorías</option>' + opts; $('#fCat').value = sel;
+  $('#pAlc').innerHTML = '<option value="todos">Toda la tienda</option>' + opts;
   pintar();
 }
+function filtrados() {
+  const q = slug($('#buscar').value), cat = $('#fCat').value, est = $('#fEstado').value, ord = $('#fOrden').value;
+  let l = productos.filter(p => (!q || slug(p.name + ' ' + p.id).includes(q))
+    && (!cat || (p.categories || []).includes(cat))
+    && (!est || (est === 'visibles' && p.activo) || (est === 'ocultos' && !p.activo) || (est === 'sinprecio' && !p.price) || (est === 'destacados' && p.destacado)));
+  if (ord === 'nombre') l = [...l].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  if (ord === 'precio-asc') l = [...l].sort((a, b) => (a.price || 1e12) - (b.price || 1e12));
+  if (ord === 'precio-desc') l = [...l].sort((a, b) => (b.price || 0) - (a.price || 0));
+  return l;
+}
 function pintar() {
-  const q = slug($('#buscar').value);
-  const lista = productos.filter(p => !q || slug(p.name + ' ' + p.id).includes(q));
-  $('#resumen').textContent = `${lista.length} de ${productos.length} productos · ${productos.filter(p => !p.activo).length} ocultos`;
+  const lista = filtrados();
+  const visibles = productos.filter(p => p.activo).length;
+  $('#stats').innerHTML = [
+    [productos.length, 'productos'], [visibles, 'visibles'], [productos.length - visibles, 'ocultos'], [productos.filter(p => !p.price).length, 'sin precio'],
+  ].map(([n, t]) => `<div class="ad-stat"><b>${n}</b><span>${t}</span></div>`).join('');
+  $('#resumen').textContent = `Mostrando ${lista.length} de ${productos.length} productos`;
   $('#items').innerHTML = lista.map(p => `
     <li class="ad-item" data-id="${p.dbId}">
       <img src="${esc(p.images[0] || '/icon-192.png')}" alt="" loading="lazy">
-      <div class="info">
+      <div class="info" data-abrir>
         <div class="n">${esc(p.name)}</div>
         <div class="s">${esc(p.id.toUpperCase())} · ${esc(p.categoria || '')}${p.activo ? '' : '<span class="tag off">oculto</span>'}${p.destacado ? '<span class="tag star">★ destacado</span>' : ''}</div>
       </div>
-      <div class="p">${fmt(p.price)}</div>
+      <input class="ad-precio" data-precio inputmode="numeric" value="${p.price ? Number(p.price).toLocaleString('es-CL') : ''}" placeholder="A consultar" aria-label="Precio de ${esc(p.name)}">
+      <label class="ad-sw" title="Visible en la tienda"><input type="checkbox" data-activo${p.activo ? ' checked' : ''} aria-label="Visible en la tienda: ${esc(p.name)}"><span></span></label>
+      <button type="button" class="ad-editar" data-abrir aria-label="Editar ${esc(p.name)}">✎</button>
     </li>`).join('');
 }
-$('#buscar').addEventListener('input', pintar);
-$('#items').addEventListener('click', e => { const li = e.target.closest('.ad-item'); if (li) abrir(productos.find(p => String(p.dbId) === li.dataset.id)); });
+['#buscar', '#fCat', '#fEstado', '#fOrden'].forEach(s => $(s).addEventListener(s === '#buscar' ? 'input' : 'change', pintar));
+$('#items').addEventListener('click', e => {
+  if (!e.target.closest('[data-abrir]')) return;
+  const li = e.target.closest('.ad-item'); abrir(productos.find(p => String(p.dbId) === li.dataset.id));
+});
+// Edición rápida: precio (Enter o al salir del campo) y visibilidad
+async function guardarRapido(li, cambios) {
+  const p = productos.find(x => String(x.dbId) === li.dataset.id); if (!p) return;
+  await api(`/api/admin/productos/${p.dbId}/rapido`, { method: 'POST', body: JSON.stringify(cambios) });
+  if (cambios.precio !== undefined) p.price = Number(cambios.precio) || null;
+  if (cambios.activo !== undefined) p.activo = cambios.activo ? 1 : 0;
+}
+$('#items').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-precio]')) e.target.blur(); });
+$('#items').addEventListener('change', async e => {
+  const li = e.target.closest('.ad-item'); if (!li) return;
+  try {
+    if (e.target.matches('[data-precio]')) {
+      const n = Number(e.target.value.replace(/[^0-9]/g, '')) || 0;
+      await guardarRapido(li, { precio: n });
+      e.target.value = n ? n.toLocaleString('es-CL') : '';
+      e.target.classList.add('guardado'); setTimeout(() => e.target.classList.remove('guardado'), 900);
+      toast(n ? 'Precio guardado ✓' : 'Ahora es "a consultar"');
+    }
+    if (e.target.matches('[data-activo]')) { await guardarRapido(li, { activo: e.target.checked }); toast(e.target.checked ? 'Visible en la tienda' : 'Oculto de la tienda'); pintar(); }
+  } catch (err) { toast(err.message); }
+});
 $('#nuevo').addEventListener('click', () => abrir(null));
+
+/* ---------- ajuste masivo de precios ---------- */
+let vista = null;
+const clp = n => '$' + Number(n).toLocaleString('es-CL');
+function cuerpoPrecios(aplicar) { return JSON.stringify({ porcentaje: Number($('#pPct').value), redondeo: $('#pRed').value, alcance: $('#pAlc').value, aplicar }); }
+$('#btnPrecios').addEventListener('click', () => { vista = null; $('#pVista').hidden = true; $('#pErr').hidden = true; $('#pAplicar').disabled = true; $('#dlgPrecios').showModal(); });
+$('#pCancelar').addEventListener('click', () => $('#dlgPrecios').close());
+['#pPct', '#pRed', '#pAlc'].forEach(s => $(s).addEventListener('change', () => { vista = null; $('#pAplicar').disabled = true; $('#pVista').hidden = true; }));
+$('#pPrevia').addEventListener('click', async () => {
+  $('#pErr').hidden = true;
+  try {
+    const d = await api('/api/admin/precios', { method: 'POST', body: cuerpoPrecios(false) });
+    vista = d.cambios;
+    const antes = vista.reduce((a, c) => a + c.antes, 0), despues = vista.reduce((a, c) => a + c.despues, 0);
+    $('#pVista').innerHTML = vista.length ? `<table><thead><tr><th>Producto</th><th>Antes</th><th>Después</th></tr></thead><tbody>${
+      vista.map(c => `<tr><td>${esc(c.nombre)}</td><td class="n">${clp(c.antes)}</td><td class="n">${clp(c.despues)}</td></tr>`).join('')
+    }</tbody></table><div class="res">${vista.length} productos cambian · suma de precios ${clp(antes)} → ${clp(despues)}</div>` : '<div class="res">Ningún precio cambia con esos filtros.</div>';
+    $('#pVista').hidden = false;
+    $('#pAplicar').disabled = !vista.length;
+    $('#pAplicar').textContent = vista.length ? `Aplicar a ${vista.length} productos` : 'Aplicar';
+  } catch (err) { $('#pErr').textContent = err.message; $('#pErr').hidden = false; }
+});
+$('#pAplicar').addEventListener('click', async () => {
+  if (!vista || !vista.length) return;
+  const pct = Number($('#pPct').value);
+  if (!confirm(`¿${pct > 0 ? 'Subir' : 'Bajar'} ${Math.abs(pct)}% el precio de ${vista.length} productos? Se ve de inmediato en la tienda, el bot y el feed de Google.`)) return;
+  $('#pAplicar').disabled = true;
+  try {
+    const d = await api('/api/admin/precios', { method: 'POST', body: cuerpoPrecios(true) });
+    ultimoAjuste = d.cambios;
+    $('#deshacerTxt').textContent = `Se ajustaron ${d.aplicado} precios (${pct > 0 ? '+' : ''}${pct}%). Descarga el respaldo para tener los precios anteriores, o deshaz el cambio.`;
+    $('#deshacer').hidden = false;
+    $('#dlgPrecios').close(); toast(`${d.aplicado} precios actualizados ✓`); await cargar();
+  } catch (err) { $('#pErr').textContent = err.message; $('#pErr').hidden = false; $('#pAplicar').disabled = false; }
+});
+$('#btnDeshacer').addEventListener('click', async () => {
+  if (!ultimoAjuste || !confirm(`¿Volver ${ultimoAjuste.length} precios a su valor anterior?`)) return;
+  try {
+    await api('/api/admin/precios/restaurar', { method: 'POST', body: JSON.stringify({ precios: ultimoAjuste.map(c => ({ dbId: c.dbId, precio: c.antes })) }) });
+    ultimoAjuste = null; $('#deshacer').hidden = true; toast('Precios restaurados ✓'); await cargar();
+  } catch (err) { toast(err.message); }
+});
+$('#btnCsv').addEventListener('click', () => {
+  if (!ultimoAjuste) return;
+  const csv = 'codigo;producto;precio_anterior;precio_nuevo\n' + ultimoAjuste.map(c => [c.sku.toUpperCase(), '"' + c.nombre.replace(/"/g, '""') + '"', c.antes, c.despues].join(';')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `respaldo-precios-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(a.href);
+});
 
 /* ---------- formulario ---------- */
 const F = () => $('#form').elements;
@@ -79,6 +171,7 @@ function abrir(p) {
   fotos = p ? [...p.images] : [];
   pintarFotos();
   $('#borrar').hidden = !p;
+  $('#duplicar').hidden = !p;
   $('#formErr').hidden = true;
   $('#editor').showModal();
 }
@@ -138,6 +231,18 @@ function vistaPrevia(file) {
   });
 }
 $('#cancelar').addEventListener('click', () => $('#editor').close());
+$('#duplicar').addEventListener('click', () => {
+  if (!actual) return;
+  const f = F();
+  actual = null;
+  $('#edTitulo').textContent = 'Nuevo producto (copia)';
+  f.nombre.value = f.nombre.value + ' (copia)';
+  f.sku.value = '';
+  f.orden.value = '';
+  $('#borrar').hidden = true; $('#duplicar').hidden = true;
+  f.nombre.focus(); f.nombre.select();
+  toast('Copia lista: cambia el nombre y guarda');
+});
 $('#guardar').addEventListener('click', async () => {
   const f = F();
   if (!f.nombre.value.trim()) { f.nombre.focus(); return; }

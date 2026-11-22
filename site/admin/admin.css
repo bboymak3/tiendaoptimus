@@ -1,4 +1,5 @@
 :root{--bg:#0b0f08;--card:#151b11;--line:#2a3424;--ink:#eef3e8;--muted:#9aa58f;--lime:#C6FF3D;--red:#ff6b6b}
+[hidden]{display:none !important}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 .ad-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 14px;background:#070a05;border-bottom:1px solid var(--line)}
@@ -50,3 +51,46 @@ legend{font-size:.8rem;color:var(--muted);padding:0 4px}
 .ad-check input{width:auto}
 .ad-actions{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;margin-top:8px}
 .ad-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--lime);color:#101408;font-weight:700;padding:10px 16px;border-radius:999px;z-index:20}
+
+/* ===== Panel v2: resumen, filtros, edición rápida, ajuste de precios ===== */
+.ad-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.ad-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.ad-stat b{display:block;font-size:1.25rem;color:var(--lime)}
+.ad-stat span{font-size:.72rem;color:var(--muted)}
+.ad-filtros{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin:8px 0}
+.ad-filtros select{padding:8px}
+.ad-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#1d2a12;border:1px solid var(--lime);border-radius:12px;padding:10px;margin:6px 0;font-size:.88rem}
+.ad-aviso span{flex:1;min-width:200px}
+.ad-ayuda{margin:2px 0 6px}
+.ad-item .info{cursor:pointer}
+.ad-precio{width:118px;flex:none;text-align:right;font-weight:700;color:var(--lime);padding:7px 8px;font-size:15px}
+.ad-precio.guardado{outline:2px solid var(--lime)}
+.ad-sw{position:relative;flex:none;width:44px;height:26px;margin:0}
+.ad-sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.ad-sw span{position:absolute;inset:0;border-radius:999px;background:#3a2222;border:1px solid var(--line);transition:.15s}
+.ad-sw span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}
+.ad-sw input:checked+span{background:#3f6212;border-color:var(--lime)}
+.ad-sw input:checked+span::after{left:21px}
+.ad-sw input:focus-visible+span{outline:2px solid var(--lime)}
+.ad-editar{flex:none;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:34px;height:34px;cursor:pointer}
+.ad-vista{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:10px;margin:6px 0 10px}
+.ad-vista table{width:100%;border-collapse:collapse;font-size:.82rem}
+.ad-vista th,.ad-vista td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.ad-vista td.n{text-align:right;white-space:nowrap}
+.ad-vista th{position:sticky;top:0;background:#0e130b;font-weight:700}
+.ad-vista .res{padding:8px;font-weight:700;color:var(--lime);background:#0e130b;position:sticky;bottom:0}
+.ad-actions{grid-template-columns:auto auto 1fr auto auto}
+.ad-actions-3{grid-template-columns:1fr auto auto}
+@media(max-width:640px){
+  .ad-stats{grid-template-columns:repeat(2,1fr)}
+  .ad-filtros{grid-template-columns:1fr 1fr}
+  .ad-filtros #btnPrecios{grid-column:1/-1}
+  .ad-item{flex-wrap:wrap}
+  .ad-item .info{flex-basis:calc(100% - 70px)}
+  .ad-precio{margin-left:66px}
+  .ad-actions{grid-template-columns:1fr 1fr;}
+  .ad-actions span{display:none}
+}
+.ad-items{grid-template-columns:minmax(0,1fr)}
+.ad-item{min-width:0}
+@media(max-width:640px){.ad-actions-3{grid-template-columns:1fr 1fr}.ad-actions-3 #pAplicar{grid-column:1/-1}}

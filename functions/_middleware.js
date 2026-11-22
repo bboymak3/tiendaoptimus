@@ -167,6 +167,53 @@ async function admin(request, env, path) {
       invalidate();
       return json({ ok: true });
     }
+    // Ajuste masivo de precios: { porcentaje, redondeo, alcance, aplicar }. Sin "aplicar" devuelve la vista previa.
+    if (path === '/api/admin/precios' && method === 'POST') {
+      const b = await request.json().catch(() => ({}));
+      const pct = Number(b.porcentaje);
+      if (!Number.isFinite(pct) || pct === 0 || pct < -50 || pct > 100) return json({ error: 'El porcentaje debe estar entre -50 y 100 (distinto de 0).' }, 400);
+      const redondeo = ['mil', 'cien', '990', 'ninguno'].includes(b.redondeo) ? b.redondeo : 'mil';
+      const alcance = String(b.alcance || 'todos');
+      const { results } = await env.DB.prepare('SELECT * FROM sgc_tie_Productos WHERE tenant_id = ? AND precio > 0 ORDER BY orden, id').bind(T).all();
+      const cambios = (results || [])
+        .map(r => ({ r, p: rowToProduct(r) }))
+        .filter(({ p }) => alcance === 'todos' || p.categories.includes(alcance))
+        .map(({ r, p }) => ({ dbId: r.id, sku: r.sku, nombre: p.name, antes: Number(r.precio), despues: nuevoPrecio(Number(r.precio), pct, redondeo) }))
+        .filter(c => c.despues !== c.antes);
+      if (!b.aplicar) return json({ ok: true, vistaPrevia: true, cambios });
+      if (!cambios.length) return json({ error: 'No hay precios que cambiar con esos filtros.' }, 400);
+      const st = env.DB.prepare("UPDATE sgc_tie_Productos SET precio = ?, updated_at = datetime('now') WHERE id = ? AND tenant_id = ?");
+      await env.DB.batch(cambios.map(c => st.bind(c.despues, c.dbId, T)));
+      invalidate();
+      return json({ ok: true, aplicado: cambios.length, cambios });
+    }
+    // Restaurar precios (deshacer un ajuste): { precios: [{ dbId, precio }] }
+    if (path === '/api/admin/precios/restaurar' && method === 'POST') {
+      const b = await request.json().catch(() => ({}));
+      const lista = (Array.isArray(b.precios) ? b.precios : []).filter(x => Number.isInteger(x.dbId) && Number.isInteger(x.precio) && x.precio >= 0 && x.precio < 100000000);
+      if (!lista.length || lista.length > 2000) return json({ error: 'Lista de precios no válida.' }, 400);
+      const st = env.DB.prepare("UPDATE sgc_tie_Productos SET precio = ?, updated_at = datetime('now') WHERE id = ? AND tenant_id = ?");
+      await env.DB.batch(lista.map(x => st.bind(x.precio, x.dbId, T)));
+      invalidate();
+      return json({ ok: true, restaurados: lista.length });
+    }
+    // Cambio rápido desde la lista: { precio } y/o { activo }
+    const mr = path.match(/^\/api\/admin\/productos\/(\d+)\/rapido$/);
+    if (mr && method === 'POST') {
+      const b = await request.json().catch(() => ({}));
+      const sets = [], vals = [];
+      if (b.precio !== undefined) {
+        const precio = Math.round(Number(String(b.precio).replace(/[^0-9]/g, '')) || 0);
+        if (precio < 0 || precio >= 100000000) return json({ error: 'Precio no válido.' }, 400);
+        sets.push('precio = ?'); vals.push(precio);
+      }
+      if (b.activo !== undefined) { sets.push('activo = ?'); vals.push(b.activo ? 1 : 0); }
+      if (!sets.length) return json({ error: 'Nada que cambiar.' }, 400);
+      const res = await env.DB.prepare(`UPDATE sgc_tie_Productos SET ${sets.join(', ')}, updated_at = datetime('now') WHERE id = ? AND tenant_id = ?`).bind(...vals, mr[1], T).run();
+      if (!res.meta.changes) return json({ error: 'Producto no encontrado.' }, 404);
+      invalidate();
+      return json({ ok: true });
+    }
     if (path === '/api/admin/foto' && method === 'POST') {
       if (!env.FOTOS) return json({ error: 'Almacenamiento de fotos no configurado.' }, 503);
       const tipos = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' };
@@ -197,3 +244,12 @@ async function admin(request, env, path) {
   return json({ error: 'Ruta no encontrada.' }, 404);
 }
 
+/** Precio nuevo tras un ajuste porcentual, con el redondeo elegido en el panel. */
+function nuevoPrecio(precio, pct, redondeo) {
+  const v = precio * (1 + pct / 100);
+  if (redondeo === 'cien') return Math.max(0, Math.round(v / 100) * 100);
+  if (redondeo === '990') return Math.max(990, Math.ceil((v + 10) / 1000) * 1000 - 10);
+  if (redondeo === 'ninguno') return Math.max(0, Math.round(v));
+  // 'mil': al $1.000 superior al subir; al $1.000 inferior al bajar (nunca más que el porcentaje pedido)
+  return Math.max(1000, (pct > 0 ? Math.ceil(v / 1000 - 1e-9) : Math.floor(v / 1000 + 1e-9)) * 1000);
+}
