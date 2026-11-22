@@ -30,6 +30,31 @@ reducen a 1200 px WebP y se guardan en R2 (`fotos.optimuscars.cl`).
   `ADMIN_PASSWORD` (contraseña del panel) y `SESSION_SECRET`. Para cambiar la contraseña, edita
   `ADMIN_PASSWORD` ahí y vuelve a desplegar (Deployments → Retry).
 
+### Funciones del panel
+
+- **Resumen:** total de productos, visibles, ocultos y sin precio.
+- **Buscar y filtrar:** por nombre o código, por categoría, por estado (visibles, ocultos, sin precio, destacados) y
+  ordenar por orden de la tienda, nombre o precio.
+- **Edición rápida en la lista:** cambiar el precio (Enter para guardar; vacío = "a consultar") y el interruptor de
+  visible/oculto, sin abrir el producto (`POST /api/admin/productos/<id>/rapido`).
+- **Ajustar precios (masivo):** sube o baja un porcentaje (-50 a 100) en toda la tienda o en una categoría, con redondeo
+  al $1.000 (al subir, al $1.000 superior), al $100, terminado en $990 o sin redondear. Muestra la **vista previa**
+  (antes/después y suma total) antes de aplicar, pide confirmación y deja **Deshacer** y **Descargar respaldo** (CSV con
+  precios anteriores y nuevos) mientras el panel siga abierto (`POST /api/admin/precios`, `/api/admin/precios/restaurar`).
+  Los productos sin precio no cambian.
+- **Duplicar producto** desde el editor (crea una copia para modelos parecidos), además de crear, editar y eliminar.
+
+Los precios se ven al instante en la tienda, en el bot y en el feed de Google Merchant Center. Después de un ajuste
+masivo, regenerar los respaldos y el PDF: `node tools/build-seo.mjs`, luego en optimus-cars-spa
+`node scripts/catalogo-tienda.mjs <ruta a site/catalogo-optimuscars.json>` y `node scripts/catalogo-pdf.mjs`, y copiar
+el PDF a `site/`. Revisar también los precios fijos de Pisos 5D en optimus-cars-spa (`productosTienda.ts`,
+`productos.astro`, `ProductosModal.astro`, `index.astro`, `llms.txt`).
+
+### Historial de precios
+
+- **22-11-2026:** +5% a los 128 productos con precio, redondeo al $1.000 superior (ej. Pisos 5D $143.000 → $151.000 y
+  $169.000 → $178.000). Precios anteriores en `tools/respaldos/precios-2026-11-22-antes-aumento-5.json`.
+
 ## Blog de guías — https://tienda.optimuscars.cl/blog/
 
 12 guías, una por grupo de productos (pisos 5D, protección de tolva, barras, pisaderas, defensas,
@@ -79,6 +104,13 @@ Para cambiar un texto: editar `lib/legales.mjs`, actualizar `ACTUALIZADO` (fecha
 - Reembolso por el mismo medio de pago o por transferencia.
 - Emisión de boleta o factura electrónica.
 - Agregar correo de contacto y RUT de la empresa en `/contacto/` cuando se tengan (Google los valora).
+
+**Política de información engañosa (Merchant Center, 22-11-2026):** se quitó "10 años de garantía" del inicio
+(es de las láminas del taller, no de los accesorios), "precios referenciales" del banner del PDF, y se agregó: enlace
+verificable a las 74 reseñas de Google, sección "Cómo comprar" (pedido por WhatsApp, pago, despacho, devoluciones e
+identidad del vendedor), identidad de Optimus Cars SPA en el pie de todas las páginas, enlaces a envío y devoluciones en
+cada ficha, y en el schema: dirección completa, `contactPoint`, `legalName`, perfiles en `sameAs` y
+`hasMerchantReturnPolicy` (10 días) en cada oferta. Pendiente: RUT y correo de contacto.
 
 **Configurar en Merchant Center:** envío (Chile, costo según destino) y política de devoluciones (10 días), y verificar
 `tienda.optimuscars.cl` (con Google Tag Manager `GTM-TBMD5CW6` o Search Console). Los productos sin precio no entran al

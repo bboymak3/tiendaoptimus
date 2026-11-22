@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Panel admin — Tienda Optimus Cars</title>
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="stylesheet" href="/admin/admin.css">
+<link rel="stylesheet" href="/admin/admin.css?v=202611221900">
 </head>
 <body>
 <header class="ad-top">
@@ -28,13 +28,59 @@
 
 <!-- Lista -->
 <section id="lista" hidden>
+  <div id="stats" class="ad-stats"></div>
   <div class="ad-bar">
     <input id="buscar" type="search" placeholder="Buscar por nombre o código…" aria-label="Buscar">
     <button id="nuevo" class="ad-btn">+ Nuevo producto</button>
   </div>
+  <div class="ad-filtros">
+    <select id="fCat" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+    <select id="fEstado" aria-label="Estado">
+      <option value="">Todos</option><option value="visibles">Visibles</option><option value="ocultos">Ocultos</option>
+      <option value="sinprecio">Sin precio</option><option value="destacados">Destacados</option>
+    </select>
+    <select id="fOrden" aria-label="Ordenar">
+      <option value="orden">Orden de la tienda</option><option value="nombre">Nombre A–Z</option>
+      <option value="precio-asc">Precio: menor a mayor</option><option value="precio-desc">Precio: mayor a menor</option>
+    </select>
+    <button id="btnPrecios" class="ad-btn ghost">% Ajustar precios</button>
+  </div>
+  <div id="deshacer" class="ad-aviso" hidden>
+    <span id="deshacerTxt"></span>
+    <button id="btnDeshacer" class="ad-btn ghost">Deshacer</button>
+    <button id="btnCsv" class="ad-btn ghost">Descargar respaldo</button>
+  </div>
   <p id="resumen" class="ad-muted"></p>
+  <p class="ad-muted ad-ayuda">Cambia el precio directo en la lista (Enter para guardar) o usa el interruptor para mostrar u ocultar. Toca el producto para editarlo completo.</p>
   <ul id="items" class="ad-items"></ul>
 </section>
+
+<!-- Ajuste masivo de precios -->
+<dialog id="dlgPrecios" class="ad-dialog">
+  <form id="formPrecios" method="dialog">
+    <h2>Ajustar precios</h2>
+    <p class="ad-muted">Sube o baja los precios por porcentaje. Revisa la vista previa antes de aplicar. Los productos sin precio no cambian.</p>
+    <div class="ad-row">
+      <label>Porcentaje (%)<input id="pPct" type="number" step="0.5" min="-50" max="100" value="5" required></label>
+      <label>Redondeo
+        <select id="pRed">
+          <option value="mil">Al $1.000 (recomendado)</option>
+          <option value="cien">Al $100 más cercano</option>
+          <option value="990">Terminar en $990</option>
+          <option value="ninguno">Sin redondear</option>
+        </select>
+      </label>
+    </div>
+    <label>Aplicar a<select id="pAlc"><option value="todos">Toda la tienda</option></select></label>
+    <div id="pVista" class="ad-vista" hidden></div>
+    <p id="pErr" class="ad-err" hidden></p>
+    <div class="ad-actions ad-actions-3">
+      <button type="button" id="pCancelar" class="ad-btn ghost">Cancelar</button>
+      <button type="button" id="pPrevia" class="ad-btn ghost">Ver vista previa</button>
+      <button type="button" id="pAplicar" class="ad-btn" disabled>Aplicar</button>
+    </div>
+  </form>
+</dialog>
 
 <!-- Formulario -->
 <dialog id="editor" class="ad-dialog">
@@ -62,6 +108,7 @@
     <p id="formErr" class="ad-err" hidden></p>
     <div class="ad-actions">
       <button type="button" id="borrar" class="ad-btn danger">Eliminar</button>
+      <button type="button" id="duplicar" class="ad-btn ghost">Duplicar</button>
       <span></span>
       <button type="button" id="cancelar" class="ad-btn ghost">Cancelar</button>
       <button type="button" id="guardar" class="ad-btn">Guardar</button>
@@ -70,6 +117,6 @@
 </dialog>
 
 <div id="toast" class="ad-toast" hidden></div>
-<script src="/admin/admin.js" defer></script>
+<script src="/admin/admin.js?v=202611221900" defer></script>
 </body>
 </html>

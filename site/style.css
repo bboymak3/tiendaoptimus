@@ -280,3 +280,19 @@ button{font:inherit;cursor:pointer;border:0;background:none}
 .footer-legal a:hover{color:var(--yellow);text-decoration:underline}
 /* En celular, espacio bajo el pie para que los botones flotantes no tapen los enlaces */
 @media(max-width:760px){.footer{padding-bottom:110px}}
+
+/* ===== Confianza y transparencia (Google Merchant Center) ===== */
+.trust-google{color:inherit;text-decoration:none}
+.trust-google:hover b{text-decoration:underline}
+.como-comprar{max-width:1100px;margin:10px auto 30px;padding:22px 16px;text-align:center}
+.como-comprar h2{margin:0 0 16px;font-size:clamp(1.3rem,3.2vw,1.7rem);font-weight:900}
+.cc-pasos{list-style:none;counter-reset:paso;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));text-align:left}
+.cc-pasos li{counter-increment:paso;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 14px 52px;position:relative}
+.cc-pasos li::before{content:counter(paso);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}
+.cc-pasos b{display:block;margin-bottom:4px}
+.cc-pasos span{font-size:.88rem;color:var(--muted);line-height:1.45}
+.cc-info{margin-top:14px;font-size:.88rem;color:var(--muted);line-height:1.6}
+.cc-info p{margin:4px 0}
+.cc-info a{color:var(--green-dark);font-weight:700}
+.footer-id{flex-basis:100%;margin:0 !important;font-size:.8rem !important;color:#aab5a0}
+.pp-trust a{color:var(--green-dark);font-weight:600}
