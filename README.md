@@ -54,6 +54,36 @@ desde el panel (D1) por `functions/_middleware.js` con `merchantFeed()` de `lib/
 - En Merchant Center: Productos → Añadir fuente de productos → "Añadir productos desde un archivo" → enlace a la URL
   del feed, con descarga diaria. Envío y devoluciones se configuran en la cuenta de Merchant Center.
 
+## Páginas institucionales y legales
+
+Requisito de Google Merchant Center. Textos en `lib/legales.mjs` (`PAGINAS_LEGALES` y `ACTUALIZADO`); la plantilla es
+`legalPage()` en `lib/render.mjs` y `node tools/paginas-legales.mjs` las genera en `site/<slug>/index.html`
+(también lo hace `tools/build-seo.mjs`). Están en el sitemap y enlazadas desde el pie de todas las páginas (`.footer-legal`).
+
+| Página | URL |
+|---|---|
+| Quiénes somos | `/quienes-somos/` |
+| Contacto | `/contacto/` |
+| Política de envíos | `/politica-de-envios/` |
+| Cambios y devoluciones | `/cambios-y-devoluciones/` (retracto 10 días y garantía legal 6 meses, Ley 19.496) |
+| Política de privacidad | `/politica-de-privacidad/` (Ley 19.628) |
+| Política de cookies | `/politica-de-cookies/` |
+
+Para cambiar un texto: editar `lib/legales.mjs`, actualizar `ACTUALIZADO` (fecha que se muestra), correr
+`node tools/paginas-legales.mjs` y subir a `main`.
+
+**Pendiente de confirmar con Optimus Cars** (se redactaron como supuestos razonables):
+- Retiro en el taller sin costo.
+- Aviso de producto dañado dentro de 48 horas, con fotos.
+- Envío del número de seguimiento por WhatsApp.
+- Reembolso por el mismo medio de pago o por transferencia.
+- Emisión de boleta o factura electrónica.
+- Agregar correo de contacto y RUT de la empresa en `/contacto/` cuando se tengan (Google los valora).
+
+**Configurar en Merchant Center:** envío (Chile, costo según destino) y política de devoluciones (10 días), y verificar
+`tienda.optimuscars.cl` (con Google Tag Manager `GTM-TBMD5CW6` o Search Console). Los productos sin precio no entran al
+feed: si se les pone precio en el panel, entran solos en la siguiente descarga diaria.
+
 ## Cómo funciona la tienda
 
 - `functions/_middleware.js` arma en vivo desde D1: `/api/productos` (carrito), `/producto/<id>/`
