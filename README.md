@@ -79,6 +79,17 @@ desde el panel (D1) por `functions/_middleware.js` con `merchantFeed()` de `lib/
 - En Merchant Center: Productos → Añadir fuente de productos → "Añadir productos desde un archivo" → enlace a la URL
   del feed, con descarga diaria. Envío y devoluciones se configuran en la cuenta de Merchant Center.
 
+## Inventario local (Merchant Center)
+
+Feed en **https://tienda.optimuscars.cl/local-inventory.xml** (`localInventoryFeed()` en `lib/render.mjs`, en vivo desde D1;
+respaldo estático en `site/local-inventory.xml`). Mismos productos e IDs que `merchant-feed.xml`, con `g:store_code`,
+`g:availability` (`in_stock`) y `g:price`.
+
+- **Código de tienda:** `OPTIMUS-STGO` (`STORE_CODE` en `lib/render.mjs`; se puede cambiar con la variable de entorno
+  `STORE_CODE` en Cloudflare Pages). Debe ser **idéntico** al "Código de tienda" del Perfil de Empresa de Google del taller
+  (Eduardo Matte 1998), y el Perfil debe estar vinculado a Merchant Center.
+- En Merchant Center: Productos → Añadir inventario local → "Introduce un enlace a tu archivo" → la URL de arriba.
+
 ## Reseñas de productos
 
 Cada ficha `/producto/<id>/` tiene la sección **Reseñas de clientes** (`#resenas`): estrellas 1–5, nombre, comuna y

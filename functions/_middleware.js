@@ -16,7 +16,7 @@
 //
 // Bindings (Cloudflare Pages → tienda-optimuscars → Settings): DB (D1 "citas"),
 // FOTOS (R2 "optimus"), ADMIN_PASSWORD y SESSION_SECRET (secretos), TENANT_ID (37).
-import { prepare, productPage, homeJsonLd, sitemapXml, catalogoLite, CATEGORIAS, blogIndexPage, blogGuidePage, merchantFeed, reviewsFeed } from '../lib/render.mjs';
+import { prepare, productPage, homeJsonLd, sitemapXml, catalogoLite, CATEGORIAS, blogIndexPage, blogGuidePage, merchantFeed, reviewsFeed, localInventoryFeed } from '../lib/render.mjs';
 import {
   loadCatalog, invalidate, tenantOf, rowToProduct, limpiarProducto,
   crearSesion, cerrarSesion, sesionValida, igual,
@@ -72,6 +72,10 @@ export async function onRequest(context) {
     if (path === '/merchant-feed.xml') {
       // Feed para Google Merchant Center: en vivo desde el panel (D1); Google lo descarga a diario
       return new Response(merchantFeed(prepare(await loadCatalog(env))), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=1800' } });
+    }
+    if (path === '/local-inventory.xml') {
+      // Inventario local para Merchant Center (disponible en el taller); código de tienda = Perfil de Empresa de Google
+      return new Response(localInventoryFeed(prepare(await loadCatalog(env)), env.STORE_CODE || undefined), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=1800' } });
     }
     if (path === '/product-reviews.xml') {
       // Feed de reseñas de productos para Google Merchant Center (solo reseñas aprobadas)
