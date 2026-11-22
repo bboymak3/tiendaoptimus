@@ -116,3 +116,38 @@ export function limpiarProducto(b) {
     },
   };
 }
+
+// ---------- reseñas de productos (tabla sgc_tie_Resenas, con moderación) ----------
+/** Reseñas aprobadas de un producto, las más nuevas primero. */
+export async function resenasDe(env, sku) {
+  const { results } = await env.DB.prepare(
+    `SELECT id, nombre, comuna, rating, texto, verificada, respuesta, created_at FROM sgc_tie_Resenas
+     WHERE tenant_id = ? AND sku = ? AND estado = 'aprobada' ORDER BY created_at DESC LIMIT 100`
+  ).bind(tenantOf(env), sku).all();
+  return results || [];
+}
+/** Todas las reseñas aprobadas (feed de reseñas para Google Merchant Center). */
+export async function resenasAprobadas(env) {
+  const { results } = await env.DB.prepare(
+    `SELECT id, sku, nombre, rating, texto, verificada, created_at FROM sgc_tie_Resenas
+     WHERE tenant_id = ? AND estado = 'aprobada' ORDER BY created_at DESC LIMIT 5000`
+  ).bind(tenantOf(env)).all();
+  return results || [];
+}
+/** Valida una reseña enviada desde la ficha. Devuelve { error } o { data }. */
+export function limpiarResena(b) {
+  const txt = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+  if (String(b.web || '').trim()) return { error: 'spam' }; // campo trampa: las personas no lo ven
+  const ms = Number(b.ms); // tiempo en la página antes de enviar (los robots envían al instante)
+  if (!Number.isFinite(ms) || ms < 4000) return { error: 'Espera unos segundos antes de enviar la reseña.' };
+  const sku = String(b.sku || '').toLowerCase();
+  if (!/^[a-z0-9-]{1,80}$/.test(sku)) return { error: 'Producto no válido.' };
+  const rating = Number(b.rating);
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { error: 'Elige de 1 a 5 estrellas.' };
+  const nombre = txt(b.nombre, 60);
+  if (nombre.length < 2) return { error: 'Escribe tu nombre.' };
+  const texto = txt(b.texto, 1000);
+  if (texto.length < 10) return { error: 'Cuéntanos un poco más (mínimo 10 caracteres).' };
+  if (/https?:\/\/|www\./i.test(texto)) return { error: 'La reseña no puede incluir enlaces.' };
+  return { data: { sku, rating, nombre, comuna: txt(b.comuna, 60), texto } };
+}

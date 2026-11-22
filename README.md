@@ -79,6 +79,23 @@ desde el panel (D1) por `functions/_middleware.js` con `merchantFeed()` de `lib/
 - En Merchant Center: Productos → Añadir fuente de productos → "Añadir productos desde un archivo" → enlace a la URL
   del feed, con descarga diaria. Envío y devoluciones se configuran en la cuenta de Merchant Center.
 
+## Reseñas de productos
+
+Cada ficha `/producto/<id>/` tiene la sección **Reseñas de clientes** (`#resenas`): estrellas 1–5, nombre, comuna y
+comentario. Tabla D1 `sgc_tie_Resenas` (tenant 37).
+
+- **Moderación:** toda reseña entra como `pendiente` y solo se publica cuando se aprueba en el panel admin → pestaña
+  **Reseñas** (publicar, rechazar, eliminar, marcar "compra verificada" y responder públicamente).
+- **Solo reseñas reales.** Google prohíbe reseñas inventadas o pagadas; no se crean reseñas desde el panel. Para
+  conseguirlas: en el editor de cada producto, el botón **Pedir reseña** copia un mensaje de WhatsApp con el enlace
+  directo al formulario para enviarlo al cliente después de la venta o instalación.
+- **Anti-spam** (`POST /api/resenas`, `limpiarResena` en `functions/_lib/catalogo.js`): campo trampa oculto, mínimo
+  4 s en la página, sin enlaces, texto de 10 a 1000 caracteres, mismo origen, máximo 60 reseñas por día y sin duplicados.
+- **SEO:** las reseñas aprobadas agregan `aggregateRating` y `review` al schema `Product` de la ficha.
+- **Merchant Center:** feed oficial *Product Reviews 2.3* en **https://tienda.optimuscars.cl/product-reviews.xml**
+  (`reviewsFeed()` en `lib/render.mjs`). Se registra en Merchant Center → Calificaciones de productos cuando haya
+  reseñas suficientes (Google pide del orden de 50 reseñas en total para mostrar estrellas en Shopping).
+
 ## Páginas institucionales y legales
 
 Requisito de Google Merchant Center. Textos en `lib/legales.mjs` (`PAGINAS_LEGALES` y `ACTUALIZADO`); la plantilla es

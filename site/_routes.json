@@ -9,7 +9,8 @@
     "/catalogo-optimuscars.json",
     "/merchant-feed.xml",
     "/blog",
-    "/blog/*"
+    "/blog/*",
+    "/product-reviews.xml"
   ],
   "exclude": []
 }

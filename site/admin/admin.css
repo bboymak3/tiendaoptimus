@@ -94,3 +94,16 @@ legend{font-size:.8rem;color:var(--muted);padding:0 4px}
 .ad-items{grid-template-columns:minmax(0,1fr)}
 .ad-item{min-width:0}
 @media(max-width:640px){.ad-actions-3{grid-template-columns:1fr 1fr}.ad-actions-3 #pAplicar{grid-column:1/-1}}
+/* ===== Pestañas y reseñas ===== */
+.ad-tabs{display:flex;gap:6px;max-width:900px;margin:12px auto 0;padding:0 14px}
+.ad-tab{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px;font-weight:700;cursor:pointer;font-size:.92rem}
+.ad-tab.on{background:var(--lime);color:#101408;border-color:var(--lime)}
+.ad-badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:#ff6b6b;color:#fff;font-size:.75rem;line-height:20px}
+#resenas{max-width:900px;margin:0 auto;padding:14px}
+#resenas .ad-bar select{max-width:280px}
+.ad-resena{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;list-style:none}
+.ad-resena .rh{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ad-resena .rs{color:#f5a623;letter-spacing:1px}
+.ad-resena p{margin:0;line-height:1.5}
+.ad-resena label{margin:0}
+.ad-racc{display:flex;flex-wrap:wrap;gap:8px}
