@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-21",
+ "generado": "2026-11-22",
  "tienda": "https://tienda.optimuscars.cl/",
  "categorias": [
   {
@@ -83,7 +83,7 @@
    "id": "alarma-eltel",
    "codigo": "ALARMA-ELTEL",
    "nombre": "Alarma Eltel",
-   "precio": 70000,
+   "precio": 74000,
    "categoria": "sistemas-de-seguridad",
    "url": "https://tienda.optimuscars.cl/producto/alarma-eltel/",
    "fotos": [
@@ -95,7 +95,7 @@
    "id": "alarma-matsomoto",
    "codigo": "ALARMA-MATSOMOTO",
    "nombre": "Alarma Matsomoto",
-   "precio": 70000,
+   "precio": 74000,
    "categoria": "sistemas-de-seguridad",
    "url": "https://tienda.optimuscars.cl/producto/alarma-matsomoto/",
    "fotos": [
@@ -107,7 +107,7 @@
    "id": "alarma-system",
    "codigo": "ALARMA-SYSTEM",
    "nombre": "Alarma System",
-   "precio": 70000,
+   "precio": 74000,
    "categoria": "sistemas-de-seguridad",
    "url": "https://tienda.optimuscars.cl/producto/alarma-system/",
    "fotos": [
@@ -119,7 +119,7 @@
    "id": "alzadores-de-barra-poer",
    "codigo": "ALZADORES-DE-BARRA-POER",
    "nombre": "Alzadores De Barra Poer",
-   "precio": 100000,
+   "precio": 105000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/alzadores-de-barra-poer/",
    "fotos": [
@@ -131,7 +131,7 @@
    "id": "alzavidrio-electrico",
    "codigo": "ALZAVIDRIO-ELECTRICO",
    "nombre": "Alzavidrio Electrico",
-   "precio": 100000,
+   "precio": 105000,
    "categoria": "sistemas-de-seguridad",
    "url": "https://tienda.optimuscars.cl/producto/alzavidrio-electrico/",
    "fotos": [
@@ -143,7 +143,7 @@
    "id": "amplificador-digitel",
    "codigo": "AMPLIFICADOR-DIGITEL",
    "nombre": "Amplificador Digitel",
-   "precio": 100000,
+   "precio": 105000,
    "categoria": "sistemas-de-audio",
    "url": "https://tienda.optimuscars.cl/producto/amplificador-digitel/",
    "fotos": [
@@ -155,7 +155,7 @@
    "id": "barra-antivuelco-modelo-k-cromado",
    "codigo": "BARRA-ANTIVUELCO-MODELO-K-CROMADO",
    "nombre": "Barra Antivuelco Modelo K Cromado",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/barra-antivuelco-modelo-k-cromado/",
    "fotos": [
@@ -167,7 +167,7 @@
    "id": "barra-antivuelco-modelo-k-negro",
    "codigo": "BARRA-ANTIVUELCO-MODELO-K-NEGRO",
    "nombre": "Barra Antivuelco Modelo K Negro",
-   "precio": 170000,
+   "precio": 179000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/barra-antivuelco-modelo-k-negro/",
    "fotos": [
@@ -179,7 +179,7 @@
    "id": "barra-antivuelco-modelo-lateral",
    "codigo": "BARRA-ANTIVUELCO-MODELO-LATERAL",
    "nombre": "Barra Antivuelco Modelo Lateral",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/barra-antivuelco-modelo-lateral/",
    "fotos": [
@@ -191,7 +191,7 @@
    "id": "barra-antivuelco-modelo-platina",
    "codigo": "BARRA-ANTIVUELCO-MODELO-PLATINA",
    "nombre": "Barra Antivuelco Modelo Platina",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/barra-antivuelco-modelo-platina/",
    "fotos": [
@@ -203,7 +203,7 @@
    "id": "barra-antivuelco-safari",
    "codigo": "BARRA-ANTIVUELCO-SAFARI",
    "nombre": "Barra Antivuelco Safari",
-   "precio": 270000,
+   "precio": 284000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/barra-antivuelco-safari/",
    "fotos": [
@@ -215,7 +215,7 @@
    "id": "barra-antivuelco-un-tubo-4x4",
    "codigo": "BARRA-ANTIVUELCO-UN-TUBO-4X4",
    "nombre": "Barra Antivuelco Un Tubo 4x4",
-   "precio": 170000,
+   "precio": 179000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/barra-antivuelco-un-tubo-4x4/",
    "fotos": [
@@ -227,7 +227,7 @@
    "id": "barra-de-techo",
    "codigo": "BARRA-DE-TECHO",
    "nombre": "Barra De Techo Universal",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/barra-de-techo/",
    "fotos": [
@@ -239,7 +239,7 @@
    "id": "barra-de-techo-2",
    "codigo": "BARRA-DE-TECHO-2",
    "nombre": "Barra De Techo L-200",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/barra-de-techo-2/",
    "fotos": [
@@ -287,7 +287,7 @@
    "id": "barra-safari-larga-con-luz",
    "codigo": "BARRA-SAFARI-LARGA-CON-LUZ",
    "nombre": "Barra Safari Larga Con Luz",
-   "precio": 300000,
+   "precio": 315000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/barra-safari-larga-con-luz/",
    "fotos": [
@@ -299,7 +299,7 @@
    "id": "barra-safari-raptor",
    "codigo": "BARRA-SAFARI-RAPTOR",
    "nombre": "Barra Safari Raptor",
-   "precio": 250000,
+   "precio": 263000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/barra-safari-raptor/",
    "fotos": [
@@ -311,7 +311,7 @@
    "id": "barra-safari-sin-luz",
    "codigo": "BARRA-SAFARI-SIN-LUZ",
    "nombre": "Barra Safari Sin Luz (modelo 1)",
-   "precio": 250000,
+   "precio": 263000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/barra-safari-sin-luz/",
    "fotos": [
@@ -323,7 +323,7 @@
    "id": "barra-safari-sin-luz-2",
    "codigo": "BARRA-SAFARI-SIN-LUZ-2",
    "nombre": "Barra Safari Sin Luz (modelo 2)",
-   "precio": 250000,
+   "precio": 263000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/barra-safari-sin-luz-2/",
    "fotos": [
@@ -335,7 +335,7 @@
    "id": "baterias-para-autos",
    "codigo": "BATERIAS-PARA-AUTOS",
    "nombre": "Baterias Para Autos",
-   "precio": 70000,
+   "precio": 74000,
    "categoria": "accesorios-automotrices",
    "url": "https://tienda.optimuscars.cl/producto/baterias-para-autos/",
    "fotos": [
@@ -347,7 +347,7 @@
    "id": "bocina-hella-12v-118db-doble-corneta",
    "codigo": "BOCINA-HELLA-12V-118DB-DOBLE-CORNETA",
    "nombre": "Bocina Hella 12v 118db Doble Corneta",
-   "precio": 50000,
+   "precio": 53000,
    "categoria": "accesorios-automotrices",
    "url": "https://tienda.optimuscars.cl/producto/bocina-hella-12v-118db-doble-corneta/",
    "fotos": [
@@ -359,7 +359,7 @@
    "id": "bota-agua",
    "codigo": "BOTA-AGUA",
    "nombre": "Bota Agua",
-   "precio": 50000,
+   "precio": 53000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/bota-agua/",
    "fotos": [
@@ -383,7 +383,7 @@
    "id": "brazo-agricola-de-tiro-de-arrastre",
    "codigo": "BRAZO-AGRICOLA-DE-TIRO-DE-ARRASTRE",
    "nombre": "Brazo Agricola De Tiro De Arrastre",
-   "precio": 35000,
+   "precio": 37000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/brazo-agricola-de-tiro-de-arrastre/",
    "fotos": [
@@ -407,7 +407,7 @@
    "id": "cadena-de-nieve",
    "codigo": "CADENA-DE-NIEVE",
    "nombre": "Cadena De Nieve",
-   "precio": 70000,
+   "precio": 74000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/cadena-de-nieve/",
    "fotos": [
@@ -419,7 +419,7 @@
    "id": "cadena-de-segurida",
    "codigo": "CADENA-DE-SEGURIDA",
    "nombre": "Cadena De Seguridad",
-   "precio": 80000,
+   "precio": 84000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/cadena-de-segurida/",
    "fotos": [
@@ -431,7 +431,7 @@
    "id": "caja-de-herramienta",
    "codigo": "CAJA-DE-HERRAMIENTA",
    "nombre": "Caja De Herramienta",
-   "precio": 270000,
+   "precio": 284000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/caja-de-herramienta/",
    "fotos": [
@@ -443,7 +443,7 @@
    "id": "caja-porta-equipaje",
    "codigo": "CAJA-PORTA-EQUIPAJE",
    "nombre": "Caja Porta Equipaje",
-   "precio": 300000,
+   "precio": 315000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/caja-porta-equipaje/",
    "fotos": [
@@ -455,7 +455,7 @@
    "id": "calce-perfecto",
    "codigo": "CALCE-PERFECTO",
    "nombre": "Calce Perfecto",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/calce-perfecto/",
    "fotos": [
@@ -467,7 +467,7 @@
    "id": "camara-de-espejo-retraceso",
    "codigo": "CAMARA-DE-ESPEJO-RETRACESO",
    "nombre": "Camara De Espejo Retraceso",
-   "precio": 80000,
+   "precio": 84000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/camara-de-espejo-retraceso/",
    "fotos": [
@@ -479,7 +479,7 @@
    "id": "camara-target",
    "codigo": "CAMARA-TARGET",
    "nombre": "Camara Target",
-   "precio": 90000,
+   "precio": 95000,
    "categoria": "sistemas-video",
    "url": "https://tienda.optimuscars.cl/producto/camara-target/",
    "fotos": [
@@ -491,7 +491,7 @@
    "id": "carga-de-aire-acondicionado",
    "codigo": "CARGA-DE-AIRE-ACONDICIONADO",
    "nombre": "Carga De Aire Acondicionado",
-   "precio": 35000,
+   "precio": 37000,
    "categoria": "accesorios-automotrices",
    "url": "https://tienda.optimuscars.cl/producto/carga-de-aire-acondicionado/",
    "fotos": [
@@ -503,7 +503,7 @@
    "id": "chapa-de-seguridad",
    "codigo": "CHAPA-DE-SEGURIDAD",
    "nombre": "Cilindro De Seguridad",
-   "precio": 40000,
+   "precio": 42000,
    "categoria": "sistemas-de-seguridad",
    "url": "https://tienda.optimuscars.cl/producto/chapa-de-seguridad/",
    "fotos": [
@@ -527,7 +527,7 @@
    "id": "chapa-de-seguridad-abus",
    "codigo": "CHAPA-DE-SEGURIDAD-ABUS",
    "nombre": "Chapa De Seguridad Abus",
-   "precio": 120000,
+   "precio": 126000,
    "categoria": "sistemas-de-seguridad",
    "url": "https://tienda.optimuscars.cl/producto/chapa-de-seguridad-abus/",
    "fotos": [
@@ -539,7 +539,7 @@
    "id": "chapa-de-seguridad-odis",
    "codigo": "CHAPA-DE-SEGURIDAD-ODIS",
    "nombre": "Chapa De Seguridad Odis",
-   "precio": 80000,
+   "precio": 84000,
    "categoria": "sistemas-de-seguridad",
    "url": "https://tienda.optimuscars.cl/producto/chapa-de-seguridad-odis/",
    "fotos": [
@@ -563,7 +563,7 @@
    "id": "cierre-centralizado-de-portalon",
    "codigo": "CIERRE-CENTRALIZADO-DE-PORTALON",
    "nombre": "Cierre Centralizado De Portalon",
-   "precio": 50000,
+   "precio": 53000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/cierre-centralizado-de-portalon/",
    "fotos": [
@@ -599,7 +599,7 @@
    "id": "cubre-bordes",
    "codigo": "CUBRE-BORDES",
    "nombre": "Cubre Bordes",
-   "precio": 100000,
+   "precio": 105000,
    "categoria": "cubre-pick-up",
    "url": "https://tienda.optimuscars.cl/producto/cubre-bordes/",
    "fotos": [
@@ -611,7 +611,7 @@
    "id": "cubre-pick-cup",
    "codigo": "CUBRE-PICK-CUP",
    "nombre": "Cubre Pick Cup",
-   "precio": 160000,
+   "precio": 168000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/cubre-pick-cup/",
    "fotos": [
@@ -623,7 +623,7 @@
    "id": "cubre-piso",
    "codigo": "CUBRE-PISO",
    "nombre": "Cubre Piso",
-   "precio": 25000,
+   "precio": 27000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/cubre-piso/",
    "fotos": [
@@ -635,7 +635,7 @@
    "id": "defensa-acero-alta",
    "codigo": "DEFENSA-ACERO-ALTA",
    "nombre": "Defensa Acero Alta",
-   "precio": 170000,
+   "precio": 179000,
    "categoria": "defensas",
    "url": "https://tienda.optimuscars.cl/producto/defensa-acero-alta/",
    "fotos": [
@@ -647,7 +647,7 @@
    "id": "defensa-baja-cromada",
    "codigo": "DEFENSA-BAJA-CROMADA",
    "nombre": "Defensa Baja Cromada",
-   "precio": 180000,
+   "precio": 189000,
    "categoria": "defensas",
    "url": "https://tienda.optimuscars.cl/producto/defensa-baja-cromada/",
    "fotos": [
@@ -659,7 +659,7 @@
    "id": "defensa-baja-negra",
    "codigo": "DEFENSA-BAJA-NEGRA",
    "nombre": "Defensa Baja Negra",
-   "precio": 180000,
+   "precio": 189000,
    "categoria": "defensas",
    "url": "https://tienda.optimuscars.cl/producto/defensa-baja-negra/",
    "fotos": [
@@ -671,7 +671,7 @@
    "id": "defensa-con-luces-led",
    "codigo": "DEFENSA-CON-LUCES-LED",
    "nombre": "Defensa Con Luces LED",
-   "precio": 200000,
+   "precio": 210000,
    "categoria": "defensas",
    "url": "https://tienda.optimuscars.cl/producto/defensa-con-luces-led/",
    "fotos": [
@@ -683,7 +683,7 @@
    "id": "defensa-de-acero-baja",
    "codigo": "DEFENSA-DE-ACERO-BAJA",
    "nombre": "Defensa De Acero Baja",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "defensas",
    "url": "https://tienda.optimuscars.cl/producto/defensa-de-acero-baja/",
    "fotos": [
@@ -695,7 +695,7 @@
    "id": "defensa-poliuretano",
    "codigo": "DEFENSA-POLIURETANO",
    "nombre": "Defensa Poliuretano",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "defensas",
    "url": "https://tienda.optimuscars.cl/producto/defensa-poliuretano/",
    "fotos": [
@@ -707,7 +707,7 @@
    "id": "defensa-poliuretano-con-foco",
    "codigo": "DEFENSA-POLIURETANO-CON-FOCO",
    "nombre": "Defensa Poliuretano Con Foco",
-   "precio": 170000,
+   "precio": 179000,
    "categoria": "defensas",
    "url": "https://tienda.optimuscars.cl/producto/defensa-poliuretano-con-foco/",
    "fotos": [
@@ -719,7 +719,7 @@
    "id": "deflector",
    "codigo": "DEFLECTOR",
    "nombre": "Deflector",
-   "precio": 70000,
+   "precio": 74000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/deflector/",
    "fotos": [
@@ -744,7 +744,7 @@
    "id": "fangueras",
    "codigo": "FANGUERAS",
    "nombre": "Fangueras (modelo 1)",
-   "precio": 170000,
+   "precio": 179000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/fangueras/",
    "fotos": [
@@ -756,7 +756,7 @@
    "id": "fangueras-2",
    "codigo": "FANGUERAS-2",
    "nombre": "Fangueras (modelo 2)",
-   "precio": 170000,
+   "precio": 179000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/fangueras-2/",
    "fotos": [
@@ -768,7 +768,7 @@
    "id": "fangueras-3",
    "codigo": "FANGUERAS-3",
    "nombre": "Fangueras (modelo 3)",
-   "precio": 170000,
+   "precio": 179000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/fangueras-3/",
    "fotos": [
@@ -792,7 +792,7 @@
    "id": "gancho-de-amarre",
    "codigo": "GANCHO-DE-AMARRE",
    "nombre": "Ganchos De Amarres",
-   "precio": 25000,
+   "precio": 27000,
    "categoria": "otros",
    "url": "https://tienda.optimuscars.cl/producto/gancho-de-amarre/",
    "fotos": [
@@ -804,7 +804,7 @@
    "id": "ganchos-de-lona-maritima",
    "codigo": "GANCHOS-DE-LONA-MARITIMA",
    "nombre": "Ganchos De Lona Maritima",
-   "precio": 10000,
+   "precio": 11000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/ganchos-de-lona-maritima/",
    "fotos": [
@@ -816,7 +816,7 @@
    "id": "gps-tracker",
    "codigo": "GPS-TRACKER",
    "nombre": "GPS Tracker",
-   "precio": 100000,
+   "precio": 105000,
    "categoria": "sistemas-de-seguridad",
    "url": "https://tienda.optimuscars.cl/producto/gps-tracker/",
    "fotos": [
@@ -828,7 +828,7 @@
    "id": "gps-tracker-mlab-4g-lte-ip67",
    "codigo": "GPS-TRACKER-MLAB-4G-LTE-IP67",
    "nombre": "GPS Tracker Mlab 4g LTE IP67",
-   "precio": 80000,
+   "precio": 84000,
    "categoria": "sistemas-de-seguridad",
    "url": "https://tienda.optimuscars.cl/producto/gps-tracker-mlab-4g-lte-ip67/",
    "fotos": [
@@ -840,7 +840,7 @@
    "id": "grabado-de-patente",
    "codigo": "GRABADO-DE-PATENTE",
    "nombre": "Grabado De Patente (modelo 1)",
-   "precio": 30000,
+   "precio": 32000,
    "categoria": "sistemas-de-seguridad",
    "url": "https://tienda.optimuscars.cl/producto/grabado-de-patente/",
    "fotos": [
@@ -852,7 +852,7 @@
    "id": "grabado-de-patente-2",
    "codigo": "GRABADO-DE-PATENTE-2",
    "nombre": "Grabado De Patente (modelo 2)",
-   "precio": 30000,
+   "precio": 32000,
    "categoria": "sistemas-de-seguridad",
    "url": "https://tienda.optimuscars.cl/producto/grabado-de-patente-2/",
    "fotos": [
@@ -864,7 +864,7 @@
    "id": "inmovilizador-antirrobo-autos",
    "codigo": "INMOVILIZADOR-ANTIRROBO-AUTOS",
    "nombre": "Inmovilizador Antirrobo",
-   "precio": 50000,
+   "precio": 53000,
    "categoria": "sistemas-de-seguridad",
    "url": "https://tienda.optimuscars.cl/producto/inmovilizador-antirrobo-autos/",
    "fotos": [
@@ -888,7 +888,7 @@
    "id": "llantas-aluminio-de-alta-calida",
    "codigo": "LLANTAS-ALUMINIO-DE-ALTA-CALIDA",
    "nombre": "Llantas Aluminio De Alta Calida (modelo 1)",
-   "precio": 450000,
+   "precio": 473000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/llantas-aluminio-de-alta-calida/",
    "fotos": [
@@ -900,7 +900,7 @@
    "id": "llantas-aluminio-de-alta-calida-2",
    "codigo": "LLANTAS-ALUMINIO-DE-ALTA-CALIDA-2",
    "nombre": "Llantas Aluminio De Alta Calida (modelo 2)",
-   "precio": 450000,
+   "precio": 473000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/llantas-aluminio-de-alta-calida-2/",
    "fotos": [
@@ -912,7 +912,7 @@
    "id": "llantas-aluminio-de-alta-calida-3",
    "codigo": "LLANTAS-ALUMINIO-DE-ALTA-CALIDA-3",
    "nombre": "Llantas Aluminio De Alta Calida (modelo 3)",
-   "precio": 450000,
+   "precio": 473000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/llantas-aluminio-de-alta-calida-3/",
    "fotos": [
@@ -924,7 +924,7 @@
    "id": "llantas-aluminio-de-alta-calida-4",
    "codigo": "LLANTAS-ALUMINIO-DE-ALTA-CALIDA-4",
    "nombre": "Llantas Aluminio De Alta Calida (modelo 4)",
-   "precio": 450000,
+   "precio": 473000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/llantas-aluminio-de-alta-calida-4/",
    "fotos": [
@@ -936,7 +936,7 @@
    "id": "lona-maritima-flash-cover",
    "codigo": "LONA-MARITIMA-FLASH-COVER",
    "nombre": "Lona Maritima Flash Cover",
-   "precio": 170000,
+   "precio": 179000,
    "categoria": "cubre-pick-up",
    "url": "https://tienda.optimuscars.cl/producto/lona-maritima-flash-cover/",
    "fotos": [
@@ -948,7 +948,7 @@
    "id": "luces-led",
    "codigo": "LUCES-LED",
    "nombre": "Luces LED",
-   "precio": 35000,
+   "precio": 37000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/luces-led/",
    "fotos": [
@@ -960,7 +960,7 @@
    "id": "luces-led-raptor",
    "codigo": "LUCES-LED-RAPTOR",
    "nombre": "Luces LED Raptor",
-   "precio": 50000,
+   "precio": 53000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/luces-led-raptor/",
    "fotos": [
@@ -972,7 +972,7 @@
    "id": "mano-acople",
    "codigo": "MANO-ACOPLE",
    "nombre": "Mano Acople",
-   "precio": 20000,
+   "precio": 21000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/mano-acople/",
    "fotos": [
@@ -1008,7 +1008,7 @@
    "id": "neumaticos",
    "codigo": "NEUMATICOS",
    "nombre": "Neumaticos",
-   "precio": 500000,
+   "precio": 525000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/neumaticos/",
    "fotos": [
@@ -1032,7 +1032,7 @@
    "id": "parachoque",
    "codigo": "PARACHOQUE",
    "nombre": "Parachoques",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/parachoque/",
    "fotos": [
@@ -1044,7 +1044,7 @@
    "id": "parachoque-l-200-original",
    "codigo": "PARACHOQUE-L-200-ORIGINAL",
    "nombre": "Parachoque L-200 Original",
-   "precio": 160000,
+   "precio": 168000,
    "categoria": "otros",
    "url": "https://tienda.optimuscars.cl/producto/parachoque-l-200-original/",
    "fotos": [
@@ -1128,7 +1128,7 @@
    "id": "parrilla-de-techo",
    "codigo": "PARRILLA-DE-TECHO",
    "nombre": "Parrilla De Techo",
-   "precio": 120000,
+   "precio": 126000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/parrilla-de-techo/",
    "fotos": [
@@ -1140,7 +1140,7 @@
    "id": "parrilla-porta-equipaje",
    "codigo": "PARRILLA-PORTA-EQUIPAJE",
    "nombre": "Parrilla Porta Equipaje",
-   "precio": 180000,
+   "precio": 189000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/parrilla-porta-equipaje/",
    "fotos": [
@@ -1152,7 +1152,7 @@
    "id": "pisadera-bicolor",
    "codigo": "PISADERA-BICOLOR",
    "nombre": "Pisadera Bicolor Aluminio Punta Gris",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-bicolor/",
    "fotos": [
@@ -1164,7 +1164,7 @@
    "id": "pisadera-bicolor-2",
    "codigo": "PISADERA-BICOLOR-2",
    "nombre": "Pisadera Bicolor Aluminio Gris",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-bicolor-2/",
    "fotos": [
@@ -1176,7 +1176,7 @@
    "id": "pisadera-bicolor-3",
    "codigo": "PISADERA-BICOLOR-3",
    "nombre": "Pisadera Bicolor Aluminio Roja",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-bicolor-3/",
    "fotos": [
@@ -1188,7 +1188,7 @@
    "id": "pisadera-cromada-cabina-simple",
    "codigo": "PISADERA-CROMADA-CABINA-SIMPLE",
    "nombre": "Pisadera Cromada Cabina Simple",
-   "precio": 200000,
+   "precio": 210000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-cromada-cabina-simple/",
    "fotos": [
@@ -1200,7 +1200,7 @@
    "id": "pisadera-de-tubo",
    "codigo": "PISADERA-DE-TUBO",
    "nombre": "Pisadera De Tubo",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-de-tubo/",
    "fotos": [
@@ -1212,7 +1212,7 @@
    "id": "pisadera-de-tubo-ovalada",
    "codigo": "PISADERA-DE-TUBO-OVALADA",
    "nombre": "Pisadera De Tubo Ovalada",
-   "precio": 200000,
+   "precio": 210000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-de-tubo-ovalada/",
    "fotos": [
@@ -1224,7 +1224,7 @@
    "id": "pisadera-electrica",
    "codigo": "PISADERA-ELECTRICA",
    "nombre": "Pisadera Electrica",
-   "precio": 900000,
+   "precio": 945000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-electrica/",
    "fotos": [
@@ -1236,7 +1236,7 @@
    "id": "pisadera-plana-aluminio",
    "codigo": "PISADERA-PLANA-ALUMINIO",
    "nombre": "Pisadera Plana Aluminio",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-plana-aluminio/",
    "fotos": [
@@ -1248,7 +1248,7 @@
    "id": "pisadera-plana-bicolor-l-200",
    "codigo": "PISADERA-PLANA-BICOLOR-L-200",
    "nombre": "Pisadera Plana Bicolor L-200",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-plana-bicolor-l-200/",
    "fotos": [
@@ -1260,7 +1260,7 @@
    "id": "pisadera-raptor-4x4",
    "codigo": "PISADERA-RAPTOR-4X4",
    "nombre": "Pisadera Raptor 4x4",
-   "precio": 200000,
+   "precio": 210000,
    "categoria": "otros",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-raptor-4x4/",
    "fotos": [
@@ -1272,7 +1272,7 @@
    "id": "pisadera-raptor-f-150",
    "codigo": "PISADERA-RAPTOR-F-150",
    "nombre": "Pisadera Raptor F-150",
-   "precio": 200000,
+   "precio": 210000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-raptor-f-150/",
    "fotos": [
@@ -1284,7 +1284,7 @@
    "id": "pisadera-revo-original-plastico",
    "codigo": "PISADERA-REVO-ORIGINAL-PLASTICO",
    "nombre": "Pisadera Revo Original Plastico",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-revo-original-plastico/",
    "fotos": [
@@ -1296,7 +1296,7 @@
    "id": "pisadera-safari",
    "codigo": "PISADERA-SAFARI",
    "nombre": "Pisadera Safari",
-   "precio": 200000,
+   "precio": 210000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-safari/",
    "fotos": [
@@ -1308,7 +1308,7 @@
    "id": "pisadera-silverado-negra-2020",
    "codigo": "PISADERA-SILVERADO-NEGRA-2020",
    "nombre": "Pisadera Silverado Negra",
-   "precio": 200000,
+   "precio": 210000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-silverado-negra-2020/",
    "fotos": [
@@ -1320,7 +1320,7 @@
    "id": "pisadera-trd-plana",
    "codigo": "PISADERA-TRD-PLANA",
    "nombre": "Pisadera TRD Plana",
-   "precio": 170000,
+   "precio": 179000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-trd-plana/",
    "fotos": [
@@ -1332,7 +1332,7 @@
    "id": "pisadera-trd-tubo",
    "codigo": "PISADERA-TRD-TUBO",
    "nombre": "Pisadera TRD Tubo",
-   "precio": 170000,
+   "precio": 179000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/pisadera-trd-tubo/",
    "fotos": [
@@ -1344,7 +1344,7 @@
    "id": "plumillas",
    "codigo": "PLUMILLAS",
    "nombre": "Plumillas",
-   "precio": 10000,
+   "precio": 11000,
    "categoria": "accesorios-automotrices",
    "url": "https://tienda.optimuscars.cl/producto/plumillas/",
    "fotos": [
@@ -1356,7 +1356,7 @@
    "id": "porta-bicibleta",
    "codigo": "PORTA-BICIBLETA",
    "nombre": "Porta Bicibletas",
-   "precio": 80000,
+   "precio": 84000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/porta-bicibleta/",
    "fotos": [
@@ -1380,7 +1380,7 @@
    "id": "punta-de-lona-maritima",
    "codigo": "PUNTA-DE-LONA-MARITIMA",
    "nombre": "Punta De Lona Maritima",
-   "precio": 20000,
+   "precio": 21000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/punta-de-lona-maritima/",
    "fotos": [
@@ -1392,7 +1392,7 @@
    "id": "rack-de-carga",
    "codigo": "RACK-DE-CARGA",
    "nombre": "Rack De Carga",
-   "precio": 350000,
+   "precio": 368000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/rack-de-carga/",
    "fotos": [
@@ -1560,7 +1560,7 @@
    "id": "reparacion-de-alza-vidrios",
    "codigo": "REPARACION-DE-ALZA-VIDRIOS",
    "nombre": "Reparacion De Alza Vidrios",
-   "precio": 40000,
+   "precio": 42000,
    "categoria": "sistemas-de-seguridad",
    "url": "https://tienda.optimuscars.cl/producto/reparacion-de-alza-vidrios/",
    "fotos": [
@@ -1572,7 +1572,7 @@
    "id": "retrovisor",
    "codigo": "RETROVISOR",
    "nombre": "Retrovisor",
-   "precio": 80000,
+   "precio": 84000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/retrovisor/",
    "fotos": [
@@ -1584,7 +1584,7 @@
    "id": "sensores-de-retrocesos",
    "codigo": "SENSORES-DE-RETROCESOS",
    "nombre": "Sensores De Retrocesos",
-   "precio": 70000,
+   "precio": 74000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/sensores-de-retrocesos/",
    "fotos": [
@@ -1620,7 +1620,7 @@
    "id": "tapa-plegable-trifold",
    "codigo": "TAPA-PLEGABLE-TRIFOLD",
    "nombre": "Tapa Plegable Trifold",
-   "precio": 450000,
+   "precio": 473000,
    "categoria": "cubre-pick-up",
    "url": "https://tienda.optimuscars.cl/producto/tapa-plegable-trifold/",
    "fotos": [
@@ -1632,7 +1632,7 @@
    "id": "tapa-retractil",
    "codigo": "TAPA-RETRACTIL",
    "nombre": "Tapa Retractil",
-   "precio": 890000,
+   "precio": 935000,
    "categoria": "cubre-pick-up",
    "url": "https://tienda.optimuscars.cl/producto/tapa-retractil/",
    "fotos": [
@@ -1644,7 +1644,7 @@
    "id": "tercera-luz-de-freno-de-barra",
    "codigo": "TERCERA-LUZ-DE-FRENO-DE-BARRA",
    "nombre": "Tercera Luz De Freno De Barra",
-   "precio": 25000,
+   "precio": 27000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/tercera-luz-de-freno-de-barra/",
    "fotos": [
@@ -1656,7 +1656,7 @@
    "id": "tiro-de-arrastre-amarok",
    "codigo": "TIRO-DE-ARRASTRE-AMAROK",
    "nombre": "Tiro De Arrastre Amarok",
-   "precio": 120000,
+   "precio": 126000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/tiro-de-arrastre-amarok/",
    "fotos": [
@@ -1668,7 +1668,7 @@
    "id": "tiro-de-arrastre-importados",
    "codigo": "TIRO-DE-ARRASTRE-IMPORTADOS",
    "nombre": "Tiro De Arrastre Importados",
-   "precio": 200000,
+   "precio": 210000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/tiro-de-arrastre-importados/",
    "fotos": [
@@ -1680,7 +1680,7 @@
    "id": "tiro-de-arrastre-nacional",
    "codigo": "TIRO-DE-ARRASTRE-NACIONAL",
    "nombre": "Tiro De Arrastre Nacional",
-   "precio": 150000,
+   "precio": 158000,
    "categoria": "equipamiento",
    "url": "https://tienda.optimuscars.cl/producto/tiro-de-arrastre-nacional/",
    "fotos": [
@@ -1692,7 +1692,7 @@
    "id": "traba-cinturon-de-seguridad",
    "codigo": "TRABA-CINTURON-DE-SEGURIDAD",
    "nombre": "Traba Cinturon De Seguridad",
-   "precio": 20000,
+   "precio": 21000,
    "categoria": "accesorios-automotrices",
    "url": "https://tienda.optimuscars.cl/producto/traba-cinturon-de-seguridad/",
    "fotos": [
@@ -1704,7 +1704,7 @@
    "id": "traba-rueda",
    "codigo": "TRABA-RUEDA",
    "nombre": "Traba Rueda",
-   "precio": 20000,
+   "precio": 21000,
    "categoria": "accesorios-automotrices",
    "url": "https://tienda.optimuscars.cl/producto/traba-rueda/",
    "fotos": [
@@ -1728,7 +1728,7 @@
    "id": "cp-01",
    "codigo": "CP-01",
    "nombre": "Pisos Calce Perfecto 5D Toyota Yaris 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-01/",
    "fotos": [
@@ -1742,7 +1742,7 @@
    "id": "cp-02",
    "codigo": "CP-02",
    "nombre": "Pisos Calce Perfecto 5D Toyota Corolla Sedan 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-02/",
    "fotos": [
@@ -1756,7 +1756,7 @@
    "id": "cp-03",
    "codigo": "CP-03",
    "nombre": "Pisos Calce Perfecto 5D Toyota Hilux 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-03/",
    "fotos": [
@@ -1770,7 +1770,7 @@
    "id": "cp-04",
    "codigo": "CP-04",
    "nombre": "Pisos Calce Perfecto 5D Toyota RAV4 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-04/",
    "fotos": [
@@ -1784,7 +1784,7 @@
    "id": "cp-05",
    "codigo": "CP-05",
    "nombre": "Pisos Calce Perfecto 5D Toyota Corolla Cross 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-05/",
    "fotos": [
@@ -1798,7 +1798,7 @@
    "id": "cp-06",
    "codigo": "CP-06",
    "nombre": "Pisos Calce Perfecto 5D Toyota Fortuner 2026",
-   "precio": 169000,
+   "precio": 178000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-06/",
    "fotos": [
@@ -1812,7 +1812,7 @@
    "id": "cp-07",
    "codigo": "CP-07",
    "nombre": "Pisos Calce Perfecto 5D Toyota 4runner 2026",
-   "precio": 169000,
+   "precio": 178000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-07/",
    "fotos": [
@@ -1826,7 +1826,7 @@
    "id": "cp-08",
    "codigo": "CP-08",
    "nombre": "Pisos Calce Perfecto 5D Hyundai Tucson 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-08/",
    "fotos": [
@@ -1840,7 +1840,7 @@
    "id": "cp-09",
    "codigo": "CP-09",
    "nombre": "Pisos Calce Perfecto 5D Hyundai Santa Fe 2026",
-   "precio": 169000,
+   "precio": 178000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-09/",
    "fotos": [
@@ -1854,7 +1854,7 @@
    "id": "cp-10",
    "codigo": "CP-10",
    "nombre": "Pisos Calce Perfecto 5D Nissan Kicks 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-10/",
    "fotos": [
@@ -1868,7 +1868,7 @@
    "id": "cp-11",
    "codigo": "CP-11",
    "nombre": "Pisos Calce Perfecto 5D Nissan Versa 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-11/",
    "fotos": [
@@ -1882,7 +1882,7 @@
    "id": "cp-12",
    "codigo": "CP-12",
    "nombre": "Pisos Calce Perfecto 5D Mitsubishi L200 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-12/",
    "fotos": [
@@ -1896,7 +1896,7 @@
    "id": "cp-13",
    "codigo": "CP-13",
    "nombre": "Pisos Calce Perfecto 5D Mitsubishi Montero 2026",
-   "precio": 169000,
+   "precio": 178000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-13/",
    "fotos": [
@@ -1910,7 +1910,7 @@
    "id": "cp-14",
    "codigo": "CP-14",
    "nombre": "Pisos Calce Perfecto 5D Jetour X70 2026",
-   "precio": 169000,
+   "precio": 178000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-14/",
    "fotos": [
@@ -1924,7 +1924,7 @@
    "id": "cp-15",
    "codigo": "CP-15",
    "nombre": "Pisos Calce Perfecto 5D Jetour X70 Plus 2026",
-   "precio": 169000,
+   "precio": 178000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-15/",
    "fotos": [
@@ -1938,7 +1938,7 @@
    "id": "cp-16",
    "codigo": "CP-16",
    "nombre": "Pisos Calce Perfecto 5D Ford Ranger 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-16/",
    "fotos": [
@@ -1952,7 +1952,7 @@
    "id": "cp-17",
    "codigo": "CP-17",
    "nombre": "Pisos Calce Perfecto 5D Ford F-150 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-17/",
    "fotos": [
@@ -1966,7 +1966,7 @@
    "id": "cp-18",
    "codigo": "CP-18",
    "nombre": "Pisos Calce Perfecto 5D Ford Territory 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-18/",
    "fotos": [
@@ -1980,7 +1980,7 @@
    "id": "cp-19",
    "codigo": "CP-19",
    "nombre": "Pisos Calce Perfecto 5D Kia Sportage 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-19/",
    "fotos": [
@@ -1994,7 +1994,7 @@
    "id": "cp-20",
    "codigo": "CP-20",
    "nombre": "Pisos Calce Perfecto 5D Kia Sorento 2026",
-   "precio": 169000,
+   "precio": 178000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-20/",
    "fotos": [
@@ -2006,7 +2006,7 @@
    "id": "cp-21",
    "codigo": "CP-21",
    "nombre": "Pisos Calce Perfecto 5D Kia Soluto 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-21/",
    "fotos": [
@@ -2020,7 +2020,7 @@
    "id": "cp-22",
    "codigo": "CP-22",
    "nombre": "Pisos Calce Perfecto 5D Citroen C-Elysée 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-22/",
    "fotos": [
@@ -2034,7 +2034,7 @@
    "id": "cp-23",
    "codigo": "CP-23",
    "nombre": "Pisos Calce Perfecto 5D Peugeot 5008 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-23/",
    "fotos": [
@@ -2048,7 +2048,7 @@
    "id": "cp-24",
    "codigo": "CP-24",
    "nombre": "Pisos Calce Perfecto 5D Peugeot 3008 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-24/",
    "fotos": [
@@ -2062,7 +2062,7 @@
    "id": "cp-25",
    "codigo": "CP-25",
    "nombre": "Pisos Calce Perfecto 5D Chery Tiggo 8 Pro 2026",
-   "precio": 169000,
+   "precio": 178000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-25/",
    "fotos": [
@@ -2076,7 +2076,7 @@
    "id": "cp-26",
    "codigo": "CP-26",
    "nombre": "Pisos Calce Perfecto 5D Toyota Prado 2026",
-   "precio": 169000,
+   "precio": 178000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-26/",
    "fotos": [
@@ -2090,7 +2090,7 @@
    "id": "cp-27",
    "codigo": "CP-27",
    "nombre": "Pisos Calce Perfecto 5D Chevrolet Silverado 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "pisos-calce-perfecto-5d",
    "url": "https://tienda.optimuscars.cl/producto/cp-27/",
    "fotos": [
@@ -2104,7 +2104,7 @@
    "id": "cp-28",
    "codigo": "CP-28",
    "nombre": "Protector De Cabina Toyota Hilux 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "protectores-de-cabina",
    "url": "https://tienda.optimuscars.cl/producto/cp-28/",
    "fotos": [
@@ -2118,7 +2118,7 @@
    "id": "cp-29",
    "codigo": "CP-29",
    "nombre": "Protector De Cabina Mitsubishi L200 2026",
-   "precio": 143000,
+   "precio": 151000,
    "categoria": "protectores-de-cabina",
    "url": "https://tienda.optimuscars.cl/producto/cp-29/",
    "fotos": [
