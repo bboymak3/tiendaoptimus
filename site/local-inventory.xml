@@ -1,0 +1,752 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Tienda Optimus Cars · inventario local</title>
+    <link>https://tienda.optimuscars.cl/</link>
+    <description>Inventario disponible en el taller de Optimus Cars SPA, Eduardo Matte 1998, Santiago.</description>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>ALARMA-ELTEL</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>74000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>ALARMA-MATSOMOTO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>74000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>ALARMA-SYSTEM</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>74000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>ALZADORES-DE-BARRA-POER</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>105000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>ALZAVIDRIO-ELECTRICO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>105000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>AMPLIFICADOR-DIGITEL</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>105000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BARRA-ANTIVUELCO-MODELO-K-CROMADO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BARRA-ANTIVUELCO-MODELO-K-NEGRO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>179000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BARRA-ANTIVUELCO-MODELO-LATERAL</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BARRA-ANTIVUELCO-MODELO-PLATINA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BARRA-ANTIVUELCO-SAFARI</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>284000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BARRA-ANTIVUELCO-UN-TUBO-4X4</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>179000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BARRA-DE-TECHO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BARRA-DE-TECHO-2</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BARRA-SAFARI-LARGA-CON-LUZ</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>315000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BARRA-SAFARI-RAPTOR</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>263000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BARRA-SAFARI-SIN-LUZ</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>263000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BARRA-SAFARI-SIN-LUZ-2</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>263000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BATERIAS-PARA-AUTOS</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>74000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BOCINA-HELLA-12V-118DB-DOBLE-CORNETA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>53000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BOTA-AGUA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>53000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>BRAZO-AGRICOLA-DE-TIRO-DE-ARRASTRE</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>37000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CADENA-DE-NIEVE</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>74000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CADENA-DE-SEGURIDA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>84000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CAJA-DE-HERRAMIENTA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>284000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CAJA-PORTA-EQUIPAJE</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>315000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CALCE-PERFECTO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CAMARA-DE-ESPEJO-RETRACESO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>84000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CAMARA-TARGET</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>95000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CHAPA-DE-SEGURIDAD</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>42000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CHAPA-DE-SEGURIDAD-ABUS</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>126000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CHAPA-DE-SEGURIDAD-ODIS</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>84000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CIERRE-CENTRALIZADO-DE-PORTALON</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>53000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CUBRE-BORDES</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>105000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CUBRE-PICK-CUP</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>168000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CUBRE-PISO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>27000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>DEFENSA-ACERO-ALTA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>179000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>DEFENSA-BAJA-CROMADA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>189000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>DEFENSA-BAJA-NEGRA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>189000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>DEFENSA-CON-LUCES-LED</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>210000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>DEFENSA-DE-ACERO-BAJA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>DEFENSA-POLIURETANO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>DEFENSA-POLIURETANO-CON-FOCO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>179000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>DEFLECTOR</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>74000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>FANGUERAS</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>179000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>FANGUERAS-2</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>179000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>FANGUERAS-3</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>179000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>GANCHO-DE-AMARRE</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>27000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>GANCHOS-DE-LONA-MARITIMA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>11000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>GPS-TRACKER</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>105000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>GPS-TRACKER-MLAB-4G-LTE-IP67</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>84000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>INMOVILIZADOR-ANTIRROBO-AUTOS</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>53000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>LLANTAS-ALUMINIO-DE-ALTA-CALIDA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>473000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>LLANTAS-ALUMINIO-DE-ALTA-CALIDA-2</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>473000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>LLANTAS-ALUMINIO-DE-ALTA-CALIDA-3</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>473000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>LLANTAS-ALUMINIO-DE-ALTA-CALIDA-4</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>473000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>LONA-MARITIMA-FLASH-COVER</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>179000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>LUCES-LED</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>37000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>LUCES-LED-RAPTOR</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>53000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>MANO-ACOPLE</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>21000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>NEUMATICOS</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>525000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PARACHOQUE</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PARACHOQUE-L-200-ORIGINAL</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>168000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PARRILLA-DE-TECHO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>126000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PARRILLA-PORTA-EQUIPAJE</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>189000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-BICOLOR</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-BICOLOR-2</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-BICOLOR-3</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-CROMADA-CABINA-SIMPLE</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>210000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-DE-TUBO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-DE-TUBO-OVALADA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>210000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-ELECTRICA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>945000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-PLANA-ALUMINIO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-PLANA-BICOLOR-L-200</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-RAPTOR-4X4</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>210000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-RAPTOR-F-150</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>210000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-REVO-ORIGINAL-PLASTICO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-SAFARI</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>210000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-SILVERADO-NEGRA-2020</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>210000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-TRD-PLANA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>179000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PISADERA-TRD-TUBO</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>179000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PLUMILLAS</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>11000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PORTA-BICIBLETA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>84000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>PUNTA-DE-LONA-MARITIMA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>21000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>RACK-DE-CARGA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>368000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>RETROVISOR</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>84000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>SENSORES-DE-RETROCESOS</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>74000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>TAPA-PLEGABLE-TRIFOLD</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>473000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>TAPA-RETRACTIL</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>935000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>TERCERA-LUZ-DE-FRENO-DE-BARRA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>27000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>TIRO-DE-ARRASTRE-AMAROK</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>126000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>TIRO-DE-ARRASTRE-IMPORTADOS</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>210000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>TIRO-DE-ARRASTRE-NACIONAL</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>158000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>TRABA-CINTURON-DE-SEGURIDAD</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>21000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>TRABA-RUEDA</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>21000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-01</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-02</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-03</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-04</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-05</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-06</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>178000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-07</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>178000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-08</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-09</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>178000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-10</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-11</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-12</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-13</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>178000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-14</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>178000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-15</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>178000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-16</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-17</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-18</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-19</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-20</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>178000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-21</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-22</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-23</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-24</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-25</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>178000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-26</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>178000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-27</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-28</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+    <item>
+      <g:store_code>OPTIMUS-STGO</g:store_code>
+      <g:id>CP-29</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>151000 CLP</g:price>
+    </item>
+  </channel>
+</rss>

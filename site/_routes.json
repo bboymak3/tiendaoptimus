@@ -10,7 +10,8 @@
     "/merchant-feed.xml",
     "/blog",
     "/blog/*",
-    "/product-reviews.xml"
+    "/product-reviews.xml",
+    "/local-inventory.xml"
   ],
   "exclude": []
 }
