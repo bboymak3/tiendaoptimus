@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Panel admin — Tienda Optimus Cars</title>
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="stylesheet" href="/admin/admin.css?v=202611221900">
+<link rel="stylesheet" href="/admin/admin.css?v=202611231200">
 </head>
 <body>
 <header class="ad-top">
@@ -24,6 +24,24 @@
     <button class="ad-btn" type="submit">Entrar</button>
     <p id="loginErr" class="ad-err" hidden></p>
   </form>
+</section>
+
+<!-- Pestañas -->
+<nav id="tabs" class="ad-tabs" hidden aria-label="Secciones del panel">
+  <button type="button" class="ad-tab on" data-tab="lista">Productos</button>
+  <button type="button" class="ad-tab" data-tab="resenas">Reseñas <span id="pendientes" class="ad-badge" hidden></span></button>
+</nav>
+
+<!-- Reseñas -->
+<section id="resenas" hidden>
+  <div class="ad-bar">
+    <select id="rEstado" aria-label="Estado de las reseñas">
+      <option value="pendiente">Pendientes de revisar</option><option value="aprobada">Publicadas</option>
+      <option value="rechazada">Rechazadas</option><option value="">Todas</option>
+    </select>
+  </div>
+  <p class="ad-muted ad-ayuda">Las reseñas que dejan los clientes en cada ficha quedan pendientes hasta que las apruebes. Publica solo reseñas reales; puedes responderlas y marcar "compra verificada" si el cliente te compró.</p>
+  <ul id="rLista" class="ad-items"></ul>
 </section>
 
 <!-- Lista -->
@@ -109,6 +127,7 @@
     <div class="ad-actions">
       <button type="button" id="borrar" class="ad-btn danger">Eliminar</button>
       <button type="button" id="duplicar" class="ad-btn ghost">Duplicar</button>
+      <button type="button" id="pedirResena" class="ad-btn ghost" title="Copia un mensaje para pedirle una reseña al cliente por WhatsApp">Pedir reseña</button>
       <span></span>
       <button type="button" id="cancelar" class="ad-btn ghost">Cancelar</button>
       <button type="button" id="guardar" class="ad-btn">Guardar</button>
@@ -117,6 +136,6 @@
 </dialog>
 
 <div id="toast" class="ad-toast" hidden></div>
-<script src="/admin/admin.js?v=202611221900" defer></script>
+<script src="/admin/admin.js?v=202611231200" defer></script>
 </body>
 </html>

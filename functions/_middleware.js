@@ -16,10 +16,11 @@
 //
 // Bindings (Cloudflare Pages → tienda-optimuscars → Settings): DB (D1 "citas"),
 // FOTOS (R2 "optimus"), ADMIN_PASSWORD y SESSION_SECRET (secretos), TENANT_ID (37).
-import { prepare, productPage, homeJsonLd, sitemapXml, catalogoLite, CATEGORIAS, blogIndexPage, blogGuidePage, merchantFeed } from '../lib/render.mjs';
+import { prepare, productPage, homeJsonLd, sitemapXml, catalogoLite, CATEGORIAS, blogIndexPage, blogGuidePage, merchantFeed, reviewsFeed } from '../lib/render.mjs';
 import {
   loadCatalog, invalidate, tenantOf, rowToProduct, limpiarProducto,
   crearSesion, cerrarSesion, sesionValida, igual,
+  resenasDe, resenasAprobadas, limpiarResena,
 } from './_lib/catalogo.js';
 
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
@@ -37,6 +38,7 @@ export async function onRequest(context) {
 
   if (path.startsWith('/api/admin/')) return admin(request, env, path);
 
+  if (path === '/api/resenas' && request.method === 'POST') return nuevaResena(request, env);
   if (request.method !== 'GET' && request.method !== 'HEAD') return next();
   if (!env.DB) return next(); // sin base de datos (vistas previas): archivos estáticos
 
@@ -50,7 +52,8 @@ export async function onRequest(context) {
       const ctx = prepare(await loadCatalog(env));
       const p = ctx.products.find(x => x.id === m[1]);
       if (!p) return noEncontrado();
-      return html(productPage(ctx, p));
+      const resenas = await resenasDe(env, p.id).catch(() => []);
+      return html(productPage(ctx, p, resenas));
     }
     if (path === '/blog' || path === '/blog/') {
       if (path === '/blog') return Response.redirect(`${url.origin}/blog/`, 301);
@@ -69,6 +72,11 @@ export async function onRequest(context) {
     if (path === '/merchant-feed.xml') {
       // Feed para Google Merchant Center: en vivo desde el panel (D1); Google lo descarga a diario
       return new Response(merchantFeed(prepare(await loadCatalog(env))), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=1800' } });
+    }
+    if (path === '/product-reviews.xml') {
+      // Feed de reseñas de productos para Google Merchant Center (solo reseñas aprobadas)
+      const ctx = prepare(await loadCatalog(env));
+      return new Response(reviewsFeed(ctx, await resenasAprobadas(env)), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
     }
     if (path === '/catalogo-optimuscars.json') {
       const ctx = prepare(await loadCatalog(env));
@@ -167,6 +175,31 @@ async function admin(request, env, path) {
       invalidate();
       return json({ ok: true });
     }
+    // Reseñas: listar, moderar (aprobar/rechazar, compra verificada, respuesta) y eliminar
+    if (path === '/api/admin/resenas' && method === 'GET') {
+      const { results } = await env.DB.prepare('SELECT * FROM sgc_tie_Resenas WHERE tenant_id = ? ORDER BY created_at DESC LIMIT 1000').bind(T).all();
+      return json({ resenas: results || [] });
+    }
+    const mres = path.match(/^\/api\/admin\/resenas\/(\d+)$/);
+    if (mres && method === 'POST') {
+      const b = await request.json().catch(() => ({}));
+      const sets = [], vals = [];
+      if (b.estado !== undefined) {
+        if (!['pendiente', 'aprobada', 'rechazada'].includes(b.estado)) return json({ error: 'Estado no válido.' }, 400);
+        sets.push('estado = ?'); vals.push(b.estado);
+      }
+      if (b.verificada !== undefined) { sets.push('verificada = ?'); vals.push(b.verificada ? 1 : 0); }
+      if (b.respuesta !== undefined) { sets.push('respuesta = ?'); vals.push(String(b.respuesta || '').trim().slice(0, 1000) || null); }
+      if (!sets.length) return json({ error: 'Nada que cambiar.' }, 400);
+      const res = await env.DB.prepare(`UPDATE sgc_tie_Resenas SET ${sets.join(', ')}, updated_at = datetime('now') WHERE id = ? AND tenant_id = ?`).bind(...vals, mres[1], T).run();
+      if (!res.meta.changes) return json({ error: 'Reseña no encontrada.' }, 404);
+      return json({ ok: true });
+    }
+    if (mres && method === 'DELETE') {
+      const res = await env.DB.prepare('DELETE FROM sgc_tie_Resenas WHERE id = ? AND tenant_id = ?').bind(mres[1], T).run();
+      if (!res.meta.changes) return json({ error: 'Reseña no encontrada.' }, 404);
+      return json({ ok: true });
+    }
     // Ajuste masivo de precios: { porcentaje, redondeo, alcance, aplicar }. Sin "aplicar" devuelve la vista previa.
     if (path === '/api/admin/precios' && method === 'POST') {
       const b = await request.json().catch(() => ({}));
@@ -252,4 +285,29 @@ function nuevoPrecio(precio, pct, redondeo) {
   if (redondeo === 'ninguno') return Math.max(0, Math.round(v));
   // 'mil': al $1.000 superior al subir; al $1.000 inferior al bajar (nunca más que el porcentaje pedido)
   return Math.max(1000, (pct > 0 ? Math.ceil(v / 1000 - 1e-9) : Math.floor(v / 1000 + 1e-9)) * 1000);
+}
+
+/** Reseña nueva desde la ficha de producto: queda "pendiente" hasta que se apruebe en el panel. */
+async function nuevaResena(request, env) {
+  if (!env.DB) return json({ error: 'Las reseñas no están disponibles en este momento.' }, 503);
+  const origin = request.headers.get('Origin');
+  if (origin && origin !== new URL(request.url).origin) return json({ error: 'Solicitud no permitida.' }, 403);
+  const r = limpiarResena(await request.json().catch(() => ({})));
+  if (r.error === 'spam') return json({ ok: true }); // no se le avisa al robot
+  if (r.error) return json({ error: r.error }, 400);
+  const d = r.data, T = tenantOf(env);
+  try {
+    const prod = await env.DB.prepare('SELECT id FROM sgc_tie_Productos WHERE tenant_id = ? AND sku = ? AND activo = 1').bind(T, d.sku).first();
+    if (!prod) return json({ error: 'Producto no encontrado.' }, 404);
+    const recientes = await env.DB.prepare("SELECT COUNT(*) AS n FROM sgc_tie_Resenas WHERE tenant_id = ? AND created_at > datetime('now', '-1 day')").bind(T).first();
+    if ((recientes?.n || 0) >= 60) return json({ error: 'Recibimos muchas reseñas hoy. Intenta mañana, por favor.' }, 429);
+    const repetida = await env.DB.prepare('SELECT id FROM sgc_tie_Resenas WHERE tenant_id = ? AND sku = ? AND texto = ?').bind(T, d.sku, d.texto).first();
+    if (repetida) return json({ ok: true });
+    await env.DB.prepare('INSERT INTO sgc_tie_Resenas (tenant_id, sku, nombre, comuna, rating, texto) VALUES (?, ?, ?, ?, ?, ?)')
+      .bind(T, d.sku, d.nombre, d.comuna || null, d.rating, d.texto).run();
+    return json({ ok: true }, 201);
+  } catch (e) {
+    console.error('Error al guardar reseña:', e && e.message);
+    return json({ error: 'No pudimos guardar la reseña. Intenta de nuevo.' }, 500);
+  }
 }

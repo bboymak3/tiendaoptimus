@@ -22,7 +22,7 @@ async function api(path, opts = {}) {
 function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2200); }
 
 /* ---------- ingreso ---------- */
-function mostrarLogin() { $('#login').hidden = false; $('#lista').hidden = true; $('#salir').hidden = true; $('#pass').focus(); }
+function mostrarLogin() { $('#login').hidden = false; $('#lista').hidden = true; $('#resenas').hidden = true; $('#tabs').hidden = true; $('#salir').hidden = true; $('#pass').focus(); }
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   $('#loginErr').hidden = true;
@@ -39,7 +39,9 @@ let ultimoAjuste = null; // para "Deshacer": [{ dbId, sku, nombre, antes, despue
 async function cargar() {
   const d = await api('/api/admin/productos');
   productos = d.productos; categorias = d.categorias;
-  $('#login').hidden = true; $('#lista').hidden = false; $('#salir').hidden = false;
+  $('#login').hidden = true; $('#salir').hidden = false; $('#tabs').hidden = false;
+  if ($('#resenas').hidden) $('#lista').hidden = false;
+  cargarResenas().catch(() => {});
   const opts = categorias.map(c => `<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('');
   const sel = $('#fCat').value; $('#fCat').innerHTML = '<option value="">Todas las categorías</option>' + opts; $('#fCat').value = sel;
   $('#pAlc').innerHTML = '<option value="todos">Toda la tienda</option>' + opts;
@@ -172,6 +174,7 @@ function abrir(p) {
   pintarFotos();
   $('#borrar').hidden = !p;
   $('#duplicar').hidden = !p;
+  $('#pedirResena').hidden = !p;
   $('#formErr').hidden = true;
   $('#editor').showModal();
 }
@@ -264,6 +267,74 @@ $('#borrar').addEventListener('click', async () => {
   if (!actual || !confirm(`¿Eliminar "${actual.name}"? Se quita de la tienda y del bot.`)) return;
   try { await api('/api/admin/productos/' + actual.dbId, { method: 'DELETE' }); $('#editor').close(); toast('Eliminado'); await cargar(); }
   catch (err) { $('#formErr').textContent = err.message; $('#formErr').hidden = false; }
+});
+
+/* ---------- pestañas ---------- */
+document.querySelectorAll('.ad-tab').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.ad-tab').forEach(x => x.classList.toggle('on', x === b));
+  $('#lista').hidden = b.dataset.tab !== 'lista';
+  $('#resenas').hidden = b.dataset.tab !== 'resenas';
+  if (b.dataset.tab === 'resenas') cargarResenas().catch(err => toast(err.message));
+}));
+
+/* ---------- reseñas ---------- */
+let resenas = [];
+const estrellasTxt = n => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+async function cargarResenas() {
+  const d = await api('/api/admin/resenas');
+  resenas = d.resenas || [];
+  const pend = resenas.filter(r => r.estado === 'pendiente').length;
+  $('#pendientes').textContent = pend; $('#pendientes').hidden = !pend;
+  pintarResenas();
+}
+function pintarResenas() {
+  const est = $('#rEstado').value;
+  const lista = resenas.filter(r => !est || r.estado === est);
+  const nombreDe = sku => (productos.find(p => p.id === sku) || {}).name || sku.toUpperCase();
+  $('#rLista').innerHTML = lista.length ? lista.map(r => `
+    <li class="ad-resena" data-id="${r.id}">
+      <div class="rh"><span class="rs">${estrellasTxt(r.rating)}</span> <b>${esc(r.nombre)}</b>${r.comuna ? ' · ' + esc(r.comuna) : ''} <span class="tag ${r.estado === 'aprobada' ? 'star' : r.estado === 'rechazada' ? 'off' : ''}">${esc(r.estado)}</span></div>
+      <div class="ad-muted"><a class="ad-link" href="/producto/${esc(r.sku)}/#resenas" target="_blank" rel="noopener">${esc(nombreDe(r.sku))} ↗</a> · ${esc(String(r.created_at).slice(0, 16))}</div>
+      <p>${esc(r.texto)}</p>
+      <label class="ad-check"><input type="checkbox" data-ver${r.verificada ? ' checked' : ''}> Compra verificada (el cliente nos compró este producto)</label>
+      <label>Respuesta pública (opcional)<textarea data-resp rows="2" maxlength="1000">${esc(r.respuesta || '')}</textarea></label>
+      <div class="ad-racc">
+        ${r.estado !== 'aprobada' ? '<button type="button" class="ad-btn" data-estado="aprobada">Publicar</button>' : ''}
+        ${r.estado !== 'rechazada' ? '<button type="button" class="ad-btn ghost" data-estado="rechazada">Rechazar</button>' : ''}
+        <button type="button" class="ad-btn ghost" data-guardar>Guardar respuesta</button>
+        <button type="button" class="ad-btn danger" data-borrar>Eliminar</button>
+      </div>
+    </li>`).join('') : '<li class="ad-muted">No hay reseñas en esta vista.</li>';
+}
+$('#rEstado').addEventListener('change', pintarResenas);
+$('#rLista').addEventListener('click', async e => {
+  const li = e.target.closest('.ad-resena'); if (!li) return;
+  const id = li.dataset.id;
+  try {
+    if (e.target.matches('[data-estado]')) {
+      await api('/api/admin/resenas/' + id, { method: 'POST', body: JSON.stringify({ estado: e.target.dataset.estado, respuesta: li.querySelector('[data-resp]').value, verificada: li.querySelector('[data-ver]').checked }) });
+      toast(e.target.dataset.estado === 'aprobada' ? 'Reseña publicada ✓' : 'Reseña rechazada'); await cargarResenas();
+    } else if (e.target.matches('[data-guardar]')) {
+      await api('/api/admin/resenas/' + id, { method: 'POST', body: JSON.stringify({ respuesta: li.querySelector('[data-resp]').value, verificada: li.querySelector('[data-ver]').checked }) });
+      toast('Guardado ✓'); await cargarResenas();
+    } else if (e.target.matches('[data-borrar]')) {
+      if (!confirm('¿Eliminar esta reseña definitivamente?')) return;
+      await api('/api/admin/resenas/' + id, { method: 'DELETE' }); toast('Reseña eliminada'); await cargarResenas();
+    }
+  } catch (err) { toast(err.message); }
+});
+$('#rLista').addEventListener('change', async e => {
+  if (!e.target.matches('[data-ver]')) return;
+  const li = e.target.closest('.ad-resena');
+  try { await api('/api/admin/resenas/' + li.dataset.id, { method: 'POST', body: JSON.stringify({ verificada: e.target.checked }) }); toast('Guardado ✓'); }
+  catch (err) { toast(err.message); }
+});
+// Mensaje para pedirle una reseña al cliente (se copia para pegarlo en WhatsApp)
+$('#pedirResena').addEventListener('click', async () => {
+  if (!actual) return;
+  const txt = `¡Hola! Gracias por tu compra en Tienda Optimus Cars. ¿Nos ayudas con tu opinión sobre ${actual.name}? Te toma un minuto: https://tienda.optimuscars.cl/producto/${actual.id}/#resenas`;
+  try { await navigator.clipboard.writeText(txt); toast('Mensaje copiado: pégalo en WhatsApp'); }
+  catch (_) { prompt('Copia este mensaje y envíalo por WhatsApp:', txt); }
 });
 
 cargar().catch(() => mostrarLogin());
