@@ -105,6 +105,13 @@ Para cambiar un texto: editar `lib/legales.mjs`, actualizar `ACTUALIZADO` (fecha
 - Emisión de boleta o factura electrónica.
 - Agregar correo de contacto y RUT de la empresa en `/contacto/` cuando se tengan (Google los valora).
 
+**Política de información engañosa (Merchant Center, 22-11-2026):** se quitó "10 años de garantía" del inicio
+(es de las láminas del taller, no de los accesorios), "precios referenciales" del banner del PDF, y se agregó: enlace
+verificable a las 74 reseñas de Google, sección "Cómo comprar" (pedido por WhatsApp, pago, despacho, devoluciones e
+identidad del vendedor), identidad de Optimus Cars SPA en el pie de todas las páginas, enlaces a envío y devoluciones en
+cada ficha, y en el schema: dirección completa, `contactPoint`, `legalName`, perfiles en `sameAs` y
+`hasMerchantReturnPolicy` (10 días) en cada oferta. Pendiente: RUT y correo de contacto.
+
 **Configurar en Merchant Center:** envío (Chile, costo según destino) y política de devoluciones (10 días), y verificar
 `tienda.optimuscars.cl` (con Google Tag Manager `GTM-TBMD5CW6` o Search Console). Los productos sin precio no entran al
 feed: si se les pone precio en el panel, entran solos en la siguiente descarga diaria.
