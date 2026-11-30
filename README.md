@@ -44,7 +44,8 @@ reducen a 1200 px WebP y se guardan en R2 (`fotos.optimuscars.cl`).
   Los productos sin precio no cambian.
 - **Duplicar producto** desde el editor (crea una copia para modelos parecidos), además de crear, editar y eliminar.
 
-Los precios se ven al instante en la tienda, en el bot y en el feed de Google Merchant Center. Después de un ajuste
+Los precios se ven al instante en la tienda, en el bot y en el feed de Google Merchant Center (el prompt del
+bot no lleva precios: no hay que tocarlo después de un ajuste). Después de un ajuste
 masivo, regenerar los respaldos y el PDF: `node tools/build-seo.mjs`, luego en optimus-cars-spa
 `node scripts/catalogo-tienda.mjs <ruta a site/catalogo-optimuscars.json>` y `node scripts/catalogo-pdf.mjs`, y copiar
 el PDF a `site/`. Revisar también los precios fijos de Pisos 5D en optimus-cars-spa (`productosTienda.ts`,
@@ -54,6 +55,9 @@ el PDF a `site/`. Revisar también los precios fijos de Pisos 5D en optimus-cars
 
 - **22-11-2026:** +5% a los 128 productos con precio, redondeo al $1.000 superior (ej. Pisos 5D $143.000 → $151.000 y
   $169.000 → $178.000). Precios anteriores en `tools/respaldos/precios-2026-11-22-antes-aumento-5.json`.
+- **30-11-2026:** el prompt del bot todavía tenía escritos los precios viejos ($143.000 / $169.000) y la IA
+  empezó a listar productos en texto, sin fotos. Se quitaron los precios fijos del prompt (exige una
+  `[FOTO:]` por producto) y el asesor detecta productos en listas de texto.
 
 ## Blog de guías — https://tienda.optimuscars.cl/blog/
 
@@ -212,14 +216,33 @@ Conversa con la IA de OptimusBot (`botproducto.makeseo.app/api/chat?t=37`, repo 
 
 - Al abrir solo saluda, con botones rápidos (Pisos 5D, Protector de cabina, Barras y pisaderas,
   Defensas, Radios y audio, Alarmas y GPS, Hablar con una persona).
-- `[FOTO:nombre]` → tarjeta con foto, categoría y precio, "Ver fotos y ficha", "+ Añadir" y WhatsApp.
-  Si la IA responde `[LISTA]` o nombres que no calzan, busca en el catálogo según lo que escribió el
-  cliente (nunca muestra productos al azar).
+- Tarjetas con foto, categoría y precio, "Ver fotos y ficha", "+ Añadir" y WhatsApp (hasta 4 por respuesta).
+  Salen de `[FOTO:nombre]`, de productos nombrados en **listas de texto** (línea con viñeta o precio; gana
+  el nombre del catálogo más largo, función `productoEnLinea`) y, con `[LISTA]` o nombres que no calzan,
+  de una búsqueda según lo que escribió el cliente (nunca productos al azar). Si la respuesta no nombra
+  productos concretos, no hay tarjetas.
+- `botBubble` procesa la respuesta línea por línea: los ítems cortos de lista se quitan del texto (la
+  tarjeta ya los muestra) y queda intro arriba, tarjetas juntas y cierre abajo.
 - "+ Añadir" usa el mismo carrito de la tienda (`localStorage` `to_cart`) en cualquier página; un solo
   aviso con el resumen del carrito y botón de carrito con contador en la cabecera.
 - WhatsApp: nombre, código, precio y link de la ficha de cada producto (la vista previa muestra la foto).
 - Si el bot aún responde, el texto escrito no se borra; límite de 30 s por respuesta.
 - La conversación se guarda en `sessionStorage` (`asesor_optimus_v2`).
+- Al cambiar `asesor.js`, subir su `?v=` en `site/index.html` y `lib/render.mjs` para que los celulares
+  bajen la versión nueva.
+
+### Prompt del bot (solo Optimus, tenant 37)
+
+`tools/bot-prompt-optimus-store.txt`, aplicado con `node tools/set-bot-prompt.mjs` (solo escribe
+`custom_prompt` del tenant con slug `optimus-cars`).
+
+- **Sin precios fijos:** el bot lee nombre, precio y categoría de D1 en cada conversación, así que un
+  cambio de precios en el panel no requiere tocar el prompt.
+- **Fotos:** por cada producto recomendado, una `[FOTO:nombre exacto]` en su propia línea (máx. 4), en vez
+  de listas de texto.
+- **Regla:** los cambios propios de Optimus van en este repo o en el prompt del tenant 37, **nunca** en el
+  worker compartido `sgc-tienda` (lo usan también JAPA, tenant 41, y ALIANZA58, tenant 1). Pacheco
+  (tenant 42) corre en sgc-saas y sgc-flujos, que no se tocan desde aquí.
 
 ## Google Tag Manager
 
