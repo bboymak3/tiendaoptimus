@@ -42,7 +42,7 @@
     if (window.__PRODUCTS__ && window.__PRODUCTS__.products) catalog = window.__PRODUCTS__;
     return fetch('/api/productos').then(function (r) { return r.ok ? r.json() : Promise.reject(); })
       .catch(function () { return fetch('/products.json').then(function (r) { return r.json(); }); })
-      .then(function (d) { if (d && d.products && d.products.length) catalog = d; return catalog; })
+      .then(function (d) { if (d && d.products && d.products.length) { catalog = d; nombresNorm = null; } return catalog; })
       .catch(function () { return catalog; });
   }
   function catName(id) {
@@ -193,21 +193,43 @@
   }
 
   /** Respuesta del bot: texto + tarjetas de [FOTO:...] / [LISTA]. consulta = mensaje del cliente que la originó. */
+  // Producto mencionado en una línea de lista ("* Pisos Calce Perfecto 5D Toyota Yaris 2026: $151.000"):
+  // gana el nombre del catálogo más largo que aparezca completo en la línea.
+  var nombresNorm = null;
+  function productoEnLinea(linea) {
+    if (!catalog) return null;
+    if (!nombresNorm) nombresNorm = catalog.products.map(function (p) { return [' ' + norm(p.name) + ' ', p]; });
+    var l = ' ' + norm(linea) + ' ', mejor = null, largo = 0;
+    nombresNorm.forEach(function (x) { if (x[0].length > largo && l.indexOf(x[0]) >= 0) { mejor = x[1]; largo = x[0].length; } });
+    return mejor;
+  }
+  var ES_ITEM = /^\s*([*•\-–]|\d+[.)])\s+/;
+
+  /** Respuesta del bot: intro arriba, tarjetas juntas y cierre abajo.
+      Las tarjetas salen de [FOTO:...], de productos nombrados en listas de texto o, con [LISTA],
+      de una búsqueda según lo que escribió el cliente. consulta = mensaje que originó la respuesta. */
   function botBubble(raw, intro, consulta) {
-    var fotos = [], lista = false;
     var t = String(raw || '').replace(/\[PEDIDO\][\s\S]*?\[\/PEDIDO\]/g, '');
-    if (/\[LISTA\]/.test(t)) lista = true;
-    t = t.replace(/\[LISTA\]/g, '\u0001');
-    // El texto antes de la primera foto va arriba; el resto, debajo de las tarjetas (como una ficha)
-    var corte = t.search(/\[FOTO:|\u0001/);
-    var antes = corte >= 0 ? t.slice(0, corte) : t;
-    var despues = corte >= 0 ? t.slice(corte) : '';
-    var pedidas = 0;
-    despues = despues.replace(/\[FOTO:\s*([^\]]{1,160})\]/g, function (m, n) { pedidas++; var p = findProduct(n); if (p && fotos.indexOf(p) < 0) fotos.push(p); return ''; });
-    var limpio = function (x) { return x.replace(/\u0001/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/^[\s,.;:]+/, '').trim(); };
+    var lista = /\[LISTA\]/.test(t);
+    t = t.replace(/\[LISTA\]/g, '');
+    var fotos = [], pedidas = 0, visto = false, antes = [], despues = [];
+    var sumar = function (p) { if (p && fotos.indexOf(p) < 0) fotos.push(p); };
+    t.split('\n').forEach(function (linea) {
+      var conFoto = /\[FOTO:/.test(linea);
+      var texto = linea.replace(/\[FOTO:\s*([^\]]{1,160})\]/g, function (m, n) { pedidas++; sumar(findProduct(n)); return ''; }).replace(/[ \t]+$/, '');
+      var enLista = !conFoto && (ES_ITEM.test(texto) || /\$\s?\d/.test(texto)) ? productoEnLinea(texto) : null;
+      if (enLista) sumar(enLista);
+      if (conFoto || enLista) {
+        visto = true;
+        // Ítem corto (nombre / precio): lo muestra la tarjeta, se quita del texto
+        if (texto.replace(ES_ITEM, '').replace(/[\s:,.;-]+$/, '').length <= 90) return;
+      }
+      (visto ? despues : antes).push(texto.replace(ES_ITEM, conFoto || enLista ? '' : '$&'));
+    });
+    var limpio = function (x) { return x.join('\n').replace(/\n{3,}/g, '\n\n').replace(/^[\s,.;:]+/, '').trim(); };
     antes = limpio(antes); despues = limpio(despues);
     if ((lista || pedidas) && !fotos.length) fotos = buscar(consulta, 3);
-    var mostrados = fotos.slice(0, 3);
+    var mostrados = fotos.slice(0, 4);
     if (mostrados.length) recientes = mostrados.concat(recientes.filter(function (p) { return mostrados.indexOf(p) < 0; })).slice(0, 5);
     var cards = mostrados.map(card).join('');
     var mentionsWA = /whatsapp|persona real|asesor humano/i.test(antes + ' ' + despues);
