@@ -199,8 +199,9 @@ Enlaces directos: `/?p=<id>` abre el producto en el catálogo y `/?cat=<categor�
   categoría (primero la que se está viendo) y un acceso a esa sección.
 - **Versión de CSS/JS:** al cambiar `style.css`, `app.js` u otros archivos, sube el `?v=` en `site/index.html`
   y `lib/render.mjs` (y regenera las páginas de respaldo) para que los celulares no usen la versión guardada.
-- **Instagram y Perfil de Google:** `site/perfiles-modal.js` crea dos botones flotantes a la izquierda
-  (Instagram arriba, Google abajo). Cada uno abre un modal en la misma página (fotos de trabajos y
+- **Instagram y Perfil de Google:** `site/perfiles-modal.js` crea dos botones redondos de 42 px apilados
+  **justo debajo del botón del carrito** (Instagram arriba, Google abajo), alineados con él y fijos al hacer
+  scroll; en páginas sin carrito van bajo la esquina derecha de la barra (`ubicarFlotantes`). Cada uno abre un modal en la misma página (fotos de trabajos y
   @optimuscars.cl, o reseñas, dirección y horario con "Abierto ahora") con su botón "Ir a Instagram" /
   "Ir a perfil de Google". Es el mismo archivo que `optimus-cars/public/perfiles-modal.js` de optimuscars.cl:
   si se cambia uno, copiarlo al otro. Las miniaturas vienen de optimuscars.cl (permitido en la CSP de `_headers`).
