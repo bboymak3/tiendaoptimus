@@ -78,13 +78,14 @@
     '.pm-cerrar:hover{border-color:#ccff00;color:#ccff00}',
     '.pm-x:focus-visible,.pm-ir:focus-visible,.pm-cerrar:focus-visible{outline:3px solid #ccff00;outline-offset:2px}',
     /* Botones flotantes (solo con data-flotantes="1", en la tienda) */
-    '.pm-flot{position:fixed;left:14px;z-index:55;width:48px;height:48px;border-radius:50%;border:2px solid #000;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s ease}',
+    /* Van apilados justo debajo del botón del carrito (posición calculada en ubicarFlotantes) */
+    '.pm-flot{position:fixed;right:16px;top:70px;z-index:55;width:42px;height:42px;border-radius:50%;border:2px solid #000;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s ease}',
     '.pm-flot:hover{transform:scale(1.08)}',
     '.pm-flot:focus-visible{outline:3px solid #ccff00;outline-offset:3px}',
-    '.pm-flot svg{width:24px;height:24px}',
-    '.pm-flot-go{bottom:20px;background:#fff}',
+    '.pm-flot svg{width:21px;height:21px}',
+    '.pm-flot-go{background:#fff}',
     '.pm-flot-go i{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);padding:0 5px;border-radius:999px;background:#fbbc04;color:#111;font:800 9px/14px system-ui,sans-serif;font-style:normal;white-space:nowrap}',
-    '.pm-flot-ig{bottom:80px;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}',
+    '.pm-flot-ig{color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}',
   ].join('\n');
 
   function evento(nombre, params) {
@@ -196,6 +197,24 @@
     go.setAttribute('data-abrir-perfil', 'google'); go.setAttribute('aria-label', 'Optimus Cars en Google: reseñas, ubicación y horarios');
     go.innerHTML = SVG_G + '<i aria-hidden="true">★ 5.0</i>';
     document.body.appendChild(ig); document.body.appendChild(go);
+    // Debajo del botón del carrito (o, en páginas sin carrito, bajo la esquina derecha de la barra)
+    function ubicarFlotantes() {
+      var barra = document.querySelector('.topbar');
+      var ancla = document.getElementById('cartBtn') || (barra && barra.querySelector('.topbar-actions > :last-child'));
+      var ancho = document.documentElement.clientWidth, tam = 42;
+      var top = barra ? Math.max(0, barra.getBoundingClientRect().bottom) + 8 : 70;
+      var right = 16;
+      if (ancla && ancla.offsetParent) {
+        var r = ancla.getBoundingClientRect();
+        right = Math.max(0, Math.round(ancho - r.right + (r.width - tam) / 2));
+      }
+      ig.style.right = go.style.right = right + 'px';
+      ig.style.top = top + 'px';
+      go.style.top = (top + tam + 10) + 'px';
+    }
+    ubicarFlotantes();
+    window.addEventListener('resize', ubicarFlotantes);
+    window.addEventListener('load', ubicarFlotantes);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', flotantes); else flotantes();
 })();
