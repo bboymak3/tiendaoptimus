@@ -141,7 +141,7 @@
         '<div class="pm-id"><span class="pm-glogo">' + SVG_G + '</span>' +
         '<div><b id="pm-t-google">Optimus Cars SPA</b><small>Perfil de empresa en Google</small></div></div></div>' +
         '<div class="pm-cuerpo">' +
-        '<div class="pm-estrellas"><b>5,0</b><span aria-hidden="true">★★★★★</span><small>74 reseñas en Google</small></div>' +
+        '<div class="pm-estrellas"><b>4,9</b><span aria-hidden="true">★★★★★</span><small>102 reseñas en Google</small></div>' +
         '<p class="pm-bio">Taller automotriz en Santiago: láminas de seguridad, polarizado certificado, recarga de aire acondicionado, parabrisas, pintura y accesorios. También a domicilio.</p>' +
         '<ul class="pm-datos">' +
         '<li>' + SVG_PIN + '<span>Eduardo Matte 1998, Santiago, Región Metropolitana</span></li>' +
@@ -195,7 +195,7 @@
     var go = document.createElement('a');
     go.className = 'pm-flot pm-flot-go'; go.href = GOOGLE; go.target = '_blank'; go.rel = 'noopener noreferrer';
     go.setAttribute('data-abrir-perfil', 'google'); go.setAttribute('aria-label', 'Optimus Cars en Google: reseñas, ubicación y horarios');
-    go.innerHTML = SVG_G + '<i aria-hidden="true">★ 5.0</i>';
+    go.innerHTML = SVG_G + '<i aria-hidden="true">★ 4.9</i>';
     document.body.appendChild(ig); document.body.appendChild(go);
     // Debajo del botón del carrito (o, en páginas sin carrito, bajo la esquina derecha de la barra)
     function ubicarFlotantes() {
