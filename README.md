@@ -1,9 +1,314 @@
-# Tienda Optimus Cars
+# Tienda Optimus Cars — tienda.optimuscars.cl
 
-Tienda en línea de [Optimus Cars SPA](https://optimuscars.cl): **https://tienda.optimuscars.cl**
-(Cloudflare Pages). Se publica sola desde GitHub: cada push a `main` despliega la carpeta `site/`
-en el proyecto **`tienda-optimuscars`** (`tienda-optimuscars.pages.dev`, sin paso de build).
-El proyecto antiguo `tiendaoptimus` (subida manual con wrangler) queda solo como respaldo.
+Tienda en línea de **Optimus Cars SPA** (Eduardo Matte 1998, Santiago Centro): accesorios para autos y
+camionetas, Pisos Calce Perfecto 5D, pisaderas, defensas, audio, seguridad e iluminación, con
+instalación en el taller y despacho a todo Chile. Los pedidos se cierran por WhatsApp.
+
+- **Tienda:** https://tienda.optimuscars.cl
+- **Panel administrador:** https://tienda.optimuscars.cl/admin
+- **Fotos de productos:** https://fotos.optimuscars.cl (bucket R2 `optimus`)
+- **Sitio del taller (otro proyecto):** https://optimuscars.cl, en el repositorio `optimus-cars-spa`
+
+> **Son dos proyectos distintos.** Esta tienda vende productos y vive en este repositorio
+> (`tiendaoptimus`). El sitio de servicios del taller (`optimuscars.cl`, SEO de malla local por comunas)
+> vive en `optimus-cars-spa`. Comparten la marca, el bucket de fotos y enlaces entre ellos, pero cada uno
+> tiene su propio código, despliegue y README.
+
+---
+
+## Índice
+
+1. [Caracterización del proyecto](#1-caracterización-del-proyecto)
+2. [Acceso al panel administrador](#2-acceso-al-panel-administrador)
+3. [Cifras](#3-cifras)
+4. [Infraestructura en Cloudflare (serverless)](#4-infraestructura-en-cloudflare-serverless)
+5. [Estructura de carpetas](#5-estructura-de-carpetas)
+6. [Mapa del sitio y sitemap](#6-mapa-del-sitio-y-sitemap) · [Estructura interna de cada página](#6b-estructura-interna-de-cada-página)
+7. [SEO, página por página](#7-seo-página-por-página)
+8. [Flujo de compra](#8-flujo-de-compra)
+9. [Historial de versiones](#9-historial-de-versiones)
+10. [Detalle técnico](#detalle-técnico) (panel, blog, Merchant Center, reseñas, legales, asesor, GTM y seguridad)
+
+---
+
+## 1. Caracterización del proyecto
+
+| Aspecto | Descripción |
+|---|---|
+| **Qué es** | Tienda en línea (catálogo + carrito + pedido por WhatsApp) de Optimus Cars SPA. |
+| **Qué vende** | 166 productos en 15 categorías: Pisos Calce Perfecto 5D, protectores de cabina, sistemas de seguridad, equipamiento, audio, iluminación, accesorios, video, cubre pick-up, defensas, minero, pisaderas, tapas plegables, tapa retráctil y otros. |
+| **Cómo se compra** | El cliente arma el carrito y lo envía por WhatsApp con el código, precio y enlace de cada producto. El pago y el despacho se coordinan por ese canal. |
+| **Quién la administra** | El dueño, desde el panel `/admin` (también desde el celular): productos, precios, fotos y reseñas. |
+| **Hosting** | Cloudflare Pages, proyecto `tienda-optimuscars`, con Pages Functions, base de datos D1 y almacenamiento R2. Arquitectura serverless. |
+| **Código** | HTML, CSS y JavaScript sin framework (`site/`), Functions en JavaScript (`functions/`), plantillas y generadores en JavaScript/Node (`lib/`, `tools/`), datos en D1 (SQLite). |
+| **Desarrollo** | Hecho con **Claude Code** (asistente de programación de Anthropic). Cada cambio va en un PR en GitHub y se publica al fusionar en `main`. |
+| **Integraciones** | Google Merchant Center (productos, inventario local y reseñas), Google Tag Manager / GA4, Perfil de Empresa de Google, Instagram, asistente OptimusBot (IA) y el sitio optimuscars.cl. |
+
+---
+
+## 2. Acceso al panel administrador
+
+| Dato | Valor |
+|---|---|
+| **Link del panel** | https://tienda.optimuscars.cl/admin |
+| **Usuario** | No tiene: el panel pide **solo una contraseña**. |
+| **Contraseña** | Secreto `ADMIN_PASSWORD` del proyecto Pages `tienda-optimuscars`. **No se escribe en este repositorio.** El dueño la entrega al auditor por un canal privado (WhatsApp o en persona). |
+
+**Por qué la contraseña no va en el README:** cualquier persona con acceso al repositorio, o a una copia,
+podría entrar al panel y cambiar precios o borrar productos. Cloudflare guarda la contraseña cifrada y no
+permite leerla, solo reemplazarla.
+
+**Cómo cambiarla (por ejemplo, una clave temporal para la auditoría):**
+
+1. Entrar a Cloudflare → Workers & Pages → `tienda-optimuscars` → Settings → Variables and Secrets (Production).
+2. Editar `ADMIN_PASSWORD` y escribir la nueva contraseña.
+3. Ir a Deployments → último despliegue → **Retry deployment** para que tome el cambio.
+4. Al terminar la auditoría, repetir los pasos con una contraseña nueva.
+
+**Cómo protege el acceso:** la sesión es una cookie firmada con `SESSION_SECRET` (12 h, HttpOnly,
+SameSite=Strict). Las escrituras exigen el header del panel y el mismo origen. `robots.txt` bloquea
+`/admin` y `/api/`, y `/admin` no carga Google Tag Manager.
+
+**Qué se puede hacer en el panel:** ver el resumen (total, visibles, ocultos, sin precio), buscar y
+filtrar, crear, editar, duplicar, ocultar y eliminar productos, subir fotos (se guardan en R2 como WebP
+de 1200 px), editar precios rápido o en masa con vista previa y deshacer, y moderar reseñas. El detalle
+está en [Panel admin](#panel-admin--httpstiendaoptimuscarscladmin).
+
+---
+
+## 3. Cifras
+
+Cifras tomadas de `site/sitemap.xml` y del catálogo el 19-12-2026.
+
+| Qué | Cantidad |
+|---|---|
+| Productos | **166** (cada uno con ficha propia `/producto/<id>/`) |
+| Categorías | 15 |
+| Guías del blog | 12 (+ índice `/blog/`) |
+| Páginas institucionales y legales | 6 |
+| URLs en el sitemap | **186** (1 inicio + 166 productos + 13 blog + 6 legales) |
+| Fotos en el sitemap (`<image:image>`) | 223 |
+| Calificación en Google | 4,9 ★ (102 reseñas) |
+| Commits en `main` | 54 (desde el 13-11-2026) |
+
+---
+
+## 4. Infraestructura en Cloudflare (serverless)
+
+```
+ Cliente ──► Cloudflare (DNS, CDN, HTTPS)
+              │
+              └─ tienda.optimuscars.cl ─► Pages "tienda-optimuscars" (rama main, carpeta site/)
+                    │
+                    ├─ Archivos estáticos: site/ (inicio, CSS, JS, fotos de marca, respaldos HTML)
+                    ├─ Pages Functions: functions/_middleware.js
+                    │     ├─ /producto/<id>/, /sitemap.xml, /blog/*, feeds de Merchant Center (en vivo)
+                    │     ├─ /api/productos (carrito), /api/resenas (reseñas)
+                    │     └─ /api/admin/* (panel: login, productos, fotos, precios, reseñas)
+                    ├─ D1  "citas"   (binding DB)    → tablas sgc_tie_Productos y sgc_tie_Resenas, tenant 37
+                    └─ R2  "optimus" (binding FOTOS) → fotos de productos, público en fotos.optimuscars.cl
+```
+
+| Servicio de Cloudflare | Nombre | Para qué se usa |
+|---|---|---|
+| **Pages** | `tienda-optimuscars` | Hospeda la tienda. Cada push a `main` publica la carpeta `site/` (sin paso de build) y las Functions. Dominios: `tienda.optimuscars.cl` y `tienda-optimuscars.pages.dev`. |
+| **Pages Functions** | `functions/_middleware.js` | Arma en vivo las fichas, el sitemap, el blog, el catálogo JSON y los feeds desde D1. También es la API del carrito, las reseñas y el panel. Las rutas que pasan por Functions están en `site/_routes.json`. |
+| **D1** (SQL serverless) | `citas` (`678b4adc-232d-43db-86ec-230828268161`), binding `DB` | Catálogo (`sgc_tie_Productos`) y reseñas (`sgc_tie_Resenas`) del tenant **37** (Optimus). La misma base la lee OptimusBot: un cambio en el panel se ve en la tienda y en el bot. |
+| **R2** (archivos) | bucket `optimus`, binding `FOTOS` | Fotos de los productos y sus versiones `.og.jpg` para WhatsApp. Se sirven en `fotos.optimuscars.cl`. |
+| **KV** | — | No se usa. |
+| **Variables** | `TENANT_ID` = 37 (texto); `ADMIN_PASSWORD` y `SESSION_SECRET` (secretos) | Configuración del panel. `STORE_CODE` es opcional (por defecto `OPTIMUS-STGO`). |
+
+**Respaldo:** si D1 no responde, se sirven las páginas estáticas que genera `tools/build-seo.mjs` en
+`site/` (mismas plantillas), así la tienda nunca queda en blanco.
+
+**Proyecto antiguo:** `tiendaoptimus` en Pages (subida manual con wrangler) queda solo como respaldo.
+
+> **No tocar `sgc-tienda`:** el asistente OptimusBot corre en el worker compartido `sgc-tienda`, que
+> usan también otros clientes. Los cambios propios de Optimus van en este repo o en el prompt del tenant 37.
+
+---
+
+## 5. Estructura de carpetas
+
+```
+tiendaoptimus/
+├── README.md
+├── package.json              ← dependencias de las herramientas (sharp, wrangler)
+├── functions/                ← Cloudflare Pages Functions (servidor)
+│   ├── _middleware.js        ← rutas en vivo, API del carrito, reseñas y panel admin
+│   └── _lib/catalogo.js      ← lectura del catálogo y validación de reseñas
+├── lib/                      ← código compartido entre Functions y herramientas
+│   ├── render.mjs            ← plantillas HTML: fichas, blog, legales, sitemap, feeds, JSON-LD
+│   ├── guias.mjs             ← contenido de las 12 guías y glosario
+│   └── legales.mjs           ← textos de las páginas legales
+├── site/                     ← lo que se publica (raíz del sitio)
+│   ├── index.html · app.js · data.js · style.css     ← inicio, catálogo y carrito
+│   ├── producto.css · producto.js                    ← estilo y script de las fichas
+│   ├── asesor.js · asesor.css                        ← chat Optimus AI
+│   ├── perfiles-modal.js · gtm-init.js               ← Instagram/Google y Google Tag Manager
+│   ├── admin/ (index.html, admin.js, admin.css)      ← panel administrador
+│   ├── producto/<id>/index.html                      ← 166 fichas de respaldo
+│   ├── blog/<guía>/index.html                        ← 12 guías de respaldo + índice
+│   ├── quienes-somos/ · contacto/ · politica-de-*/ · cambios-y-devoluciones/  ← legales
+│   ├── img/                                          ← fotos de marca y respaldos de productos
+│   ├── sitemap.xml · robots.txt · merchant-feed.xml · local-inventory.xml   ← respaldos SEO
+│   ├── products.json · catalogo-optimuscars.json     ← catálogo de respaldo y catálogo para optimuscars.cl
+│   ├── productos-optimuscars-santiago-los-mejores-del-mercado.pdf  ← catálogo PDF
+│   ├── _headers                                      ← seguridad (CSP, HSTS…) y descargas
+│   └── _routes.json                                  ← rutas que atiende Functions
+└── tools/                    ← scripts de mantenimiento (Node)
+    ├── build-seo.mjs         ← regenera fichas, sitemap, robots, JSON-LD, feeds y catálogo
+    ├── paginas-legales.mjs · og-images.mjs · optimize-images.mjs · brand-images.mjs
+    ├── upload-r2.mjs · rewrite-catalog-urls.mjs · r2-base.json
+    ├── set-bot-prompt.mjs · bot-prompt-optimus-store.txt · sync-bot-tenant.mjs  ← prompt del bot (tenant 37)
+    ├── extract-products.mjs · migrate-optimuscars.mjs · products-raw.json       ← migración inicial
+    └── respaldos/            ← respaldos de precios antes de cambios masivos
+```
+
+---
+
+## 6. Mapa del sitio y sitemap
+
+```
+tienda.optimuscars.cl/
+├── /                                   Inicio: catálogo por categoría (10 productos por sección + "Ver más")
+│     ├── /?cat=<categoría>             filtro por categoría (ej. ?cat=pisaderas)
+│     └── /?p=<id>                      abre un producto en el catálogo
+├── /producto/<id>/                     166 fichas (ej. /producto/cp-27/)
+├── /blog/                              índice de guías
+│     └── /blog/<guía>/                 12 guías: pisos-calce-perfecto-5d, proteccion-de-tolva,
+│                                       barras-antivuelco-y-safari, pisaderas, defensas-y-carroceria,
+│                                       iluminacion-led, audio-y-multimedia, camaras-y-sensores,
+│                                       seguridad-y-antirrobo, carga-y-remolque, llantas-y-neumaticos,
+│                                       mantencion-y-climatizacion
+├── /quienes-somos/  /contacto/  /politica-de-envios/  /cambios-y-devoluciones/
+│   /politica-de-privacidad/  /politica-de-cookies/
+├── /admin                              panel (bloqueado en robots.txt, no indexable)
+├── /sitemap.xml                        186 URLs con fotos
+├── /merchant-feed.xml                  feed de productos (Google Shopping)
+├── /local-inventory.xml                inventario local (tienda OPTIMUS-STGO)
+├── /product-reviews.xml                reseñas (Product Reviews 2.3)
+├── /catalogo-optimuscars.json          catálogo liviano que usa optimuscars.cl
+└── /productos-optimuscars-santiago-los-mejores-del-mercado.pdf   catálogo PDF
+```
+
+**Sitemap (`/sitemap.xml`):** lo arma en vivo la Function desde D1; el respaldo estático está en
+`site/sitemap.xml`. Incluye el inicio, cada ficha con sus fotos (`<image:image>`), el blog y las páginas
+legales. Un producto nuevo del panel entra solo. `robots.txt` declara este sitemap y el de optimuscars.cl,
+que también lista las URLs de la tienda (envío entre hosts, permitido por sitemaps.org).
+
+---
+
+## 6b. Estructura interna de cada página
+
+Todas las páginas públicas comparten **encabezado** (`header.topbar`: logo, link a optimuscars.cl, Catálogo,
+Guías, botón Flotas y carrito con contador) y **pie** (`footer`: identidad de Optimus Cars SPA, dirección,
+WhatsApp, link al PDF y `nav.footer-legal` con las 6 páginas legales). Además llevan los botones flotantes
+de Instagram y Google bajo el carrito y el asistente Optimus AI.
+
+**Inicio `/`** (`site/index.html` + `app.js`)
+
+1. `header.topbar`
+2. `section.hero`: H1 "Tienda en línea de accesorios Optimuscars.cl SHOP", subtítulo, chips de categorías destacadas, botones "Ver catálogo" y WhatsApp, y la calificación de Google (4,9 ★).
+3. `nav.cats`: chips de categorías (filtran con `?cat=`).
+4. `aside.pdf-banner`: descarga del catálogo PDF.
+5. `main.grid`: una sección por categoría, con H2, una descripción de 300 caracteres o más y 10 productos con "Ver más". Al buscar o filtrar se muestra la parrilla.
+6. `section.como-comprar`: H2 "Cómo comprar en Tienda Optimus Cars" (pedido, pago, despacho, devoluciones, vendedor).
+7. `footer` + `nav.footer-legal`.
+8. Modal de producto (fotos, precio, código, relacionados) y `aside.drawer` (carrito y envío por WhatsApp).
+
+**Ficha de producto `/producto/<id>/`** (`productPage` en `lib/render.mjs`)
+
+1. `header.topbar`
+2. `nav.pp-crumbs`: migas Inicio › Categoría › Producto.
+3. `section.pp-gallery`: fotos del producto.
+4. `section.pp-info`: H1 con el nombre, código (SKU), precio, "Agregar al carrito", WhatsApp y enlaces a envíos y devoluciones.
+5. `section.pp-desc`: H2 "Descripción".
+6. `section.pp-resenas`: H2 "Reseñas de clientes" (aprobadas y formulario).
+7. `section.pp-related`: H2 "Más en <categoría>" (productos de la misma categoría).
+8. `footer`.
+
+**Índice del blog `/blog/`:** encabezado, H1 "Guías de productos", una tarjeta por guía y pie.
+
+**Guía `/blog/<guía>/`** (`blogGuidePage` en `lib/render.mjs`)
+
+1. `header.topbar` y `nav.pp-crumbs`.
+2. `header.bl-hero`: H1 con el tema y el texto introductorio.
+3. `aside.bl-servicios`: enlaces a los servicios del taller en optimuscars.cl.
+4. `section.bl-glosario`: H2 "Glosario: qué es cada cosa".
+5. `section.bl-productos`: H2 "N productos: definición y precio", con el enlace a cada ficha.
+6. `section.bl-cta`: H2 "¿Necesitas instalación o asesoría?" (WhatsApp).
+7. `nav.bl-otras`: H2 "Otras guías".
+8. `footer`.
+
+**Páginas legales:** encabezado, migas, H1 con el nombre de la página, texto (`lib/legales.mjs`), fecha
+de actualización y pie.
+
+**Panel `/admin`** (no público): login con contraseña. Luego vienen el resumen, el buscador y los filtros,
+la lista de productos con edición rápida, el editor de producto (fotos, precio, SKU, categoría, orden,
+visible, destacado), el ajuste masivo de precios y la pestaña Reseñas.
+
+---
+
+## 7. SEO, página por página
+
+| Página | Title | Meta description | H1 | Schema (JSON-LD) |
+|---|---|---|---|---|
+| **Inicio** `/` | "Tienda Optimus Cars — Pisos Calce Perfecto 5D y accesorios 4x4 en Santiago" | Productos principales, instalación en Santiago y despacho a todo Chile | "Tienda en línea de accesorios Optimuscars.cl SHOP" | `AutomotiveBusiness` (dirección, `ContactPoint`, área Chile), `WebSite` e `ItemList` con los 166 productos |
+| **Ficha** `/producto/<id>/` | "<Producto> \| Tienda Optimus Cars" | "<Producto> en Tienda Optimus Cars. Precio $X. Instalación en Santiago y despacho a todo Chile." | Nombre del producto | `Product` + `Brand` + `Offer` (precio CLP, disponibilidad, `MerchantReturnPolicy` 10 días) + `BreadcrumbList`; con reseñas aprobadas suma `aggregateRating` y `review`. Sin precio, no lleva `Product` (regla de Google) |
+| **Blog** `/blog/` | "Guías de productos para tu auto y camioneta \| Tienda Optimus Cars" | Qué es cada accesorio, para qué sirve y cuánto cuesta | "Guías de productos" | `Blog` con 12 `BlogPosting` + `BreadcrumbList` |
+| **Guía** `/blog/<guía>/` | "<Tema>: tipos y precios \| Tienda Optimus Cars" | Tipos, cuál elegir y precios | Tema de la guía | `Article` + `DefinedTermSet` (glosario, un `DefinedTerm` por concepto) + `BreadcrumbList` + `Organization` |
+| **Legales** | "<Página> \| Tienda Optimus Cars · Optimus Cars SPA" | Qué contiene la página | Nombre de la página | `AboutPage` (quiénes somos), `ContactPage` (contacto) o `WebPage` (políticas) + `BreadcrumbList` |
+
+**En todas las páginas públicas:**
+
+- **URL canónica** con barra final (`/producto/cp-27/`) y Open Graph con foto (versión `.og.jpg` de 1200×630, que también usa la vista previa de WhatsApp).
+- **Etiqueta de verificación de Google** (`google-site-verification`) y **Google Tag Manager** `GTM-TBMD5CW6`.
+- **Fotos** desde `fotos.optimuscars.cl` con `alt` = nombre del producto.
+- **Datos del vendedor iguales a los de optimuscars.cl y el Perfil de Google:** Optimus Cars SPA, Eduardo Matte 1998, Santiago, +56 9 4539 8710, y enlaces a envío y devoluciones en el pie de página.
+- **Fragmentos enriquecidos esperados:** precio y disponibilidad en las fichas, estrellas cuando haya reseñas aprobadas, migas de pan y ficha de comercio.
+- **Google Merchant Center:** `merchant-feed.xml` (solo productos con precio y foto; título, precio y enlace iguales a la ficha), `local-inventory.xml` y `product-reviews.xml`.
+- **Enlaces con optimuscars.cl:** el encabezado lleva a optimuscars.cl y a la landing de Flotas. Las guías enlazan los servicios del taller. optimuscars.cl muestra productos de la tienda en su home, en `/productos` y en cada servicio.
+
+---
+
+## 8. Flujo de compra
+
+1. El cliente entra al inicio, a una ficha o a una guía (desde Google, Shopping, optimuscars.cl o el asistente).
+2. Agrega productos al carrito (`localStorage` `to_cart`). Funciona en todas las páginas, también desde el asistente.
+3. Envía el pedido por WhatsApp: el mensaje lleva nombre, código, precio y enlace de cada ficha, y WhatsApp muestra la foto como vista previa.
+4. Optimus Cars coordina por WhatsApp el pago, el despacho o la instalación en el taller.
+
+Eventos que la tienda envía al `dataLayer` de GTM: `descarga_catalogo_pdf` (catálogo PDF), `resena_enviada` (reseña nueva), `click_instagram` y `abrir_modal_*` (modales de Instagram y Google). Las conversiones del carrito y de WhatsApp se configuran como etiquetas en GTM.
+
+---
+
+## 9. Historial de versiones
+
+| Fecha | Cambios principales |
+|---|---|
+| **13-11-2026** | v1: catálogo de 137 productos, carrito y venta por WhatsApp. Luego se fusionó con el catálogo de Optimus Cars (166 productos en D1), con fotos SEO en R2, banner y el bot del tenant 37. |
+| **19-11-2026** | Publicación desde GitHub (proyecto `tienda-optimuscars`), panel admin, catálogo en vivo desde D1, ficha propia por producto con schema y sitemap, WhatsApp con fotos, asesor Optimus AI y catálogo para optimuscars.cl. |
+| **20/21-11-2026** | Blog de 12 guías, Google Tag Manager, inicio por secciones de categoría, productos relacionados, catálogo PDF, modales de Instagram y Google, botón Flotas y H1 "Optimuscars.cl SHOP". |
+| **22-11-2026** | Merchant Center (feed de productos, inventario local, reseñas), páginas legales, verificación de Google, transparencia del vendedor, ajuste masivo de precios en el panel y +5 % de precios. |
+| **30-11 / 01-12-2026** | El asistente vuelve a mostrar fotos aunque la IA liste productos en texto; prompt sin precios fijos; Instagram y Google bajo el carrito. |
+| **08-12-2026** | Calificación de Google actualizada (4,9 con 102 reseñas). |
+| **19-12-2026** | Este README completo para la auditoría. |
+
+**Errores corregidos destacados:**
+
+- El modal y el carrito quedaban abiertos porque el CSS anulaba el atributo `hidden`.
+- Las fichas sin precio llevaban schema `Product`; ahora no lo llevan, como pide Google.
+- Precios fijos en el prompt del bot: después del aumento del 5 % el bot mostraba precios viejos. Ahora el prompt no lleva precios y el bot los lee de D1.
+- El asistente listaba productos en texto, sin foto. Ahora detecta los productos y muestra su tarjeta.
+- El asistente apilaba avisos del carrito, bloqueaba la escritura y "+ Añadir" fallaba fuera del inicio.
+- Merchant Center marcó "información engañosa": se quitaron promesas que no aplican y se agregó la identidad del vendedor, las políticas y las reseñas verificables.
+- El encabezado se salía en pantallas angostas: los elementos secundarios se ocultan por ancho.
+- Los celulares guardaban CSS/JS viejo: se versionan los archivos con `?v=`.
+
+---
+
+# Detalle técnico
 
 ## Dominios
 
